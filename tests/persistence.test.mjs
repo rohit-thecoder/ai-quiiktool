@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("dashboard owner filters and practice separation remain explicit",()=>{const page=read("src/app/dashboard/page.tsx");assert.equal((page.match(/\.eq\("user_id",userId\)/g)||[]).length,2);assert.ok(page.includes('startsWith("practice-")'));assert.ok(page.includes("Promise.allSettled"));assert.ok(page.includes("requireUser("))});
+test("server scores both practice and formal tests with verified ownership",()=>{const route=read("src/app/api/assessment/route.ts");assert.ok(route.includes("user_id:a.userId"));assert.ok(route.includes('q.selected===q.correct'));assert.ok(route.includes('.eq("user_id",a.userId)'));assert.ok(route.includes("revalidatePath"));assert.ok(read("src/lib/quiz.ts").includes('slug.startsWith("practice-")'))});
+test("practice has an explicit server submission and private draft",()=>{const p=read("src/components/practice.tsx");assert.ok(p.includes('slug:"practice-"+slug'));assert.ok(p.includes('userId+":"+slug'));assert.ok(p.includes('fetch("/api/assessment"'))});
