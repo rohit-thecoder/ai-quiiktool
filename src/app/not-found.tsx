@@ -1,0 +1,1 @@
+import Link from "next/link";export default function NotFound(){return <div className="wrap section"><span className="eyebrow">404</span><h1>That lesson is not here.</h1><p>Find an available concept in the curriculum.</p><Link className="btn" href="/learn">Browse the library</Link></div>}

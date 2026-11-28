@@ -1,0 +1,44 @@
+# AI QuiikTool
+
+A Next.js 16 / React 19 interview preparation site with a white, blue and orange design. Public lessons and optional dark mode; Clerk sign-in for assessments and cloud progress. This is a launch foundation, not the complete 150+ subtopic curriculum.
+
+## Included
+- 20 modules, 24 populated lessons, 240 interview concept explanations and 480 MCQs (one definition and one scenario item for each concept).
+- Interactive SVG/data demonstrations and topic-level code samples; examples are illustrative, not an executable browser sandbox.
+- Search, six role-based paths, flashcards and quick-reference sheets.
+- Server-scored topic, module and mixed assessments, local draft recovery, private dashboard, notes/bookmarks/completion, account data export/reset.
+- SEO metadata, canonical lesson URLs, sitemap, robots, legal templates, manual ad slots disabled by default.
+- No AI API required. AI mock interviews, voice interviews, coding sandbox, spaced repetition scheduling, advanced curriculum and individual question URLs are not included.
+
+## Local setup
+
+Install Node 20.9+ and Bun. From the repo:
+
+    bun install
+    cp .env.example .env.local
+    bun test
+    bun run typecheck
+    bun run dev
+
+On Windows PowerShell use Copy-Item .env.example .env.local. Never add real credentials to Git. Configure Google/email sign-in in Clerk and use development keys locally. For public reading without Clerk keys, account pages show a setup message.
+
+### Supabase
+1. In Supabase, add Clerk as a third-party auth provider and follow https://supabase.com/docs/guides/auth/third-party/clerk and https://clerk.com/docs/guides/development/integrations/databases/supabase. Enable the Supabase integration in Clerk so session tokens carry the authenticated role.
+2. Execute supabase/migrations/001_initial.sql in the SQL editor. Confirm RLS and grants. Test with two separate accounts to verify isolation.
+3. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Set SUPABASE_SECRET_KEY to a server-only Supabase secret (or SUPABASE_SERVICE_ROLE_KEY for a legacy project). Server writes use verified Clerk user IDs; RLS protects direct reads; authenticated browser roles cannot write scores.
+4. The public source contains the educational answer bank by design, so these are self-study assessments, not cheating-resistant certification exams. The server independently calculates saved scores.
+
+### Deploy
+Run bun run typecheck, bun run test (Node test runner via package script), bun run build. Import the repository in Vercel or another Next.js host, configure environment variables, set production Clerk domain/sign-in and social OAuth settings, and connect ai.quiiktool.com. Confirm all routes and API interactions on a staging deployment before production.
+
+## Ads and analytics
+Leave NEXT_PUBLIC_ADSENSE_ENABLED=false until approval, manual ad unit IDs and compliance requirements are fulfilled. Add the publisher record to root-domain ads.txt as directed by AdSense. Disable Auto ads if they would insert ads on assessment or auth pages. Configure a Google-certified CMP where required (EEA/UK/Switzerland), and verify consent/analytics behavior before switching ads on. The built-in optional consent banner is not a certified CMP and changing consent may require a reload to stop already-loaded third-party scripts. Vercel Hobby is non-commercial; use an eligible commercial plan or other host before monetization. Verify privacy and terms and provide a private support contact before public account launch.
+
+## Production checks still required
+- Dependency install, full build and browser tests with real environment variables.
+- Clerk OAuth redirects, cross-device persistence, RLS isolation, database error and retry flows, deletion and retention handling.
+- Add rate limits and abuse monitoring, transactional reset, automated Clerk account-deletion cleanup, and an independent content review.
+- Broaden the curriculum to the original requested coverage. Quiz distractors are selected deterministically from adjacent concepts; review difficulty and ambiguity before publishing.
+- Verify consent/CMP, accessibility, SEO and Core Web Vitals in deployment. No claim of AdSense approval or organic ranking.
+
+Official docs: https://clerk.com/docs/nextjs/getting-started/quickstart ; https://supabase.com/docs/guides/auth/third-party/clerk ; https://vercel.com/docs/limits/fair-use-guidelines

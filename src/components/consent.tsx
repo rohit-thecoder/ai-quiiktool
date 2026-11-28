@@ -1,0 +1,8 @@
+"use client";
+import {useEffect,useState} from "react";
+import Script from "next/script";
+const ads=process.env.NEXT_PUBLIC_ADSENSE_ENABLED==="true"&&/^ca-pub-\d+$/.test(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID||"");
+const ga=process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID||"";
+export function useConsent(){const [choice,setChoice]=useState("");useEffect(()=>{const read=()=>setChoice(localStorage.getItem("ai-consent")||"");read();window.addEventListener("ai-consent",read);return()=>window.removeEventListener("ai-consent",read)},[]);return choice}
+export function Consent(){const choice=useConsent();const [ready,setReady]=useState(false);useEffect(()=>setReady(true),[]);if(!ready||(!ads&&!ga))return null;function choose(v:string){localStorage.setItem("ai-consent",v);window.dispatchEvent(new Event("ai-consent"))}
+return <>{choice==="allow"&&ga&&/^G-[A-Z0-9]+$/.test(ga)&&<><Script src={"https://www.googletagmanager.com/gtag/js?id="+ga} strategy="afterInteractive"/><Script id="analytics" strategy="afterInteractive">{'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",'+JSON.stringify(ga)+');'}</Script></>}{!choice&&<aside className="consent" aria-label="Privacy choices"><div><strong>Your privacy choices</strong><p>Optional advertising and analytics may use browser storage. Essential sign-in and learning features work without accepting.</p><a href="/privacy">Privacy policy</a></div><button className="btn outline" onClick={()=>choose("reject")}>Reject optional</button><button className="btn" onClick={()=>choose("allow")}>Allow optional</button></aside>}</>}
