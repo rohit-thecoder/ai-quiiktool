@@ -1,5 +1,5 @@
 import data from "@/content/curriculum.json";
-export type Card = {term:string;answer:string;scenario:string};
+export type Card = {term:string;answer:string;scenario:string;question:string;difficulty:string;priority:string};
 export type Topic = {module:string;moduleName:string;moduleDesc:string;slug:string;title:string;description:string;example:string;source:string;visual:string;cards:Card[]};
 export const topics:Topic[]=data;
 export const modules=Array.from(new Set(topics.map(t=>t.module))).map(slug=>{const items=topics.filter(t=>t.module===slug);return {slug,title:items[0].moduleName,description:items[0].moduleDesc,topics:items}});

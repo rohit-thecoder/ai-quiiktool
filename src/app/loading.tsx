@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="wrap section route-loading" role="status" aria-live="polite"><div className="loading-line"/><span className="mini-spinner"/> Loading your workspace…<div className="skeleton sk-title"/><div className="skeleton sk-line"/><div className="grid cards">{[1,2,3].map(n=><div className="skeleton sk-card" key={n}/>)}</div></div>}

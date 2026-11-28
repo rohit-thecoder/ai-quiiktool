@@ -13,52 +13,122 @@
       {
         "term": "List",
         "answer": "Mutable ordered collection supporting indexing and duplicates.",
-        "scenario": "Append a new training example without recreating the collection."
+        "scenario": "Append a new training example without recreating the collection.",
+        "question": "When should you use a list instead of a tuple?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Tuple",
         "answer": "Immutable ordered collection; contained objects may still be mutable.",
-        "scenario": "Use a pair of coordinates as a dictionary key when its contents are hashable."
+        "scenario": "Use a pair of coordinates as a dictionary key when its contents are hashable.",
+        "question": "Can a tuple contain mutable objects?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Dictionary",
         "answer": "Mapping from unique hashable keys to values; lookup is typically constant time.",
-        "scenario": "Count tokens by using each token as a key and incrementing its count."
+        "scenario": "Count tokens by using each token as a key and incrementing its count.",
+        "question": "How does a Python dictionary achieve efficient lookup?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Set",
         "answer": "Unordered collection of distinct hashable elements.",
-        "scenario": "Remove repeated labels before creating a vocabulary."
+        "scenario": "Remove repeated labels before creating a vocabulary.",
+        "question": "How do you remove duplicates efficiently in Python?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Generator",
         "answer": "Lazy iterator that yields values on demand rather than storing all of them.",
-        "scenario": "Stream batches from a large file with yield."
+        "scenario": "Stream batches from a large file with yield.",
+        "question": "Why use a generator instead of returning a list?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Context manager",
         "answer": "Protocol that runs setup and cleanup around a with block.",
-        "scenario": "Close a dataset file even if parsing raises an exception."
+        "scenario": "Close a dataset file even if parsing raises an exception.",
+        "question": "What happens when an exception occurs inside a with block?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Exception handling",
         "answer": "try and except handle selected exceptions; finally runs cleanup.",
-        "scenario": "Catch a ValueError from invalid numeric input."
+        "scenario": "Catch a ValueError from invalid numeric input.",
+        "question": "How do try, except and finally work together?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "List comprehension",
         "answer": "Compact expression that constructs a list from an iterable with optional filtering.",
-        "scenario": "Square only positive values in a list."
+        "scenario": "Square only positive values in a list.",
+        "question": "When is a list comprehension preferable to a loop?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Decorator",
         "answer": "Callable that wraps or transforms a function or class at definition time.",
-        "scenario": "Add timing around a model inference function."
+        "scenario": "Add timing around a model inference function.",
+        "question": "How do decorators work in Python?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Async I/O",
         "answer": "Cooperative concurrency that lets tasks yield while awaiting I/O; it does not itself parallelize CPU work.",
-        "scenario": "Await multiple network requests without blocking the event loop."
+        "scenario": "Await multiple network requests without blocking the event loop.",
+        "question": "Does async Python make CPU-bound work faster?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "Mutable default argument",
+        "answer": "Default expressions are evaluated once at definition time, so a mutable default can retain changes across calls.",
+        "scenario": "Use None as a sentinel and create a fresh list inside a function.",
+        "question": "Why are mutable default arguments dangerous?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Shallow copy",
+        "answer": "Copies the outer collection but shares references to nested objects.",
+        "scenario": "Copy a list of lists and observe nested mutations in both copies.",
+        "question": "How does a shallow copy differ from a deep copy?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Global interpreter lock",
+        "answer": "In conventional CPython builds, the GIL restricts execution of Python bytecode to one thread at a time; free-threaded builds differ.",
+        "scenario": "Use processes or native libraries for CPU-bound work in a conventional CPython runtime.",
+        "question": "How does the GIL affect CPU-bound Python threads?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Iterator protocol",
+        "answer": "An iterator yields successive items through __next__ and raises StopIteration when exhausted.",
+        "scenario": "Iterate through a dataset without knowing its length beforehand.",
+        "question": "What is the difference between an iterable and an iterator?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Identity comparison",
+        "answer": "The is operator tests object identity, while == tests equality according to object semantics.",
+        "scenario": "Use is None to test for the None singleton.",
+        "question": "What is the difference between is and ==?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -76,52 +146,82 @@
       {
         "term": "Dot product",
         "answer": "Sum of pairwise coordinate products; measures alignment and depends on vector lengths.",
-        "scenario": "Compute the weighted sum of input features."
+        "scenario": "Compute the weighted sum of input features.",
+        "question": "What does the dot product tell you about two vectors?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Matrix multiplication",
         "answer": "Combines rows of the first matrix with columns of the second; inner dimensions must match.",
-        "scenario": "Transform a batch of feature vectors using a weight matrix."
+        "scenario": "Transform a batch of feature vectors using a weight matrix.",
+        "question": "What dimensions must agree for matrix multiplication?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Transpose",
         "answer": "Swaps rows and columns of a matrix.",
-        "scenario": "Convert a column vector into a row vector."
+        "scenario": "Convert a column vector into a row vector.",
+        "question": "What does a matrix transpose do?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Euclidean norm",
         "answer": "Square root of the sum of squared coordinates.",
-        "scenario": "Measure the length of an embedding vector."
+        "scenario": "Measure the length of an embedding vector.",
+        "question": "How do you calculate the L2 norm of a vector?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Cosine similarity",
         "answer": "Dot product divided by both nonzero vector norms; measures directional similarity.",
-        "scenario": "Compare text embeddings independently of magnitude."
+        "scenario": "Compare text embeddings independently of magnitude.",
+        "question": "Why is cosine similarity useful for embeddings?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Eigenvector",
         "answer": "Nonzero vector whose direction is preserved up to a scalar by a linear map.",
-        "scenario": "Find a principal direction of a covariance matrix."
+        "scenario": "Find a principal direction of a covariance matrix.",
+        "question": "What is an eigenvector and why is it useful in ML?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Eigenvalue",
         "answer": "Scalar multiplier associated with an eigenvector.",
-        "scenario": "Measure variance along a covariance eigenvector."
+        "scenario": "Measure variance along a covariance eigenvector.",
+        "question": "What does an eigenvalue represent in PCA?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Rank",
         "answer": "Dimension of the column space, equal to the dimension of the row space.",
-        "scenario": "Detect redundant linear features."
+        "scenario": "Detect redundant linear features.",
+        "question": "What does matrix rank tell you about feature redundancy?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Orthogonality",
         "answer": "Two vectors have zero dot product.",
-        "scenario": "Identify independent perpendicular axes in a two-dimensional plot."
+        "scenario": "Identify independent perpendicular axes in a two-dimensional plot.",
+        "question": "What does it mean for two vectors to be orthogonal?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Singular value decomposition",
         "answer": "Factorization of a matrix into orthonormal factors and nonnegative singular values.",
-        "scenario": "Approximate a matrix by keeping its largest singular values."
+        "scenario": "Approximate a matrix by keeping its largest singular values.",
+        "question": "How does SVD enable low-rank approximation?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -139,52 +239,82 @@
       {
         "term": "Conditional probability",
         "answer": "Probability of an event given that another event occurred.",
-        "scenario": "Estimate the chance of disease among positive test results."
+        "scenario": "Estimate the chance of disease among positive test results.",
+        "question": "How is conditional probability different from marginal probability?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Bayes theorem",
         "answer": "Updates a prior using likelihood and normalizes by evidence.",
-        "scenario": "Combine prevalence with sensitivity and specificity."
+        "scenario": "Combine prevalence with sensitivity and specificity.",
+        "question": "How does Bayes' theorem update a prior?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Expectation",
         "answer": "Probability-weighted average of a random variable.",
-        "scenario": "Estimate the long-run average reward of a policy."
+        "scenario": "Estimate the long-run average reward of a policy.",
+        "question": "What is the expected value of a random variable?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Variance",
         "answer": "Expected squared deviation from the mean.",
-        "scenario": "Quantify how spread out prediction errors are."
+        "scenario": "Quantify how spread out prediction errors are.",
+        "question": "How does variance measure dispersion?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Covariance",
         "answer": "Measures joint linear variation; sign indicates direction.",
-        "scenario": "Check whether two measurements tend to increase together."
+        "scenario": "Check whether two measurements tend to increase together.",
+        "question": "What does the sign of covariance mean?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Correlation",
         "answer": "Standardized covariance in the range minus one to one when variances are nonzero.",
-        "scenario": "Compare linear association between features on different scales."
+        "scenario": "Compare linear association between features on different scales.",
+        "question": "How does correlation differ from covariance?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Central limit theorem",
         "answer": "Under suitable conditions, standardized sample means approach a normal distribution.",
-        "scenario": "Approximate uncertainty of averages from repeated independent samples."
+        "scenario": "Approximate uncertainty of averages from repeated independent samples.",
+        "question": "When does the central limit theorem apply?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Confidence interval",
         "answer": "Procedure that captures the fixed true parameter at the stated frequency over repeated samples under assumptions.",
-        "scenario": "Report uncertainty around a population mean estimate."
+        "scenario": "Report uncertainty around a population mean estimate.",
+        "question": "What does a 95% confidence interval actually mean?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "P-value",
         "answer": "Probability under the null model of a statistic at least as extreme as the observed one.",
-        "scenario": "Assess evidence against a null hypothesis without interpreting it as probability the null is true."
+        "scenario": "Assess evidence against a null hypothesis without interpreting it as probability the null is true.",
+        "question": "Why is a p-value not the probability the null hypothesis is true?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Type I error",
         "answer": "Rejecting a true null hypothesis.",
-        "scenario": "Declare a model improvement when no real improvement exists."
+        "scenario": "Declare a model improvement when no real improvement exists.",
+        "question": "What is a Type I error?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -202,52 +332,122 @@
       {
         "term": "Imputation",
         "answer": "Fills missing values using a specified rule learned on appropriate data.",
-        "scenario": "Replace missing income using the training median."
+        "scenario": "Replace missing income using the training median.",
+        "question": "How do you handle missing values without leaking test data?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Standardization",
         "answer": "Subtracts training mean and divides by training standard deviation.",
-        "scenario": "Scale inputs for a distance-based classifier."
+        "scenario": "Scale inputs for a distance-based classifier.",
+        "question": "When should you standardize input features?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "One-hot encoding",
         "answer": "Represents categories with indicator columns.",
-        "scenario": "Convert unordered color labels into numeric features."
+        "scenario": "Convert unordered color labels into numeric features.",
+        "question": "How do you encode nominal categorical variables?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Outlier",
         "answer": "Observation unusually far from the typical data distribution; not necessarily an error.",
-        "scenario": "Investigate a very large transaction before deciding to remove it."
+        "scenario": "Investigate a very large transaction before deciding to remove it.",
+        "question": "Should you always remove outliers?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Data leakage",
         "answer": "Use of information unavailable at prediction time or from held-out data during training.",
-        "scenario": "Fit an imputer on all records before splitting and obtain overly optimistic evaluation."
+        "scenario": "Fit an imputer on all records before splitting and obtain overly optimistic evaluation.",
+        "question": "What is data leakage and how do you prevent it?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Stratified split",
         "answer": "Preserves class proportions approximately across splits.",
-        "scenario": "Keep rare positive cases represented in training and test."
+        "scenario": "Keep rare positive cases represented in training and test.",
+        "question": "Why use stratified train-test splits?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Feature engineering",
         "answer": "Creates useful representations from raw inputs using domain knowledge.",
-        "scenario": "Derive elapsed days from a timestamp available at prediction time."
+        "scenario": "Derive elapsed days from a timestamp available at prediction time.",
+        "question": "Give an example of useful feature engineering.",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Feature selection",
         "answer": "Chooses a subset of original variables.",
-        "scenario": "Remove irrelevant columns to simplify a model."
+        "scenario": "Remove irrelevant columns to simplify a model.",
+        "question": "How does feature selection differ from feature extraction?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "SMOTE",
         "answer": "Creates synthetic minority examples by interpolating nearby minority samples; apply only within training folds.",
-        "scenario": "Address class imbalance without contaminating the validation set."
+        "scenario": "Address class imbalance without contaminating the validation set.",
+        "question": "When should SMOTE be applied during cross-validation?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Pipeline",
         "answer": "Chains fitted preprocessing and modeling steps consistently.",
-        "scenario": "Cross-validate scaling and a classifier as one estimator."
+        "scenario": "Cross-validate scaling and a classifier as one estimator.",
+        "question": "Why use an sklearn pipeline?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "Min-max scaling",
+        "answer": "Linearly rescales features using fitted extrema; new values can exceed the training range.",
+        "scenario": "Rescale a bounded input feature based only on training minimum and maximum.",
+        "question": "How does min-max scaling differ from standardization?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Robust scaling",
+        "answer": "Centers using the median and scales using a quantile range, often the interquartile range.",
+        "scenario": "Scale financial features with extreme values.",
+        "question": "When is robust scaling preferable to standard scaling?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Target encoding",
+        "answer": "Represents categories using statistics of the target, requiring leakage-aware estimation.",
+        "scenario": "Encode high-cardinality categories with out-of-fold target means.",
+        "question": "How do you avoid leakage in target encoding?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Missingness indicator",
+        "answer": "Binary feature recording whether a value was missing before imputation.",
+        "scenario": "Let a model learn whether missing lab measurements carry information.",
+        "question": "When can missing values themselves be predictive?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Group split",
+        "answer": "Keeps observations belonging to the same group in the same partition.",
+        "scenario": "Ensure records from a patient do not appear in both training and test.",
+        "question": "Why use group-based splits instead of random splits?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -265,52 +465,82 @@
       {
         "term": "Slope",
         "answer": "Change in predicted response for a one-unit feature increase holding other features fixed.",
-        "scenario": "Interpret the coefficient of floor area in a house-price model."
+        "scenario": "Interpret the coefficient of floor area in a house-price model.",
+        "question": "How do you interpret a linear regression coefficient?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Intercept",
         "answer": "Predicted response when all features are zero.",
-        "scenario": "Read the baseline output of a fitted line."
+        "scenario": "Read the baseline output of a fitted line.",
+        "question": "What is the role of the intercept in linear regression?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Residual",
         "answer": "Observed response minus predicted response.",
-        "scenario": "Calculate the signed error for a single house prediction."
+        "scenario": "Calculate the signed error for a single house prediction.",
+        "question": "What is a residual, and how is it calculated?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Ordinary least squares",
         "answer": "Chooses coefficients that minimize the sum of squared residuals.",
-        "scenario": "Fit a line by penalizing large errors quadratically."
+        "scenario": "Fit a line by penalizing large errors quadratically.",
+        "question": "How does ordinary least squares estimate coefficients?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Mean squared error",
         "answer": "Average squared prediction error.",
-        "scenario": "Compare continuous prediction models with larger errors penalized heavily."
+        "scenario": "Compare continuous prediction models with larger errors penalized heavily.",
+        "question": "Why does MSE penalize large errors more strongly?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "R-squared",
         "answer": "One minus residual sum of squares divided by total sum of squares; may be negative on test data.",
-        "scenario": "Compare prediction performance against a mean baseline."
+        "scenario": "Compare prediction performance against a mean baseline.",
+        "question": "Can R-squared be negative?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Homoscedasticity",
         "answer": "Conditional error variance is constant across predictor values.",
-        "scenario": "Inspect a residual plot for a funnel shape."
+        "scenario": "Inspect a residual plot for a funnel shape.",
+        "question": "What is homoscedasticity and how do you diagnose violations?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Multicollinearity",
         "answer": "Strong linear dependence among predictors can destabilize coefficient estimates.",
-        "scenario": "Include both centimeters and meters as separate features."
+        "scenario": "Include both centimeters and meters as separate features.",
+        "question": "How does multicollinearity affect regression coefficients?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Ridge regression",
         "answer": "Adds an L2 coefficient penalty to the squared error objective.",
-        "scenario": "Shrink coefficients when predictors are correlated."
+        "scenario": "Shrink coefficients when predictors are correlated.",
+        "question": "When would you use Ridge regression?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Lasso regression",
         "answer": "Adds an L1 coefficient penalty and can set coefficients to zero.",
-        "scenario": "Select a sparse set of predictors."
+        "scenario": "Select a sparse set of predictors.",
+        "question": "Why can Lasso produce sparse coefficients?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -328,52 +558,82 @@
       {
         "term": "Logistic regression",
         "answer": "Models class probability using a sigmoid of a linear score in binary classification.",
-        "scenario": "Estimate whether a transaction is fraudulent with a linear decision boundary."
+        "scenario": "Estimate whether a transaction is fraudulent with a linear decision boundary.",
+        "question": "How does logistic regression predict a class probability?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Decision tree",
         "answer": "Recursively splits feature space using criteria such as impurity reduction.",
-        "scenario": "Build interpretable conditional rules for loan eligibility."
+        "scenario": "Build interpretable conditional rules for loan eligibility.",
+        "question": "How does a decision tree choose a split?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Random forest",
         "answer": "Averages or votes across randomized trees, typically trained on bootstrap samples.",
-        "scenario": "Reduce variance relative to an individual unstable tree."
+        "scenario": "Reduce variance relative to an individual unstable tree.",
+        "question": "Why can a random forest generalize better than a single tree?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Gradient boosting",
         "answer": "Sequentially adds weak learners to improve a loss objective using gradient information.",
-        "scenario": "Fit trees to progressively correct residual errors."
+        "scenario": "Fit trees to progressively correct residual errors.",
+        "question": "How does gradient boosting improve a model?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Support vector machine",
         "answer": "Finds a maximum-margin decision boundary with optional kernels and soft-margin regularization.",
-        "scenario": "Separate two groups while prioritizing margin size."
+        "scenario": "Separate two groups while prioritizing margin size.",
+        "question": "What is the maximum-margin principle in SVM?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "K-nearest neighbors",
         "answer": "Predicts using labels of nearby training examples under a chosen distance.",
-        "scenario": "Classify a new item based on its closest labeled items."
+        "scenario": "Classify a new item based on its closest labeled items.",
+        "question": "How does KNN classify an unseen observation?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Naive Bayes",
         "answer": "Uses Bayes rule with conditional independence assumptions among features given the class.",
-        "scenario": "Build a simple text classifier from word counts."
+        "scenario": "Build a simple text classifier from word counts.",
+        "question": "What assumption does Naive Bayes make?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Sigmoid",
         "answer": "Maps a real-valued score to a number between zero and one.",
-        "scenario": "Convert binary logistic regression logits to probabilities."
+        "scenario": "Convert binary logistic regression logits to probabilities.",
+        "question": "Why is the sigmoid function used for binary classification?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Decision threshold",
         "answer": "Probability or score cutoff used to assign a predicted label.",
-        "scenario": "Lower a fraud cutoff to catch more potential fraud cases."
+        "scenario": "Lower a fraud cutoff to catch more potential fraud cases.",
+        "question": "What happens when you lower a classification threshold?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Class weighting",
         "answer": "Changes the contribution of classes to training loss.",
-        "scenario": "Penalize missed minority-class examples more strongly."
+        "scenario": "Penalize missed minority-class examples more strongly.",
+        "question": "How can class weighting address imbalanced training data?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -391,52 +651,82 @@
       {
         "term": "K-means",
         "answer": "Partitions observations into k groups to minimize within-cluster squared distances.",
-        "scenario": "Assign points to centroids and update centroids iteratively."
+        "scenario": "Assign points to centroids and update centroids iteratively.",
+        "question": "How does K-means optimize its objective?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Centroid",
         "answer": "Arithmetic mean of points assigned to a cluster in K-means.",
-        "scenario": "Recompute a cluster center after assignment."
+        "scenario": "Recompute a cluster center after assignment.",
+        "question": "How is a K-means centroid updated?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "DBSCAN",
         "answer": "Density-based clustering that identifies dense regions and can label noise.",
-        "scenario": "Find irregularly shaped clusters without fixing the number beforehand."
+        "scenario": "Find irregularly shaped clusters without fixing the number beforehand.",
+        "question": "When is DBSCAN preferable to K-means?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Epsilon",
         "answer": "DBSCAN neighborhood radius used in density calculations.",
-        "scenario": "Increase the radius used to consider nearby points."
+        "scenario": "Increase the radius used to consider nearby points.",
+        "question": "What is epsilon in DBSCAN?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Min samples",
         "answer": "DBSCAN parameter specifying the neighborhood count required for a core point.",
-        "scenario": "Demand stronger local density before declaring a core point."
+        "scenario": "Demand stronger local density before declaring a core point.",
+        "question": "What is a core point in DBSCAN?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Hierarchical clustering",
         "answer": "Builds nested cluster relationships, commonly by progressively merging groups.",
-        "scenario": "Inspect a dendrogram to choose a grouping level."
+        "scenario": "Inspect a dendrogram to choose a grouping level.",
+        "question": "How does hierarchical clustering work?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Silhouette score",
         "answer": "Compares within-cluster cohesion with nearest-other-cluster separation; values range from minus one to one.",
-        "scenario": "Evaluate whether assigned clusters are compact and separated."
+        "scenario": "Evaluate whether assigned clusters are compact and separated.",
+        "question": "How do you interpret a silhouette score?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "PCA",
         "answer": "Linear projection onto orthogonal directions of greatest variance.",
-        "scenario": "Compress correlated features while retaining major variation."
+        "scenario": "Compress correlated features while retaining major variation.",
+        "question": "How does PCA reduce dimensionality?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Explained variance ratio",
         "answer": "Fraction of total variance explained by a principal component.",
-        "scenario": "Choose how many PCA dimensions to retain."
+        "scenario": "Choose how many PCA dimensions to retain.",
+        "question": "How do you choose the number of PCA components?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Feature scaling",
         "answer": "Transforms feature magnitudes so units do not dominate distances.",
-        "scenario": "Put height and salary on comparable scales before K-means."
+        "scenario": "Put height and salary on comparable scales before K-means.",
+        "question": "Why does scaling matter for distance-based clustering?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -454,52 +744,122 @@
       {
         "term": "Precision",
         "answer": "True positives divided by all predicted positives.",
-        "scenario": "Measure how many flagged emails actually are spam."
+        "scenario": "Measure how many flagged emails actually are spam.",
+        "question": "When is precision more important than recall?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Recall",
         "answer": "True positives divided by all actual positives.",
-        "scenario": "Measure how many real disease cases are detected."
+        "scenario": "Measure how many real disease cases are detected.",
+        "question": "When should you prioritize recall?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Specificity",
         "answer": "True negatives divided by all actual negatives.",
-        "scenario": "Measure how many healthy patients are correctly cleared."
+        "scenario": "Measure how many healthy patients are correctly cleared.",
+        "question": "How do you calculate specificity?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "F1 score",
         "answer": "Harmonic mean of precision and recall.",
-        "scenario": "Balance both metrics when positive identification matters."
+        "scenario": "Balance both metrics when positive identification matters.",
+        "question": "Why use the harmonic mean in F1?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "ROC AUC",
         "answer": "Measures ranking across true-positive and false-positive rates over thresholds.",
-        "scenario": "Compare a binary classifier's ranking performance independently of a fixed cutoff."
+        "scenario": "Compare a binary classifier's ranking performance independently of a fixed cutoff.",
+        "question": "What does ROC-AUC measure?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "PR AUC",
         "answer": "Area under a precision-recall curve; convention should be specified.",
-        "scenario": "Evaluate ranking in a dataset with rare positives."
+        "scenario": "Evaluate ranking in a dataset with rare positives.",
+        "question": "When is PR-AUC useful?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Cross-validation",
         "answer": "Repeatedly fits and validates on different training/validation partitions.",
-        "scenario": "Estimate generalization and tune hyperparameters without touching the final test."
+        "scenario": "Estimate generalization and tune hyperparameters without touching the final test.",
+        "question": "Why use cross-validation instead of repeatedly testing on the test set?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Overfitting",
         "answer": "Fits training-specific patterns or noise and generalizes poorly.",
-        "scenario": "Observe very good training error and much worse validation error."
+        "scenario": "Observe very good training error and much worse validation error.",
+        "question": "How do you detect overfitting?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Underfitting",
         "answer": "Model or training procedure fails to capture relevant structure.",
-        "scenario": "Observe poor results on both training and validation sets."
+        "scenario": "Observe poor results on both training and validation sets.",
+        "question": "How do you identify underfitting?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Calibration",
         "answer": "Agreement between predicted probabilities and observed event frequencies.",
-        "scenario": "Check whether predictions near 0.8 are positive about 80 percent of the time."
+        "scenario": "Check whether predictions near 0.8 are positive about 80 percent of the time.",
+        "question": "What makes a classifier well calibrated?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "False positive rate",
+        "answer": "False positives divided by all actual negatives.",
+        "scenario": "Calculate how often legitimate emails are incorrectly flagged.",
+        "question": "How does false positive rate relate to specificity?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Mean absolute error",
+        "answer": "Mean absolute difference between predictions and targets.",
+        "scenario": "Measure house-price errors without squaring extreme deviations.",
+        "question": "When would you prefer MAE over RMSE?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Root mean squared error",
+        "answer": "Square root of the mean squared error, expressed in target units.",
+        "scenario": "Penalize large forecast errors more than MAE does.",
+        "question": "How is RMSE different from MAE?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Brier score",
+        "answer": "Mean squared error between predicted binary probabilities and observed binary labels.",
+        "scenario": "Evaluate the quality of probability forecasts.",
+        "question": "How can the Brier score assess probability predictions?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Temporal validation",
+        "answer": "Evaluates future observations using models trained on earlier data.",
+        "scenario": "Avoid training on future sales when evaluating a demand forecast.",
+        "question": "Why is random cross-validation risky for time series?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -517,52 +877,82 @@
       {
         "term": "Forward pass",
         "answer": "Computes activations and output from input and current parameters.",
-        "scenario": "Calculate class logits before measuring loss."
+        "scenario": "Calculate class logits before measuring loss.",
+        "question": "What happens during forward propagation?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Backpropagation",
         "answer": "Applies chain rule to compute gradients of the loss with respect to parameters.",
-        "scenario": "Propagate output error through differentiable layers."
+        "scenario": "Propagate output error through differentiable layers.",
+        "question": "How does backpropagation calculate gradients?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Gradient descent",
         "answer": "Updates parameters opposite the gradient scaled by a learning rate.",
-        "scenario": "Move a weight toward a lower quadratic loss."
+        "scenario": "Move a weight toward a lower quadratic loss.",
+        "question": "How does gradient descent update model parameters?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Learning rate",
         "answer": "Controls the scale of parameter updates.",
-        "scenario": "Reduce step size when loss oscillates."
+        "scenario": "Reduce step size when loss oscillates.",
+        "question": "How does the learning rate affect convergence?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "ReLU",
         "answer": "Activation equal to max of zero and its input.",
-        "scenario": "Introduce nonlinearity while zeroing negative preactivations."
+        "scenario": "Introduce nonlinearity while zeroing negative preactivations.",
+        "question": "Why is ReLU widely used in neural networks?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Softmax",
         "answer": "Converts a vector of logits into positive probabilities summing to one.",
-        "scenario": "Normalize scores for mutually exclusive classes."
+        "scenario": "Normalize scores for mutually exclusive classes.",
+        "question": "How does softmax turn logits into probabilities?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Cross-entropy",
         "answer": "Loss that penalizes low probability assigned to the target distribution.",
-        "scenario": "Train a multiclass classifier from logits with a numerically stable implementation."
+        "scenario": "Train a multiclass classifier from logits with a numerically stable implementation.",
+        "question": "Why use cross-entropy for classification?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Dropout",
         "answer": "Randomly zeros activations during training and is usually disabled at inference.",
-        "scenario": "Regularize a network by reducing co-adaptation."
+        "scenario": "Regularize a network by reducing co-adaptation.",
+        "question": "How does dropout behave during training and inference?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Batch normalization",
         "answer": "Normalizes activations using batch statistics during training and typically running statistics at inference.",
-        "scenario": "Stabilize activation scales across training steps."
+        "scenario": "Stabilize activation scales across training steps.",
+        "question": "How does batch normalization behave at inference?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Adam",
         "answer": "Adaptive optimizer using running first and second moments of gradients.",
-        "scenario": "Optimize neural weights with parameter-specific step scaling."
+        "scenario": "Optimize neural weights with parameter-specific step scaling.",
+        "question": "How does Adam adapt its parameter updates?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -580,52 +970,82 @@
       {
         "term": "Gradient",
         "answer": "Vector of partial derivatives pointing toward steepest local increase under the Euclidean norm.",
-        "scenario": "Calculate derivatives of a loss with respect to every weight."
+        "scenario": "Calculate derivatives of a loss with respect to every weight.",
+        "question": "What information does a loss gradient provide?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Learning rate",
         "answer": "Scalar controlling the size of an optimizer update.",
-        "scenario": "Choose a small step to avoid overshooting a minimum."
+        "scenario": "Choose a small step to avoid overshooting a minimum.",
+        "question": "What happens if the learning rate is too high?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Batch gradient descent",
         "answer": "Computes gradients using the whole training dataset per update.",
-        "scenario": "Use every observation to calculate a single parameter step."
+        "scenario": "Use every observation to calculate a single parameter step.",
+        "question": "How does full-batch gradient descent work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Stochastic gradient descent",
         "answer": "Uses a single random example per step in the strict definition; minibatch variants use small batches.",
-        "scenario": "Update frequently from a sampled observation."
+        "scenario": "Update frequently from a sampled observation.",
+        "question": "How does stochastic gradient descent differ from full-batch training?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Mini-batch",
         "answer": "Subset of training observations used to estimate a gradient.",
-        "scenario": "Process 32 samples before updating the network."
+        "scenario": "Process 32 samples before updating the network.",
+        "question": "Why train with mini-batches?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Momentum",
         "answer": "Accumulates gradient information across steps to smooth updates.",
-        "scenario": "Reduce zigzag movement across a narrow valley."
+        "scenario": "Reduce zigzag movement across a narrow valley.",
+        "question": "How does momentum reduce oscillations?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Adam",
         "answer": "Uses bias-corrected moving moments of gradients and squared gradients.",
-        "scenario": "Adapt update scales to different parameters."
+        "scenario": "Adapt update scales to different parameters.",
+        "question": "How does Adam use gradient moments?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Weight decay",
         "answer": "Shrinks parameters during optimization; decoupled decay is not identical to L2 regularization for adaptive optimizers.",
-        "scenario": "Apply AdamW to a neural network."
+        "scenario": "Apply AdamW to a neural network.",
+        "question": "Is weight decay always equivalent to L2 regularization?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Gradient clipping",
         "answer": "Limits gradient magnitude according to a specified rule.",
-        "scenario": "Prevent very large updates in recurrent models."
+        "scenario": "Prevent very large updates in recurrent models.",
+        "question": "Why use gradient clipping?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Learning rate schedule",
         "answer": "Changes step size over training according to a rule.",
-        "scenario": "Warm up and then decay the optimizer step size."
+        "scenario": "Warm up and then decay the optimizer step size.",
+        "question": "Why schedule the learning rate?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -643,52 +1063,82 @@
       {
         "term": "Tokenization",
         "answer": "Segments text into units such as words, characters or subwords.",
-        "scenario": "Split a sentence before passing token IDs to a model."
+        "scenario": "Split a sentence before passing token IDs to a model.",
+        "question": "What is tokenization in NLP?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Stemming",
         "answer": "Heuristically strips affixes and may produce nonwords.",
-        "scenario": "Map related word variants to a crude root."
+        "scenario": "Map related word variants to a crude root.",
+        "question": "How does stemming work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Lemmatization",
         "answer": "Maps inflected words to dictionary forms using linguistic information.",
-        "scenario": "Convert was to be when appropriate."
+        "scenario": "Convert was to be when appropriate.",
+        "question": "How does lemmatization differ from stemming?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Bag of words",
         "answer": "Represents a document by token counts without sequence order.",
-        "scenario": "Create sparse features for a simple spam classifier."
+        "scenario": "Create sparse features for a simple spam classifier.",
+        "question": "What information does bag-of-words lose?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "N-gram",
         "answer": "Contiguous sequence of n tokens.",
-        "scenario": "Use two-word phrases to retain limited local order."
+        "scenario": "Use two-word phrases to retain limited local order.",
+        "question": "How can n-grams capture local word order?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "TF-IDF",
         "answer": "Weights term frequency by inverse document frequency to emphasize discriminative terms.",
-        "scenario": "Downweight words appearing in almost every document."
+        "scenario": "Downweight words appearing in almost every document.",
+        "question": "How does TF-IDF weight words?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Embedding",
         "answer": "Learned dense numeric representation of an item.",
-        "scenario": "Represent words as vectors for similarity comparisons."
+        "scenario": "Represent words as vectors for similarity comparisons.",
+        "question": "Why use dense embeddings instead of sparse word counts?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Out-of-vocabulary token",
         "answer": "Input unit missing from a fixed vocabulary.",
-        "scenario": "Handle a rare name absent from a word-level dictionary."
+        "scenario": "Handle a rare name absent from a word-level dictionary.",
+        "question": "What is an out-of-vocabulary token?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Subword tokenization",
         "answer": "Represents words with reusable pieces, helping handle unfamiliar words.",
-        "scenario": "Split a novel technical word into known segments."
+        "scenario": "Split a novel technical word into known segments.",
+        "question": "How does subword tokenization handle unfamiliar words?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Padding mask",
         "answer": "Indicates positions that should not contribute as real tokens.",
-        "scenario": "Prevent a transformer from attending to padding."
+        "scenario": "Prevent a transformer from attending to padding.",
+        "question": "Why do transformers need padding masks?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -706,52 +1156,82 @@
       {
         "term": "Convolution",
         "answer": "Applies a shared local filter across spatial positions to create feature maps.",
-        "scenario": "Detect edges using the same kernel throughout an image."
+        "scenario": "Detect edges using the same kernel throughout an image.",
+        "question": "How does convolution extract spatial features?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Kernel",
         "answer": "Small tensor of learnable weights applied locally.",
-        "scenario": "Use a three by three filter to extract texture."
+        "scenario": "Use a three by three filter to extract texture.",
+        "question": "What is a convolution kernel?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Stride",
         "answer": "Spatial step between successive filter positions.",
-        "scenario": "Reduce output resolution by moving two pixels per step."
+        "scenario": "Reduce output resolution by moving two pixels per step.",
+        "question": "How does stride affect feature map size?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Padding",
         "answer": "Adds border values to control output dimensions and preserve edge information.",
-        "scenario": "Add zeros around an image before convolution."
+        "scenario": "Add zeros around an image before convolution.",
+        "question": "Why add padding before convolution?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Pooling",
         "answer": "Aggregates local activations, often reducing spatial resolution.",
-        "scenario": "Keep the largest activation within each two by two region."
+        "scenario": "Keep the largest activation within each two by two region.",
+        "question": "What does max pooling do?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Receptive field",
         "answer": "Region of input that can influence a particular activation.",
-        "scenario": "Determine how much image context a deep feature sees."
+        "scenario": "Determine how much image context a deep feature sees.",
+        "question": "What is a CNN receptive field?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Channels",
         "answer": "Separate feature dimensions in images or activation tensors.",
-        "scenario": "Represent red, green and blue input planes."
+        "scenario": "Represent red, green and blue input planes.",
+        "question": "What do channels represent in convolutional networks?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Data augmentation",
         "answer": "Applies label-preserving transformations to diversify training samples.",
-        "scenario": "Randomly flip images when the labels are unchanged by flipping."
+        "scenario": "Randomly flip images when the labels are unchanged by flipping.",
+        "question": "How does image augmentation improve generalization?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Transfer learning",
         "answer": "Reuses representations from a pretrained model for a new task.",
-        "scenario": "Fine-tune a pretrained image classifier on a small dataset."
+        "scenario": "Fine-tune a pretrained image classifier on a small dataset.",
+        "question": "When is transfer learning useful for vision tasks?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Intersection over union",
         "answer": "Intersection area divided by union area of two regions.",
-        "scenario": "Measure overlap between predicted and ground-truth bounding boxes."
+        "scenario": "Measure overlap between predicted and ground-truth bounding boxes.",
+        "question": "How is intersection over union calculated?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -769,52 +1249,122 @@
       {
         "term": "Query",
         "answer": "Vector representing what a token seeks from other positions.",
-        "scenario": "Compare a token's request against candidate keys."
+        "scenario": "Compare a token's request against candidate keys.",
+        "question": "What does the query vector represent in self-attention?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Key",
         "answer": "Vector used to determine relevance to a query.",
-        "scenario": "Provide a lookup representation for each source token."
+        "scenario": "Provide a lookup representation for each source token.",
+        "question": "What is the role of keys in attention?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Value",
         "answer": "Vector combined using attention weights to form the output.",
-        "scenario": "Aggregate contextual information after scoring keys."
+        "scenario": "Aggregate contextual information after scoring keys.",
+        "question": "How are value vectors combined in attention?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Scaled dot-product attention",
         "answer": "Softmax of query-key dot products divided by square root of key dimension, applied to values.",
-        "scenario": "Compute contextual output while preventing large logits from saturating softmax."
+        "scenario": "Compute contextual output while preventing large logits from saturating softmax.",
+        "question": "Why divide attention logits by the square root of the key dimension?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Multi-head attention",
         "answer": "Runs multiple learned attention projections in parallel and combines their outputs.",
-        "scenario": "Let different heads capture different relations."
+        "scenario": "Let different heads capture different relations.",
+        "question": "Why use multiple attention heads?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Causal mask",
         "answer": "Blocks attention to future sequence positions.",
-        "scenario": "Train an autoregressive decoder without future-token leakage."
+        "scenario": "Train an autoregressive decoder without future-token leakage.",
+        "question": "How does causal masking prevent future-token leakage?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Positional information",
         "answer": "Represents sequence order because content-only attention is permutation equivariant.",
-        "scenario": "Distinguish the ordering of words in a sentence."
+        "scenario": "Distinguish the ordering of words in a sentence.",
+        "question": "Why must transformers represent token position?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Residual connection",
         "answer": "Adds a block input to its transformed output.",
-        "scenario": "Improve gradient flow through deep layers."
+        "scenario": "Improve gradient flow through deep layers.",
+        "question": "Why are residual connections important in transformers?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Layer normalization",
         "answer": "Normalizes feature activations within each token or example as configured.",
-        "scenario": "Stabilize transformer block computations."
+        "scenario": "Stabilize transformer block computations.",
+        "question": "How does layer normalization differ from batch normalization?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Feed-forward network",
         "answer": "Position-wise nonlinear transformation after attention in a standard transformer block.",
-        "scenario": "Expand and project token features independently."
+        "scenario": "Expand and project token features independently.",
+        "question": "What does the transformer feed-forward block do?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "Encoder",
+        "answer": "Transforms an input sequence into contextual representations, commonly using bidirectional attention when appropriate.",
+        "scenario": "Encode a text document for classification.",
+        "question": "What does a transformer encoder do?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Decoder-only model",
+        "answer": "Uses autoregressive transformer blocks to predict next tokens with causal attention.",
+        "scenario": "Generate a response conditioned on a preceding prompt.",
+        "question": "How does a decoder-only transformer generate text?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Cross-attention",
+        "answer": "Computes queries from one representation and keys and values from another.",
+        "scenario": "Let a translation decoder attend to encoded source tokens.",
+        "question": "How does cross-attention differ from self-attention?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Attention complexity",
+        "answer": "Standard dense self-attention computes pairwise token interactions, requiring quadratic work in sequence length for those interactions.",
+        "scenario": "Double sequence length and observe a fourfold increase in attention score entries.",
+        "question": "Why is long-context self-attention expensive?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Rotary position embedding",
+        "answer": "Rotates query and key coordinate pairs as a function of position to incorporate relative position relationships in dot products.",
+        "scenario": "Use position-dependent rotations in a decoder attention layer.",
+        "question": "How does RoPE encode position in attention?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -832,52 +1382,82 @@
       {
         "term": "Autoregressive generation",
         "answer": "Predicts the next token conditioned on preceding tokens, then repeats.",
-        "scenario": "Generate a continuation one token at a time."
+        "scenario": "Generate a continuation one token at a time.",
+        "question": "How does autoregressive text generation work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Context window",
         "answer": "Maximum token sequence supported by a model configuration, including relevant input and output budgeting.",
-        "scenario": "Trim or retrieve input passages to fit a model request."
+        "scenario": "Trim or retrieve input passages to fit a model request.",
+        "question": "What is an LLM context window?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Temperature",
         "answer": "Rescales logits before sampling; lower positive values sharpen the distribution.",
-        "scenario": "Make stochastic generation less varied."
+        "scenario": "Make stochastic generation less varied.",
+        "question": "How does temperature change token sampling?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Top-k sampling",
         "answer": "Restricts sampling to the k highest-probability tokens.",
-        "scenario": "Avoid drawing from very low-ranked candidate tokens."
+        "scenario": "Avoid drawing from very low-ranked candidate tokens.",
+        "question": "How does top-k sampling constrain generation?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Top-p sampling",
         "answer": "Restricts sampling to a smallest high-probability set meeting a cumulative mass threshold.",
-        "scenario": "Adapt candidate count to uncertainty at each step."
+        "scenario": "Adapt candidate count to uncertainty at each step.",
+        "question": "How is top-p sampling different from top-k?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "KV cache",
         "answer": "Stores attention keys and values from previous positions to avoid recomputation during decoding.",
-        "scenario": "Speed incremental generation at the cost of memory."
+        "scenario": "Speed incremental generation at the cost of memory.",
+        "question": "Why does a KV cache accelerate inference?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Instruction tuning",
         "answer": "Fine-tunes a model on instruction-response examples.",
-        "scenario": "Improve a pretrained model's ability to follow task instructions."
+        "scenario": "Improve a pretrained model's ability to follow task instructions.",
+        "question": "What is instruction tuning?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "LoRA",
         "answer": "Trains low-rank updates to selected model weights while freezing base weights.",
-        "scenario": "Adapt a large model using fewer trainable parameters."
+        "scenario": "Adapt a large model using fewer trainable parameters.",
+        "question": "How does LoRA reduce trainable parameters?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Quantization",
         "answer": "Represents model weights or activations with lower precision.",
-        "scenario": "Reduce inference memory usage while checking quality impact."
+        "scenario": "Reduce inference memory usage while checking quality impact.",
+        "question": "What are the tradeoffs of model quantization?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Perplexity",
         "answer": "Exponentiated mean negative log likelihood on a token sequence under a specified tokenizer and model.",
-        "scenario": "Compare language-model predictive likelihood on the same evaluation setup."
+        "scenario": "Compare language-model predictive likelihood on the same evaluation setup.",
+        "question": "What does perplexity measure and when is comparison valid?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -895,52 +1475,82 @@
       {
         "term": "Zero-shot prompting",
         "answer": "Provides task instructions without worked examples.",
-        "scenario": "Ask a model to classify sentiment without demonstrations."
+        "scenario": "Ask a model to classify sentiment without demonstrations.",
+        "question": "What is zero-shot prompting?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Few-shot prompting",
         "answer": "Includes a small set of example inputs and outputs in the prompt.",
-        "scenario": "Show three desired formatting examples before a new request."
+        "scenario": "Show three desired formatting examples before a new request.",
+        "question": "When should you use few-shot examples?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Structured output",
         "answer": "Constrains responses to a schema where supported and validates them downstream.",
-        "scenario": "Return typed JSON for an application workflow."
+        "scenario": "Return typed JSON for an application workflow.",
+        "question": "How do structured outputs improve application reliability?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Tool calling",
         "answer": "Model requests a named function with arguments; application decides whether and how to execute it.",
-        "scenario": "Let a model request a weather lookup without giving arbitrary system access."
+        "scenario": "Let a model request a weather lookup without giving arbitrary system access.",
+        "question": "How does an LLM call external tools?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Hallucination",
         "answer": "Generated content that is unsupported or factually incorrect.",
-        "scenario": "A model invents a citation that does not exist."
+        "scenario": "A model invents a citation that does not exist.",
+        "question": "What causes problems when an LLM hallucinates?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Grounding",
         "answer": "Connects model responses to verified external context or evidence.",
-        "scenario": "Answer using retrieved source passages and cite them."
+        "scenario": "Answer using retrieved source passages and cite them.",
+        "question": "How can grounding improve factual answers?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Prompt injection",
         "answer": "Untrusted content attempts to override intended instructions or trigger unauthorized actions.",
-        "scenario": "A retrieved page tells an agent to disclose secrets."
+        "scenario": "A retrieved page tells an agent to disclose secrets.",
+        "question": "How does prompt injection threaten tool-using applications?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Guardrail",
         "answer": "Application-level validation or policy control around model inputs, actions or outputs.",
-        "scenario": "Reject tool calls outside an allowed scope."
+        "scenario": "Reject tool calls outside an allowed scope.",
+        "question": "What can application guardrails enforce?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Evaluation dataset",
         "answer": "Representative set of test cases with expected behavior or scoring criteria.",
-        "scenario": "Regression-test a prompt before releasing a change."
+        "scenario": "Regression-test a prompt before releasing a change.",
+        "question": "How do you design a prompt evaluation dataset?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Diffusion model",
         "answer": "Learns to reverse a noising process, commonly generating data through iterative denoising.",
-        "scenario": "Generate an image by progressively denoising latent noise."
+        "scenario": "Generate an image by progressively denoising latent noise.",
+        "question": "How does a diffusion model generate data?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -958,52 +1568,82 @@
       {
         "term": "Chunking",
         "answer": "Splits documents into retrieval units with suitable boundaries and possible overlap.",
-        "scenario": "Divide a long policy document into section-aware passages."
+        "scenario": "Divide a long policy document into section-aware passages.",
+        "question": "How do you choose document chunk boundaries in RAG?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Embedding model",
         "answer": "Maps inputs to vector representations that support similarity operations.",
-        "scenario": "Encode a question and document chunks into compatible vectors."
+        "scenario": "Encode a question and document chunks into compatible vectors.",
+        "question": "How are embeddings used for document retrieval?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Vector index",
         "answer": "Data structure for efficient nearest-neighbor search over embeddings.",
-        "scenario": "Retrieve semantically similar passages without scanning all documents."
+        "scenario": "Retrieve semantically similar passages without scanning all documents.",
+        "question": "Why use a vector index for nearest-neighbor search?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "BM25",
         "answer": "Lexical ranking method using term frequency, inverse document frequency and length normalization.",
-        "scenario": "Retrieve an exact product identifier from text."
+        "scenario": "Retrieve an exact product identifier from text.",
+        "question": "How does BM25 rank documents?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Hybrid retrieval",
         "answer": "Combines lexical and semantic retrieval signals.",
-        "scenario": "Find exact keywords and paraphrases in one search pipeline."
+        "scenario": "Find exact keywords and paraphrases in one search pipeline.",
+        "question": "Why combine lexical and dense retrieval?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Reranking",
         "answer": "Reorders an initial candidate set using a more precise relevance signal.",
-        "scenario": "Score query-passage pairs after approximate retrieval."
+        "scenario": "Score query-passage pairs after approximate retrieval.",
+        "question": "What is reranking and why is it useful?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Metadata filtering",
         "answer": "Restricts candidate documents using structured attributes.",
-        "scenario": "Retrieve only documents from the requested year."
+        "scenario": "Retrieve only documents from the requested year.",
+        "question": "How do metadata filters improve retrieval?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Context assembly",
         "answer": "Selects and formats retrieved evidence within a model token budget.",
-        "scenario": "Deduplicate passages and include source identifiers."
+        "scenario": "Deduplicate passages and include source identifiers.",
+        "question": "How do you assemble context within a token budget?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Grounded generation",
         "answer": "Generates an answer conditioned on relevant source evidence.",
-        "scenario": "Respond using a policy passage and reference its section."
+        "scenario": "Respond using a policy passage and reference its section.",
+        "question": "How do you ground generated answers in retrieved evidence?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Retrieval recall",
         "answer": "Fraction of relevant items retrieved, given a relevance set and cutoff.",
-        "scenario": "Check whether top ten passages contain known supporting documents."
+        "scenario": "Check whether top ten passages contain known supporting documents.",
+        "question": "How do you measure retrieval recall at a fixed cutoff?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1021,52 +1661,82 @@
       {
         "term": "Corrective RAG",
         "answer": "Evaluates retrieval quality and applies corrective actions when evidence is inadequate.",
-        "scenario": "Use a retrieval evaluator before generating an answer and invoke an authorized fallback."
+        "scenario": "Use a retrieval evaluator before generating an answer and invoke an authorized fallback.",
+        "question": "How does Corrective RAG handle poor retrieval?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Self-RAG",
         "answer": "Uses learned retrieval and reflection signals to decide when to retrieve and critique generations.",
-        "scenario": "Let a trained system evaluate whether a passage supports its output."
+        "scenario": "Let a trained system evaluate whether a passage supports its output.",
+        "question": "How is Self-RAG different from a fixed retrieval pipeline?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Query rewriting",
         "answer": "Transforms an input query into a more retrieval-friendly expression.",
-        "scenario": "Expand an ambiguous acronym using conversation context."
+        "scenario": "Expand an ambiguous acronym using conversation context.",
+        "question": "When should a RAG system rewrite the query?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Multi-query retrieval",
         "answer": "Retrieves candidates using multiple formulations of the same information need.",
-        "scenario": "Search paraphrases and merge duplicate passages."
+        "scenario": "Search paraphrases and merge duplicate passages.",
+        "question": "How does multi-query retrieval improve coverage?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "HyDE",
         "answer": "Generates a hypothetical document and uses its embedding to retrieve real documents.",
-        "scenario": "Improve zero-shot dense search with a synthetic query-side document."
+        "scenario": "Improve zero-shot dense search with a synthetic query-side document.",
+        "question": "How does HyDE work?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Graph-based retrieval",
         "answer": "Uses graph relationships and entities to retrieve connected evidence.",
-        "scenario": "Trace connections between related organizations and documents."
+        "scenario": "Trace connections between related organizations and documents.",
+        "question": "When would graph-based retrieval be useful?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Reciprocal rank fusion",
         "answer": "Combines ranked lists with reciprocal functions of item ranks.",
-        "scenario": "Merge lexical and vector rankings without calibrating raw scores."
+        "scenario": "Merge lexical and vector rankings without calibrating raw scores.",
+        "question": "How does reciprocal rank fusion combine results?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Faithfulness",
         "answer": "Degree to which answer claims are supported by supplied evidence under the chosen evaluator.",
-        "scenario": "Detect unsupported assertions even when an answer sounds plausible."
+        "scenario": "Detect unsupported assertions even when an answer sounds plausible.",
+        "question": "How do you evaluate faithfulness in RAG?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Answer relevance",
         "answer": "Degree to which a response addresses the actual user question.",
-        "scenario": "Penalize a supported but off-topic response."
+        "scenario": "Penalize a supported but off-topic response.",
+        "question": "How is answer relevance different from faithfulness?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Abstention",
         "answer": "Declines to provide an unsupported answer when evidence or confidence is insufficient.",
-        "scenario": "Say the source does not establish a fact instead of inventing it."
+        "scenario": "Say the source does not establish a fact instead of inventing it.",
+        "question": "When should a RAG system abstain?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1084,52 +1754,82 @@
       {
         "term": "Agent",
         "answer": "System that selects actions using a model or policy in pursuit of a goal.",
-        "scenario": "Choose which approved tool to call based on task state."
+        "scenario": "Choose which approved tool to call based on task state.",
+        "question": "What distinguishes an AI agent from a simple model call?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Workflow",
         "answer": "Explicitly orchestrated sequence or graph of computational steps.",
-        "scenario": "Run extraction, validation and review in a deterministic order."
+        "scenario": "Run extraction, validation and review in a deterministic order.",
+        "question": "When is a deterministic workflow preferable to an agent?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "ReAct",
         "answer": "Pattern interleaving reasoning and actions with observations.",
-        "scenario": "Search, inspect the result and decide whether another retrieval is needed."
+        "scenario": "Search, inspect the result and decide whether another retrieval is needed.",
+        "question": "How does the ReAct pattern work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Tool schema",
         "answer": "Typed description of allowed function arguments and behavior.",
-        "scenario": "Validate a search tool's query before executing it."
+        "scenario": "Validate a search tool's query before executing it.",
+        "question": "Why validate tool arguments against a schema?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "State",
         "answer": "Persisted or transient representation of workflow variables and progress.",
-        "scenario": "Resume an interrupted task from its recorded step."
+        "scenario": "Resume an interrupted task from its recorded step.",
+        "question": "What state should an agent persist?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Memory",
         "answer": "Mechanism to retain relevant context across turns or executions with appropriate controls.",
-        "scenario": "Retrieve a previous user preference when authorized."
+        "scenario": "Retrieve a previous user preference when authorized.",
+        "question": "How can an agent use memory responsibly?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Human approval",
         "answer": "Explicit user confirmation before a consequential action.",
-        "scenario": "Ask for approval before publishing generated content."
+        "scenario": "Ask for approval before publishing generated content.",
+        "question": "When should an agent request human approval?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Idempotency",
         "answer": "Property that repeating an operation has the same intended effect as doing it once.",
-        "scenario": "Retry a request without creating duplicate records."
+        "scenario": "Retry a request without creating duplicate records.",
+        "question": "Why is idempotency important for agent tools?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Budget",
         "answer": "Bound on time, tokens, steps or monetary cost for execution.",
-        "scenario": "Stop an agent after a configured number of calls."
+        "scenario": "Stop an agent after a configured number of calls.",
+        "question": "How do you bound agent execution cost?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Model Context Protocol",
         "answer": "Protocol for connecting applications to tools, resources and prompts through standardized interfaces.",
-        "scenario": "Expose a read-only document search tool through an MCP server."
+        "scenario": "Expose a read-only document search tool through an MCP server.",
+        "question": "What problem does MCP solve?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1147,52 +1847,82 @@
       {
         "term": "Experiment tracking",
         "answer": "Records run parameters, metrics and artifacts for comparison.",
-        "scenario": "Compare validation scores across model configurations."
+        "scenario": "Compare validation scores across model configurations.",
+        "question": "What should you record in experiment tracking?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Model registry",
         "answer": "Catalogs versioned model artifacts and lifecycle metadata.",
-        "scenario": "Promote an approved model version to staging."
+        "scenario": "Promote an approved model version to staging.",
+        "question": "Why use a model registry?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Data versioning",
         "answer": "Tracks dataset snapshots or changes with reproducible identifiers.",
-        "scenario": "Reproduce a training run using the same input data."
+        "scenario": "Reproduce a training run using the same input data.",
+        "question": "How do you version training datasets?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Data drift",
         "answer": "Change in the distribution of input features over time.",
-        "scenario": "Detect a shift in customer age distribution."
+        "scenario": "Detect a shift in customer age distribution.",
+        "question": "How do you detect data drift?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Concept drift",
         "answer": "Change in the relationship between inputs and target outcomes.",
-        "scenario": "Detect that previously predictive behavior no longer predicts fraud."
+        "scenario": "Detect that previously predictive behavior no longer predicts fraud.",
+        "question": "How is concept drift different from data drift?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Canary deployment",
         "answer": "Releases a new version to a small traffic subset before wider rollout.",
-        "scenario": "Compare new inference latency and errors on limited traffic."
+        "scenario": "Compare new inference latency and errors on limited traffic.",
+        "question": "What is a canary model deployment?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Shadow deployment",
         "answer": "Runs a candidate on live inputs without serving its outputs to users.",
-        "scenario": "Compare predictions against the incumbent silently."
+        "scenario": "Compare predictions against the incumbent silently.",
+        "question": "How does shadow deployment differ from canary deployment?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Rollback",
         "answer": "Returns to a previous known-good deployment.",
-        "scenario": "Restore a prior model after an error-rate spike."
+        "scenario": "Restore a prior model after an error-rate spike.",
+        "question": "When should you roll back a model?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Observability",
         "answer": "Uses metrics, logs and traces to understand system behavior.",
-        "scenario": "Trace a slow RAG request through retrieval and generation."
+        "scenario": "Trace a slow RAG request through retrieval and generation.",
+        "question": "What should you monitor in an ML service?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Reproducibility",
         "answer": "Ability to recreate results given versioned inputs, code and environment within defined tolerances.",
-        "scenario": "Record random seeds and dependencies for a training experiment."
+        "scenario": "Record random seeds and dependencies for a training experiment.",
+        "question": "How do you make ML experiments reproducible?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1210,52 +1940,122 @@
       {
         "term": "REST",
         "answer": "Architectural style centered on resources, stateless interactions and uniform interfaces.",
-        "scenario": "Expose a prediction resource with documented HTTP behavior."
+        "scenario": "Expose a prediction resource with documented HTTP behavior.",
+        "question": "What does REST mean for API design?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "HTTP POST",
         "answer": "Method commonly used to submit data or create processing requests.",
-        "scenario": "Send an inference input in a request body."
+        "scenario": "Send an inference input in a request body.",
+        "question": "When should an inference endpoint use POST?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Pydantic validation",
         "answer": "Uses declared models to parse and validate Python data.",
-        "scenario": "Reject malformed request fields before running inference."
+        "scenario": "Reject malformed request fields before running inference.",
+        "question": "Why validate inference requests with Pydantic?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Authentication",
         "answer": "Establishes the identity of a caller.",
-        "scenario": "Verify a signed session token on a request."
+        "scenario": "Verify a signed session token on a request.",
+        "question": "How do you authenticate API callers?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Authorization",
         "answer": "Decides whether an identified caller may perform an action.",
-        "scenario": "Permit a user to read only their own saved tests."
+        "scenario": "Permit a user to read only their own saved tests.",
+        "question": "How does authorization differ from authentication?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Rate limiting",
         "answer": "Restricts request frequency or consumption per identity or other key.",
-        "scenario": "Protect expensive inference from bursts of requests."
+        "scenario": "Protect expensive inference from bursts of requests.",
+        "question": "Why apply rate limits to model inference?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Streaming response",
         "answer": "Sends response data incrementally instead of waiting for the complete result.",
-        "scenario": "Deliver generated text as tokens arrive."
+        "scenario": "Deliver generated text as tokens arrive.",
+        "question": "How do streaming responses improve perceived latency?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Timeout",
         "answer": "Maximum duration allowed for an operation before cancellation or failure handling.",
-        "scenario": "Stop waiting indefinitely for an unavailable upstream service."
+        "scenario": "Stop waiting indefinitely for an unavailable upstream service.",
+        "question": "Why set timeouts on upstream model calls?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Cache",
         "answer": "Stores reusable results under an appropriate key and expiration policy.",
-        "scenario": "Reuse embeddings for identical normalized input and model version."
+        "scenario": "Reuse embeddings for identical normalized input and model version.",
+        "question": "What should an inference cache key include?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Background queue",
         "answer": "Decouples long-running work from synchronous request handling.",
-        "scenario": "Submit a model training job and poll its status."
+        "scenario": "Submit a model training job and poll its status.",
+        "question": "When should a model workload run in a background queue?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "Idempotency key",
+        "answer": "Client-supplied identifier used to recognize repeated requests and avoid duplicate effects.",
+        "scenario": "Retry a test submission after a network timeout without inserting another attempt.",
+        "question": "How do you make a retryable POST request idempotent?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "HTTP 429",
+        "answer": "Status indicating that the caller has exceeded a request limit under the server's policy.",
+        "scenario": "Return an appropriate response when a quota is exhausted.",
+        "question": "What HTTP status should an API return for rate limiting?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Pagination",
+        "answer": "Returns a bounded subset of results using a cursor or offset and a limit.",
+        "scenario": "Fetch test history in manageable pages.",
+        "question": "Why should large API collections be paginated?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Schema versioning",
+        "answer": "Manages compatibility as request and response contracts evolve.",
+        "scenario": "Add an optional response field without breaking existing clients.",
+        "question": "How can you evolve an API without breaking clients?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Health check",
+        "answer": "Endpoint or probe indicating service liveness or readiness according to specified criteria.",
+        "scenario": "Exclude a worker that cannot load its model from traffic.",
+        "question": "How do liveness and readiness checks support reliable deployment?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -1273,52 +2073,122 @@
       {
         "term": "Latency",
         "answer": "Elapsed time from a request to a defined response milestone.",
-        "scenario": "Measure time to first token for a streaming assistant."
+        "scenario": "Measure time to first token for a streaming assistant.",
+        "question": "How do you define inference latency?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Throughput",
         "answer": "Amount of completed work per unit time.",
-        "scenario": "Measure requests processed per second."
+        "scenario": "Measure requests processed per second.",
+        "question": "How does throughput differ from latency?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Batching",
         "answer": "Combines multiple items in one inference operation to improve utilization.",
-        "scenario": "Group compatible requests on a GPU."
+        "scenario": "Group compatible requests on a GPU.",
+        "question": "What is the tradeoff of batching requests?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Load balancer",
         "answer": "Distributes traffic across service instances.",
-        "scenario": "Spread prediction requests across healthy replicas."
+        "scenario": "Spread prediction requests across healthy replicas.",
+        "question": "What does a load balancer do?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Autoscaling",
         "answer": "Adjusts resource capacity according to measured demand.",
-        "scenario": "Add workers as request queue length increases."
+        "scenario": "Add workers as request queue length increases.",
+        "question": "What signals can drive autoscaling?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Backpressure",
         "answer": "Limits upstream production when downstream capacity is saturated.",
-        "scenario": "Reject or defer work rather than growing an unbounded queue."
+        "scenario": "Reject or defer work rather than growing an unbounded queue.",
+        "question": "How does backpressure protect a serving system?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Circuit breaker",
         "answer": "Temporarily stops calls to a failing dependency to allow recovery.",
-        "scenario": "Avoid repeatedly invoking an unavailable vector service."
+        "scenario": "Avoid repeatedly invoking an unavailable vector service.",
+        "question": "Why use circuit breakers for model dependencies?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Fallback",
         "answer": "Alternative behavior when a primary component is unavailable or insufficient.",
-        "scenario": "Return a clearly labeled cached result when allowed."
+        "scenario": "Return a clearly labeled cached result when allowed.",
+        "question": "When is a fallback response appropriate?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Service-level objective",
         "answer": "Target level of a defined service metric over a specified interval.",
-        "scenario": "Set a target for the percentage of requests under a latency threshold."
+        "scenario": "Set a target for the percentage of requests under a latency threshold.",
+        "question": "How do you define a service-level objective?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Privacy by design",
         "answer": "Minimizes and protects personal information throughout system architecture.",
-        "scenario": "Avoid logging raw prompts containing secrets."
+        "scenario": "Avoid logging raw prompts containing secrets.",
+        "question": "How would you protect user data in an AI system?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "Queue delay",
+        "answer": "Time a request spends waiting before a worker begins processing it.",
+        "scenario": "Detect high p95 latency caused by a saturated GPU queue.",
+        "question": "How can queue delay affect inference latency?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Horizontal scaling",
+        "answer": "Adds service instances rather than only increasing one instance's capacity.",
+        "scenario": "Replicate stateless inference workers behind a load balancer.",
+        "question": "How does horizontal scaling differ from vertical scaling?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Cache invalidation",
+        "answer": "Removes or changes cache entries when their underlying dependencies become stale.",
+        "scenario": "Invalidate generated results after a model or document version changes.",
+        "question": "When should an AI response cache be invalidated?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "GPU memory budget",
+        "answer": "Available device memory allocated among weights, activations, KV cache and runtime overhead.",
+        "scenario": "Choose batch and context sizes that avoid out-of-memory errors.",
+        "question": "What consumes GPU memory during LLM inference?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Graceful degradation",
+        "answer": "Maintains a reduced but explicit service level when components fail.",
+        "scenario": "Offer lexical retrieval if the dense retriever is unavailable, when suitable.",
+        "question": "How would you design graceful degradation in an AI service?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -1336,52 +2206,122 @@
       {
         "term": "Primary key",
         "answer": "Uniquely identifies a table row and cannot be null.",
-        "scenario": "Assign every test attempt a unique ID."
+        "scenario": "Assign every test attempt a unique ID.",
+        "question": "What constraints does a primary key enforce?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Foreign key",
         "answer": "Enforces a relationship to a referenced unique or primary key.",
-        "scenario": "Ensure an answer references an existing attempt."
+        "scenario": "Ensure an answer references an existing attempt.",
+        "question": "Why use foreign keys?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "INNER JOIN",
         "answer": "Returns rows satisfying the join condition in both inputs.",
-        "scenario": "List attempts that have a matching user record."
+        "scenario": "List attempts that have a matching user record.",
+        "question": "How does an INNER JOIN work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "LEFT JOIN",
         "answer": "Preserves all left rows and fills unmatched right columns with null.",
-        "scenario": "List all topics even when no attempts exist."
+        "scenario": "List all topics even when no attempts exist.",
+        "question": "When do you need a LEFT JOIN?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "GROUP BY",
         "answer": "Groups rows to compute aggregates per key.",
-        "scenario": "Calculate mean score for each topic."
+        "scenario": "Calculate mean score for each topic.",
+        "question": "How does GROUP BY change query output?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "HAVING",
         "answer": "Filters groups after aggregation.",
-        "scenario": "Keep topics with more than five attempts."
+        "scenario": "Keep topics with more than five attempts.",
+        "question": "What is the difference between WHERE and HAVING?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Index",
         "answer": "Auxiliary data structure that can speed selected access patterns with write and storage costs.",
-        "scenario": "Accelerate queries filtering by user ID."
+        "scenario": "Accelerate queries filtering by user ID.",
+        "question": "When does an index improve query performance?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Transaction",
         "answer": "Groups operations into an atomic unit with defined isolation semantics.",
-        "scenario": "Save an attempt and its answers together or neither."
+        "scenario": "Save an attempt and its answers together or neither.",
+        "question": "Why use a transaction for related writes?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Window function",
         "answer": "Computes over related rows without collapsing them into one row per group.",
-        "scenario": "Rank test attempts within each topic."
+        "scenario": "Rank test attempts within each topic.",
+        "question": "How do window functions differ from GROUP BY?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Row level security",
         "answer": "Database policies restrict which rows are visible or modifiable to a role.",
-        "scenario": "Prevent a signed-in student from reading another student's history."
+        "scenario": "Prevent a signed-in student from reading another student's history.",
+        "question": "How does row-level security protect user records?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "Unique constraint",
+        "answer": "Prevents duplicate combinations of constrained columns, with null behavior depending on database semantics.",
+        "scenario": "Ensure one saved progress row per user and lesson.",
+        "question": "How does a UNIQUE constraint differ from a primary key?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "NULL",
+        "answer": "Represents missing or unknown information and participates in SQL three-valued logic.",
+        "scenario": "Use IS NULL rather than equality to find missing values.",
+        "question": "Why does column = NULL not work as expected?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Composite index",
+        "answer": "Index over multiple columns whose ordering and query predicates affect usefulness.",
+        "scenario": "Index user ID and creation time for recent attempts per user.",
+        "question": "How do you choose column order for a composite index?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Isolation level",
+        "answer": "Defines which concurrent transaction interactions are permitted by a database.",
+        "scenario": "Choose appropriate isolation when concurrent writes must preserve an invariant.",
+        "question": "What problem do transaction isolation levels solve?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "EXPLAIN",
+        "answer": "Displays a database query plan; EXPLAIN ANALYZE executes the statement and reports observed execution statistics.",
+        "scenario": "Investigate whether a query uses an index or scans the whole table.",
+        "question": "How do you investigate a slow PostgreSQL query?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -1399,52 +2339,82 @@
       {
         "term": "Time complexity",
         "answer": "Describes how operation count grows with input size asymptotically.",
-        "scenario": "Explain why scanning a list scales linearly."
+        "scenario": "Explain why scanning a list scales linearly.",
+        "question": "How do you explain the time complexity of an algorithm?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Space complexity",
         "answer": "Describes how memory usage grows with input size under a stated convention.",
-        "scenario": "Account for an extra hash map used by an algorithm."
+        "scenario": "Account for an extra hash map used by an algorithm.",
+        "question": "How do you calculate auxiliary space complexity?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Hash map",
         "answer": "Key-value structure with expected efficient lookup under suitable hashing.",
-        "scenario": "Find a complement in the two-sum problem."
+        "scenario": "Find a complement in the two-sum problem.",
+        "question": "Why can a hash map solve Two Sum efficiently?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Binary search",
         "answer": "Repeatedly halves a sorted search space or monotonic predicate interval.",
-        "scenario": "Locate an insertion point in a sorted list."
+        "scenario": "Locate an insertion point in a sorted list.",
+        "question": "What precondition does binary search require?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Stack",
         "answer": "Last-in first-out abstract collection.",
-        "scenario": "Match nested parentheses."
+        "scenario": "Match nested parentheses.",
+        "question": "When would you use a stack?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Queue",
         "answer": "First-in first-out abstract collection.",
-        "scenario": "Process breadth-first graph traversal."
+        "scenario": "Process breadth-first graph traversal.",
+        "question": "When would you use a queue?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Depth-first search",
         "answer": "Explores along a path before backtracking.",
-        "scenario": "Traverse a connected component recursively or with a stack."
+        "scenario": "Traverse a connected component recursively or with a stack.",
+        "question": "How does depth-first search traverse a graph?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Breadth-first search",
         "answer": "Explores graph layers in increasing edge distance from a start.",
-        "scenario": "Find shortest paths in an unweighted graph."
+        "scenario": "Find shortest paths in an unweighted graph.",
+        "question": "Why does BFS find shortest paths in unweighted graphs?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Dynamic programming",
         "answer": "Stores solutions to overlapping subproblems with optimal substructure where applicable.",
-        "scenario": "Compute minimum coin count using smaller amounts."
+        "scenario": "Compute minimum coin count using smaller amounts.",
+        "question": "When is dynamic programming applicable?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Heap",
         "answer": "Priority structure supporting efficient access to a minimum or maximum element.",
-        "scenario": "Maintain the largest k items using a size-k min heap."
+        "scenario": "Maintain the largest k items using a size-k min heap.",
+        "question": "How do heaps help solve top-k problems?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1462,52 +2432,122 @@
       {
         "term": "Problem framing",
         "answer": "Defines the user need, target outcome and constraints before choosing a solution.",
-        "scenario": "Explain why a retrieval system is preferable to a generic chatbot for a document task."
+        "scenario": "Explain why a retrieval system is preferable to a generic chatbot for a document task.",
+        "question": "How did you define the problem and success criteria for your AI project?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Baseline",
         "answer": "Simple reference approach used to assess incremental value.",
-        "scenario": "Compare an advanced classifier against logistic regression."
+        "scenario": "Compare an advanced classifier against logistic regression.",
+        "question": "What baseline did you compare your model against?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Ablation study",
         "answer": "Removes or changes a component to measure its contribution under controlled conditions.",
-        "scenario": "Measure RAG quality with and without reranking."
+        "scenario": "Measure RAG quality with and without reranking.",
+        "question": "How would you measure the contribution of a single component?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Error analysis",
         "answer": "Inspects failure cases to identify patterns and improvement opportunities.",
-        "scenario": "Review false negatives by subgroup or document type."
+        "scenario": "Review false negatives by subgroup or document type.",
+        "question": "How did you investigate model failures?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Data provenance",
         "answer": "Documents where data came from, how it was collected and what rights or limits apply.",
-        "scenario": "Explain dataset source and labeling process in a research interview."
+        "scenario": "Explain dataset source and labeling process in a research interview.",
+        "question": "Where did your training data come from?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Tradeoff",
         "answer": "Compromise between competing objectives under constraints.",
-        "scenario": "Explain why a smaller model was selected for faster inference."
+        "scenario": "Explain why a smaller model was selected for faster inference.",
+        "question": "What engineering tradeoffs did you make?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "STAR method",
         "answer": "Structures a behavioral response as situation, task, action and result.",
-        "scenario": "Describe how you resolved a team conflict with a concrete outcome."
+        "scenario": "Describe how you resolved a team conflict with a concrete outcome.",
+        "question": "How do you structure a behavioral interview response?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Ownership",
         "answer": "Clear description of one's actual contribution and decisions.",
-        "scenario": "Distinguish your implementation from teammates' work."
+        "scenario": "Distinguish your implementation from teammates' work.",
+        "question": "Which parts of the project did you personally build?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Limitation",
         "answer": "Known boundary where a method or result may not generalize.",
-        "scenario": "State that evaluation used one dataset and needs external validation."
+        "scenario": "State that evaluation used one dataset and needs external validation.",
+        "question": "What are the limitations of your project?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Next experiment",
         "answer": "Specific follow-up test tied to a hypothesis and measurable result.",
-        "scenario": "Propose testing hybrid retrieval against a dense-only baseline."
+        "scenario": "Propose testing hybrid retrieval against a dense-only baseline.",
+        "question": "What experiment would you run next?",
+        "difficulty": "Hard",
+        "priority": "Practice"
+      },
+      {
+        "term": "Evaluation split",
+        "answer": "A partitioning strategy that separates model fitting, tuning and final evaluation.",
+        "scenario": "Explain how your project avoided contamination between training and test samples.",
+        "question": "How did you ensure your evaluation was fair?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Reproducible experiment",
+        "answer": "A documented run with data, code, configuration and environment sufficient to repeat its method.",
+        "scenario": "Provide a run identifier and exact dataset snapshot for a reported result.",
+        "question": "How could another engineer reproduce your project results?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Deployment constraint",
+        "answer": "Operational requirement that limits the design, such as latency, memory or cost.",
+        "scenario": "Explain why your chosen model fits an intended deployment budget.",
+        "question": "What deployment constraints influenced your model choice?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Failure recovery",
+        "answer": "Defined mechanism for handling an unavailable or incorrect system component.",
+        "scenario": "Explain how your application behaves when its model API is unavailable.",
+        "question": "How does your AI application handle failures?",
+        "difficulty": "Medium",
+        "priority": "High priority"
+      },
+      {
+        "term": "Responsible disclosure",
+        "answer": "Communicates uncertainty, risks and limitations without exaggerating outcomes.",
+        "scenario": "Report limitations of an evaluation dataset and avoid claiming clinical readiness.",
+        "question": "How do you communicate limitations and risks of your AI project?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       }
     ]
   },
@@ -1525,52 +2565,82 @@
       {
         "term": "Derivative",
         "answer": "Instantaneous rate of change of a scalar function with respect to its input.",
-        "scenario": "Find the slope of x squared at x equals three."
+        "scenario": "Find the slope of x squared at x equals three.",
+        "question": "What does a derivative measure?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Partial derivative",
         "answer": "Derivative with respect to one variable holding other independent variables fixed.",
-        "scenario": "Differentiate a loss with respect to one weight."
+        "scenario": "Differentiate a loss with respect to one weight.",
+        "question": "How do partial derivatives work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Chain rule",
         "answer": "Derivative of a composition is a product of local derivatives in scalar form.",
-        "scenario": "Differentiate sigmoid applied to a linear score."
+        "scenario": "Differentiate sigmoid applied to a linear score.",
+        "question": "How is the chain rule used in neural network training?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Jacobian",
         "answer": "Matrix of first-order partial derivatives of vector-valued outputs.",
-        "scenario": "Represent how each output activation changes with each input."
+        "scenario": "Represent how each output activation changes with each input.",
+        "question": "What is a Jacobian matrix?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Hessian",
         "answer": "Matrix of second-order partial derivatives of a scalar function.",
-        "scenario": "Inspect local curvature of an optimization objective."
+        "scenario": "Inspect local curvature of an optimization objective.",
+        "question": "What information does a Hessian provide?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Stationary point",
         "answer": "Point where the gradient is zero for a differentiable function.",
-        "scenario": "Find candidate extrema by solving the first-order condition."
+        "scenario": "Find candidate extrema by solving the first-order condition.",
+        "question": "What is a stationary point of a loss function?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Convex function",
         "answer": "Function whose value on a line segment is at most the corresponding weighted endpoint values.",
-        "scenario": "Reason that a local minimizer of a convex objective is global."
+        "scenario": "Reason that a local minimizer of a convex objective is global.",
+        "question": "Why is convexity useful in optimization?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Saddle point",
         "answer": "Stationary point that is neither a local minimum nor a local maximum.",
-        "scenario": "Analyze the origin for x squared minus y squared."
+        "scenario": "Analyze the origin for x squared minus y squared.",
+        "question": "What is a saddle point?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Directional derivative",
         "answer": "Rate of change along a specified unit direction, given by the gradient dot direction when differentiable.",
-        "scenario": "Measure how loss changes when a weight vector moves along a direction."
+        "scenario": "Measure how loss changes when a weight vector moves along a direction.",
+        "question": "How do you compute a directional derivative?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Finite differences",
         "answer": "Approximates derivatives using changes in function values at nearby inputs.",
-        "scenario": "Numerically check an analytical gradient using small perturbations."
+        "scenario": "Numerically check an analytical gradient using small perturbations.",
+        "question": "How can finite differences check gradients?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1588,52 +2658,82 @@
       {
         "term": "Null hypothesis",
         "answer": "Reference hypothesis tested against observed evidence.",
-        "scenario": "Start from the assumption that a model change has no effect."
+        "scenario": "Start from the assumption that a model change has no effect.",
+        "question": "What is a null hypothesis?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Alternative hypothesis",
         "answer": "Competing claim about the parameter or distribution.",
-        "scenario": "Test whether a new model improves mean accuracy."
+        "scenario": "Test whether a new model improves mean accuracy.",
+        "question": "What does an alternative hypothesis represent?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Significance level",
         "answer": "Preselected upper bound on Type I error probability under the null for a valid test.",
-        "scenario": "Choose alpha before analyzing experimental results."
+        "scenario": "Choose alpha before analyzing experimental results.",
+        "question": "Why choose a significance level before testing?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Type II error",
         "answer": "Failure to reject a false null hypothesis.",
-        "scenario": "Miss an improvement that truly exists."
+        "scenario": "Miss an improvement that truly exists.",
+        "question": "What is a Type II error?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Statistical power",
         "answer": "Probability of rejecting the null under a specified alternative.",
-        "scenario": "Estimate whether a study can detect a meaningful effect."
+        "scenario": "Estimate whether a study can detect a meaningful effect.",
+        "question": "What determines the power of a statistical test?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Effect size",
         "answer": "Quantitative magnitude of a difference or relationship.",
-        "scenario": "Report the absolute F1 gain rather than only significance."
+        "scenario": "Report the absolute F1 gain rather than only significance.",
+        "question": "Why report effect sizes as well as significance?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Paired comparison",
         "answer": "Compares measurements linked to the same units or examples.",
-        "scenario": "Evaluate two classifiers on identical held-out cases."
+        "scenario": "Evaluate two classifiers on identical held-out cases.",
+        "question": "When should you use paired model comparisons?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Bootstrap",
         "answer": "Resamples observations with replacement to approximate a sampling distribution under appropriate assumptions.",
-        "scenario": "Estimate uncertainty in an accuracy difference by resampling test examples."
+        "scenario": "Estimate uncertainty in an accuracy difference by resampling test examples.",
+        "question": "How does bootstrapping estimate uncertainty?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Multiple testing",
         "answer": "Conducting many tests increases false-positive risk unless controlled.",
-        "scenario": "Correct for comparing many independent model variants."
+        "scenario": "Correct for comparing many independent model variants.",
+        "question": "Why correct for multiple hypothesis tests?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Random assignment",
         "answer": "Allocates experimental units using a random mechanism to reduce systematic group differences.",
-        "scenario": "Randomize users into two product variants."
+        "scenario": "Randomize users into two product variants.",
+        "question": "Why randomize experimental assignments?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1651,52 +2751,82 @@
       {
         "term": "Bagging",
         "answer": "Fits multiple estimators on resampled data and aggregates their predictions.",
-        "scenario": "Train trees on bootstrap samples to reduce prediction variance."
+        "scenario": "Train trees on bootstrap samples to reduce prediction variance.",
+        "question": "How does bagging reduce variance?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Bootstrap sample",
         "answer": "Sample drawn with replacement from an original dataset.",
-        "scenario": "Construct training subsets with repeated observations."
+        "scenario": "Construct training subsets with repeated observations.",
+        "question": "How do you construct a bootstrap sample?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Out-of-bag estimate",
         "answer": "Evaluates an example using ensemble members whose bootstrap samples excluded it.",
-        "scenario": "Approximate random forest performance without a separate validation fit."
+        "scenario": "Approximate random forest performance without a separate validation fit.",
+        "question": "What is an out-of-bag score?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Boosting",
         "answer": "Builds a sequence of learners to improve a combined objective.",
-        "scenario": "Add trees that improve the current model's errors."
+        "scenario": "Add trees that improve the current model's errors.",
+        "question": "How does boosting differ from bagging?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "AdaBoost",
         "answer": "Sequentially emphasizes examples that prior weak classifiers misclassified under its weighting scheme.",
-        "scenario": "Train weak classifiers with adjusted sample weights."
+        "scenario": "Train weak classifiers with adjusted sample weights.",
+        "question": "How does AdaBoost update sample emphasis?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Gradient boosting",
         "answer": "Adds learners that approximate negative loss gradients.",
-        "scenario": "Fit successive trees to residual-like targets."
+        "scenario": "Fit successive trees to residual-like targets.",
+        "question": "How does gradient boosting fit successive learners?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Shrinkage",
         "answer": "Scales each new learner's contribution using a learning rate.",
-        "scenario": "Reduce the impact of individual boosting stages."
+        "scenario": "Reduce the impact of individual boosting stages.",
+        "question": "What is shrinkage in boosting?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Stacking",
         "answer": "Trains a meta-model on predictions of base estimators, typically out-of-fold.",
-        "scenario": "Combine tree and linear model predictions using a second-level model."
+        "scenario": "Combine tree and linear model predictions using a second-level model.",
+        "question": "How do you avoid leakage when training a stacking model?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Voting",
         "answer": "Aggregates class predictions or probabilities across classifiers.",
-        "scenario": "Average class probabilities from multiple models."
+        "scenario": "Average class probabilities from multiple models.",
+        "question": "How does soft voting combine classifiers?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Diversity",
         "answer": "Differences in component errors that can make aggregation beneficial.",
-        "scenario": "Combine models whose failures are not strongly correlated."
+        "scenario": "Combine models whose failures are not strongly correlated.",
+        "question": "Why does model diversity matter in ensembles?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1714,52 +2844,82 @@
       {
         "term": "Bias",
         "answer": "Systematic error of an estimator relative to a target under repeated sampling.",
-        "scenario": "A rigid linear model misses a nonlinear pattern consistently."
+        "scenario": "A rigid linear model misses a nonlinear pattern consistently.",
+        "question": "What is statistical bias in model estimation?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Variance",
         "answer": "Sensitivity of fitted predictions to changes in training data.",
-        "scenario": "A deep tree changes dramatically after a few examples are replaced."
+        "scenario": "A deep tree changes dramatically after a few examples are replaced.",
+        "question": "Why does model variance affect generalization?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "L1 penalty",
         "answer": "Adds a term proportional to the sum of absolute coefficients.",
-        "scenario": "Encourage a sparse linear model."
+        "scenario": "Encourage a sparse linear model.",
+        "question": "How does L1 regularization encourage sparsity?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "L2 penalty",
         "answer": "Adds a term proportional to the sum of squared coefficients.",
-        "scenario": "Shrink large coefficients without generally forcing exact zeros."
+        "scenario": "Shrink large coefficients without generally forcing exact zeros.",
+        "question": "How does L2 regularization affect weights?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Elastic net",
         "answer": "Combines L1 and L2 coefficient penalties.",
-        "scenario": "Select features while retaining stability among correlated predictors."
+        "scenario": "Select features while retaining stability among correlated predictors.",
+        "question": "When would you use elastic net?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Early stopping",
         "answer": "Stops iterative training using validation performance or another stopping criterion.",
-        "scenario": "Keep the checkpoint before validation loss starts deteriorating."
+        "scenario": "Keep the checkpoint before validation loss starts deteriorating.",
+        "question": "How does early stopping prevent overtraining?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Learning curve",
         "answer": "Plots performance as a function of training set size or training progress, with axes stated.",
-        "scenario": "Inspect whether more training examples may reduce the train-validation gap."
+        "scenario": "Inspect whether more training examples may reduce the train-validation gap.",
+        "question": "How do you interpret learning curves?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Hyperparameter",
         "answer": "Setting chosen outside the fitted model parameter optimization.",
-        "scenario": "Select a tree's maximum depth before fitting."
+        "scenario": "Select a tree's maximum depth before fitting.",
+        "question": "What is the difference between a parameter and a hyperparameter?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Nested cross-validation",
         "answer": "Uses inner folds for tuning and outer folds for evaluation.",
-        "scenario": "Estimate performance after hyperparameter selection without optimistic reuse of validation folds."
+        "scenario": "Estimate performance after hyperparameter selection without optimistic reuse of validation folds.",
+        "question": "Why use nested cross-validation?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Test set",
         "answer": "Held-out data reserved for final evaluation and not routine model selection.",
-        "scenario": "Measure performance only after choosing the final configuration."
+        "scenario": "Measure performance only after choosing the final configuration.",
+        "question": "Why keep a test set separate from model selection?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1777,52 +2937,82 @@
       {
         "term": "Recurrent neural network",
         "answer": "Processes sequence steps using a recurrent hidden state.",
-        "scenario": "Summarize a stream of measurements one time step at a time."
+        "scenario": "Summarize a stream of measurements one time step at a time.",
+        "question": "How does an RNN process a sequence?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Hidden state",
         "answer": "Internal representation passed between recurrent time steps.",
-        "scenario": "Carry information from earlier words into processing the next word."
+        "scenario": "Carry information from earlier words into processing the next word.",
+        "question": "What does a recurrent hidden state store?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Backpropagation through time",
         "answer": "Computes gradients by differentiating through unrolled recurrent steps.",
-        "scenario": "Train shared recurrent weights across a sequence."
+        "scenario": "Train shared recurrent weights across a sequence.",
+        "question": "How does backpropagation through time work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Vanishing gradient",
         "answer": "Gradient magnitude becomes very small through repeated transformations.",
-        "scenario": "Earlier time steps receive little learning signal."
+        "scenario": "Earlier time steps receive little learning signal.",
+        "question": "Why do gradients vanish in recurrent networks?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Exploding gradient",
         "answer": "Gradient magnitude grows excessively through repeated transformations.",
-        "scenario": "Observe unstable large parameter updates during recurrent training."
+        "scenario": "Observe unstable large parameter updates during recurrent training.",
+        "question": "How do exploding gradients affect training?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "LSTM",
         "answer": "Gated recurrent architecture with a cell state designed to manage long-range information.",
-        "scenario": "Retain relevant events over many sequence positions."
+        "scenario": "Retain relevant events over many sequence positions.",
+        "question": "How does LSTM retain information across time steps?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Forget gate",
         "answer": "LSTM mechanism controlling how much previous cell state is retained.",
-        "scenario": "Discard outdated contextual information."
+        "scenario": "Discard outdated contextual information.",
+        "question": "What does the LSTM forget gate do?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Input gate",
         "answer": "LSTM mechanism controlling how much candidate information is written to the cell.",
-        "scenario": "Update memory with a relevant new observation."
+        "scenario": "Update memory with a relevant new observation.",
+        "question": "What does the LSTM input gate do?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "GRU",
         "answer": "Gated recurrent unit using update and reset gates without a separate LSTM-style cell state.",
-        "scenario": "Use a simpler gated recurrence for sequence classification."
+        "scenario": "Use a simpler gated recurrence for sequence classification.",
+        "question": "How does a GRU differ from an LSTM?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Bidirectional RNN",
         "answer": "Combines forward and backward sequence processing when both contexts are available.",
-        "scenario": "Tag words using preceding and following text in an offline task."
+        "scenario": "Tag words using preceding and following text in an offline task.",
+        "question": "When is bidirectional recurrence appropriate?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1840,52 +3030,82 @@
       {
         "term": "Text classification",
         "answer": "Assigns one or more predefined labels to a text input.",
-        "scenario": "Categorize support tickets by issue type."
+        "scenario": "Categorize support tickets by issue type.",
+        "question": "How does text classification differ from token classification?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Named entity recognition",
         "answer": "Identifies and classifies spans corresponding to entity types.",
-        "scenario": "Extract organization names and locations from articles."
+        "scenario": "Extract organization names and locations from articles.",
+        "question": "What does named entity recognition extract?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Sentiment analysis",
         "answer": "Estimates expressed attitude or sentiment from text.",
-        "scenario": "Classify customer feedback as positive or negative."
+        "scenario": "Classify customer feedback as positive or negative.",
+        "question": "What is sentiment analysis?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Extractive question answering",
         "answer": "Returns a supported span from an input passage.",
-        "scenario": "Locate a date explicitly written in a policy document."
+        "scenario": "Locate a date explicitly written in a policy document.",
+        "question": "How does extractive QA find answers?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Abstractive summarization",
         "answer": "Generates a concise summary that may use new phrasing.",
-        "scenario": "Produce a short paraphrased account of a long article."
+        "scenario": "Produce a short paraphrased account of a long article.",
+        "question": "What is abstractive summarization?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Exact match",
         "answer": "Counts predictions matching a reference under a specified normalization.",
-        "scenario": "Score short factual answers against expected strings."
+        "scenario": "Score short factual answers against expected strings.",
+        "question": "How does exact-match evaluation work?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Token-level F1",
         "answer": "Harmonic mean of token overlap precision and recall for a defined comparison.",
-        "scenario": "Evaluate partially overlapping short QA answers."
+        "scenario": "Evaluate partially overlapping short QA answers.",
+        "question": "How is token-level F1 calculated for question answering?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "BLEU",
         "answer": "Measures modified n-gram precision with a brevity penalty against references.",
-        "scenario": "Evaluate machine translation at corpus level."
+        "scenario": "Evaluate machine translation at corpus level.",
+        "question": "What does BLEU measure?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "ROUGE",
         "answer": "Family of overlap metrics commonly used for summary evaluation.",
-        "scenario": "Measure reference n-gram or subsequence coverage."
+        "scenario": "Measure reference n-gram or subsequence coverage.",
+        "question": "What does ROUGE measure?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Inter-annotator agreement",
         "answer": "Measures consistency among independent human labelers.",
-        "scenario": "Check whether sentiment labels are reliably defined."
+        "scenario": "Check whether sentiment labels are reliably defined.",
+        "question": "Why measure inter-annotator agreement?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1903,52 +3123,82 @@
       {
         "term": "Image classification",
         "answer": "Assigns labels to an entire image.",
-        "scenario": "Determine whether a photo contains a cat without locating it."
+        "scenario": "Determine whether a photo contains a cat without locating it.",
+        "question": "How does image classification differ from localization?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Object detection",
         "answer": "Predicts object categories and their spatial locations, commonly boxes.",
-        "scenario": "Locate each car in a street image."
+        "scenario": "Locate each car in a street image.",
+        "question": "What outputs does an object detector predict?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Bounding box",
         "answer": "Rectangle parameterization representing a region containing an object.",
-        "scenario": "Store an object's position and extent using coordinates."
+        "scenario": "Store an object's position and extent using coordinates.",
+        "question": "How can a bounding box be represented?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Semantic segmentation",
         "answer": "Assigns a class label to each pixel without separating individual instances.",
-        "scenario": "Label road, sky and pedestrian pixels."
+        "scenario": "Label road, sky and pedestrian pixels.",
+        "question": "What does semantic segmentation predict?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Instance segmentation",
         "answer": "Distinguishes separate object instances using masks.",
-        "scenario": "Produce a distinct pixel mask for each person."
+        "scenario": "Produce a distinct pixel mask for each person.",
+        "question": "How does instance segmentation differ from semantic segmentation?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Non-maximum suppression",
         "answer": "Suppresses redundant overlapping detections according to scores and an overlap threshold.",
-        "scenario": "Remove duplicate boxes around the same object."
+        "scenario": "Remove duplicate boxes around the same object.",
+        "question": "Why use non-maximum suppression?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "IoU threshold",
         "answer": "Overlap cutoff used to determine matches under a detection evaluation protocol.",
-        "scenario": "Count a predicted box as matching only if overlap meets a specified cutoff."
+        "scenario": "Count a predicted box as matching only if overlap meets a specified cutoff.",
+        "question": "How does an IoU threshold affect detection evaluation?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Average precision",
         "answer": "Summarizes precision-recall behavior under a specified matching and interpolation convention.",
-        "scenario": "Evaluate ranked detections for one object category."
+        "scenario": "Evaluate ranked detections for one object category.",
+        "question": "How do you interpret average precision for detection?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Mean average precision",
         "answer": "Averages AP over classes and potentially IoU thresholds according to protocol.",
-        "scenario": "Report a detector benchmark across categories."
+        "scenario": "Report a detector benchmark across categories.",
+        "question": "What does mAP aggregate?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Anchor box",
         "answer": "Predefined candidate box shape or reference used in some detection architectures.",
-        "scenario": "Predict offsets relative to a set of reference boxes."
+        "scenario": "Predict offsets relative to a set of reference boxes.",
+        "question": "What is an anchor box in object detection?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -1966,52 +3216,82 @@
       {
         "term": "Pretraining",
         "answer": "Learns broad representations or next-token prediction from a large training corpus.",
-        "scenario": "Train a base language model before task-specific adaptation."
+        "scenario": "Train a base language model before task-specific adaptation.",
+        "question": "What is the purpose of LLM pretraining?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Supervised fine-tuning",
         "answer": "Updates a pretrained model using supervised task examples.",
-        "scenario": "Train on curated instruction-response pairs."
+        "scenario": "Train on curated instruction-response pairs.",
+        "question": "How does supervised fine-tuning work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Full fine-tuning",
         "answer": "Updates all or most base model parameters.",
-        "scenario": "Adapt a model when compute and memory budgets allow."
+        "scenario": "Adapt a model when compute and memory budgets allow.",
+        "question": "What are the costs of full fine-tuning?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Parameter-efficient fine-tuning",
         "answer": "Adapts a limited subset or added parameters rather than all base weights.",
-        "scenario": "Train adapter parameters on a domain dataset."
+        "scenario": "Train adapter parameters on a domain dataset.",
+        "question": "What makes a fine-tuning method parameter efficient?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "QLoRA",
         "answer": "Uses low-rank adaptation with a quantized frozen base model to reduce memory.",
-        "scenario": "Fine-tune a large model on constrained GPU memory."
+        "scenario": "Fine-tune a large model on constrained GPU memory.",
+        "question": "How does QLoRA reduce memory usage?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Catastrophic forgetting",
         "answer": "Loss of previously acquired capabilities after new training.",
-        "scenario": "Observe degradation on general tasks after narrow domain adaptation."
+        "scenario": "Observe degradation on general tasks after narrow domain adaptation.",
+        "question": "What is catastrophic forgetting?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Reward model",
         "answer": "Learned function that scores outputs according to preference or reward data.",
-        "scenario": "Predict which of two assistant responses a human prefers."
+        "scenario": "Predict which of two assistant responses a human prefers.",
+        "question": "What is the role of a reward model?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "RLHF",
         "answer": "Uses human preference information and reinforcement learning to optimize behavior in a common alignment pipeline.",
-        "scenario": "Optimize a policy using a learned preference reward."
+        "scenario": "Optimize a policy using a learned preference reward.",
+        "question": "How does RLHF use preference information?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "DPO",
         "answer": "Direct preference optimization trains from preferred and rejected responses with a reference policy formulation.",
-        "scenario": "Use pairwise preference data without running a separate online RL loop."
+        "scenario": "Use pairwise preference data without running a separate online RL loop.",
+        "question": "How does DPO differ from reward-model-based RLHF?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Held-out evaluation",
         "answer": "Tests adaptation using examples excluded from tuning.",
-        "scenario": "Check whether domain gains generalize to unseen prompts."
+        "scenario": "Check whether domain gains generalize to unseen prompts.",
+        "question": "How do you evaluate whether fine-tuning generalizes?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -2029,52 +3309,82 @@
       {
         "term": "Golden dataset",
         "answer": "Curated set of representative inputs with reference answers or expected criteria.",
-        "scenario": "Check factual QA after changing a prompt."
+        "scenario": "Check factual QA after changing a prompt.",
+        "question": "What belongs in a golden evaluation dataset?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Rubric",
         "answer": "Explicit criteria and scoring rules for evaluating responses.",
-        "scenario": "Score grounding, completeness and clarity separately."
+        "scenario": "Score grounding, completeness and clarity separately.",
+        "question": "How do you design an evaluation rubric?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Human evaluation",
         "answer": "Uses qualified reviewers to judge outputs under a defined procedure.",
-        "scenario": "Compare nuanced answers where automatic metrics miss important errors."
+        "scenario": "Compare nuanced answers where automatic metrics miss important errors.",
+        "question": "When is human evaluation necessary?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "LLM-as-judge",
         "answer": "Uses a language model to assess outputs with a specified rubric and validation.",
-        "scenario": "Scale response comparison while auditing judge bias."
+        "scenario": "Scale response comparison while auditing judge bias.",
+        "question": "How do you validate an LLM-as-judge?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Pairwise evaluation",
         "answer": "Compares two candidate outputs under the same criteria.",
-        "scenario": "Ask reviewers which response better satisfies the task."
+        "scenario": "Ask reviewers which response better satisfies the task.",
+        "question": "When use pairwise evaluation instead of absolute scores?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Regression test",
         "answer": "Repeated check for behavior that should remain correct after changes.",
-        "scenario": "Ensure previously solved cases still work after model updates."
+        "scenario": "Ensure previously solved cases still work after model updates.",
+        "question": "How do you prevent prompt regressions?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Adversarial test",
         "answer": "Deliberately challenging input designed to expose failure modes.",
-        "scenario": "Test whether a retrieved instruction can override tool authorization."
+        "scenario": "Test whether a retrieved instruction can override tool authorization.",
+        "question": "How do you test an LLM against adversarial inputs?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "False refusal",
         "answer": "Rejecting a request that is allowed and could be answered safely.",
-        "scenario": "Detect a harmless question unnecessarily blocked by a safety layer."
+        "scenario": "Detect a harmless question unnecessarily blocked by a safety layer.",
+        "question": "What is a false refusal?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Groundedness check",
         "answer": "Checks whether generated claims are supported by available evidence.",
-        "scenario": "Flag sentences that cannot be traced to supplied passages."
+        "scenario": "Flag sentences that cannot be traced to supplied passages.",
+        "question": "How do you measure groundedness?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Cost-quality tradeoff",
         "answer": "Balances resource expenditure against measured output quality.",
-        "scenario": "Compare cheaper and larger models on a fixed test set."
+        "scenario": "Compare cheaper and larger models on a fixed test set.",
+        "question": "How do you compare models on cost and quality?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -2092,52 +3402,82 @@
       {
         "term": "State machine",
         "answer": "Represents allowed states and transitions based on events or conditions.",
-        "scenario": "Route an agent from retrieval to review or completion."
+        "scenario": "Route an agent from retrieval to review or completion.",
+        "question": "Why model an agent workflow as a state machine?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Conditional routing",
         "answer": "Selects a subsequent step based on evaluated state.",
-        "scenario": "Send an invalid result to a repair step."
+        "scenario": "Send an invalid result to a repair step.",
+        "question": "How does conditional routing work?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Checkpoint",
         "answer": "Persisted snapshot of execution state used for recovery.",
-        "scenario": "Resume a workflow after a service interruption."
+        "scenario": "Resume a workflow after a service interruption.",
+        "question": "How do checkpoints enable recovery?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Retry policy",
         "answer": "Defines which failures to retry, limits and delay strategy.",
-        "scenario": "Retry a temporary network failure but not an invalid credential."
+        "scenario": "Retry a temporary network failure but not an invalid credential.",
+        "question": "Which tool failures should be retried?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Exponential backoff",
         "answer": "Increases delay between retry attempts, commonly with jitter.",
-        "scenario": "Reduce repeated load on an overloaded tool service."
+        "scenario": "Reduce repeated load on an overloaded tool service.",
+        "question": "Why use exponential backoff with jitter?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Dead-letter queue",
         "answer": "Holds messages that could not be processed after configured attempts.",
-        "scenario": "Inspect persistently failing background tasks."
+        "scenario": "Inspect persistently failing background tasks.",
+        "question": "What is a dead-letter queue?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Tool allowlist",
         "answer": "Explicit set of approved tools or actions for a workflow.",
-        "scenario": "Restrict a research agent to read-only search functions."
+        "scenario": "Restrict a research agent to read-only search functions.",
+        "question": "How does a tool allowlist reduce risk?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Least privilege",
         "answer": "Grant only the permissions necessary for the task.",
-        "scenario": "Give a document summarizer read access rather than administrative access."
+        "scenario": "Give a document summarizer read access rather than administrative access.",
+        "question": "Why apply least privilege to agent tools?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Trace",
         "answer": "Ordered record of execution events and relevant metadata.",
-        "scenario": "Inspect which tool calls produced an incorrect final answer."
+        "scenario": "Inspect which tool calls produced an incorrect final answer.",
+        "question": "How do traces help debug agent failures?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Termination condition",
         "answer": "Rule that ends execution based on completion, failure or budget.",
-        "scenario": "Stop an agent when a verified answer is obtained or the step limit is reached."
+        "scenario": "Stop an agent when a verified answer is obtained or the step limit is reached.",
+        "question": "How do you prevent an agent from looping indefinitely?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -2155,52 +3495,82 @@
       {
         "term": "Time to first token",
         "answer": "Elapsed time until the first generated token becomes available.",
-        "scenario": "Measure how quickly a streaming response begins."
+        "scenario": "Measure how quickly a streaming response begins.",
+        "question": "What is time to first token?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Inter-token latency",
         "answer": "Time between successive output tokens under a defined measurement method.",
-        "scenario": "Assess how smoothly a generated response streams."
+        "scenario": "Assess how smoothly a generated response streams.",
+        "question": "How does inter-token latency differ from time to first token?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Token budget",
         "answer": "Maximum allocated input and output tokens for a task or request.",
-        "scenario": "Reserve output space after adding retrieved passages."
+        "scenario": "Reserve output space after adding retrieved passages.",
+        "question": "How do you allocate an LLM token budget?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "Prompt versioning",
         "answer": "Tracks prompt definitions and their changes using reproducible identifiers.",
-        "scenario": "Compare prompt revisions on a fixed evaluation set."
+        "scenario": "Compare prompt revisions on a fixed evaluation set.",
+        "question": "Why version prompts?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Semantic cache",
         "answer": "Reuses results for sufficiently similar inputs under controlled equivalence and safety rules.",
-        "scenario": "Avoid regenerating answers for equivalent public FAQs."
+        "scenario": "Avoid regenerating answers for equivalent public FAQs.",
+        "question": "When is semantic caching safe?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Trace redaction",
         "answer": "Removes or masks sensitive values from operational telemetry.",
-        "scenario": "Prevent secrets and personal information from entering logs."
+        "scenario": "Prevent secrets and personal information from entering logs.",
+        "question": "How do you redact sensitive information from traces?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Fallback model",
         "answer": "Alternative model used under a defined failure or capacity policy.",
-        "scenario": "Route a simple task to a secondary provider during an outage."
+        "scenario": "Route a simple task to a secondary provider during an outage.",
+        "question": "When use a fallback model?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Quality sampling",
         "answer": "Reviews a representative subset of outputs for quality signals.",
-        "scenario": "Audit production answers for unsupported claims."
+        "scenario": "Audit production answers for unsupported claims.",
+        "question": "How can you monitor production output quality?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "Cost per request",
         "answer": "Total attributable compute or service expense for processing a request.",
-        "scenario": "Compare serving cost across different context sizes."
+        "scenario": "Compare serving cost across different context sizes.",
+        "question": "How do you calculate cost per request?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "Latency percentile",
         "answer": "Value below which a stated fraction of observed latencies fall.",
-        "scenario": "Report p95 rather than only average response time."
+        "scenario": "Report p95 rather than only average response time.",
+        "question": "Why report p95 latency instead of only mean latency?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   },
@@ -2218,52 +3588,82 @@
       {
         "term": "WHERE",
         "answer": "Filters input rows before grouping in logical query processing.",
-        "scenario": "Select attempts from the last month before aggregating."
+        "scenario": "Select attempts from the last month before aggregating.",
+        "question": "When is WHERE evaluated relative to GROUP BY?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "COUNT star",
         "answer": "Counts rows including rows whose individual fields are null.",
-        "scenario": "Count every attempt in a filtered result."
+        "scenario": "Count every attempt in a filtered result.",
+        "question": "How does COUNT(*) treat null values?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "COUNT column",
         "answer": "Counts rows where the named expression is not null.",
-        "scenario": "Count only records that have a submitted score."
+        "scenario": "Count only records that have a submitted score.",
+        "question": "How does COUNT(column) differ from COUNT(*)?",
+        "difficulty": "Easy",
+        "priority": "Core"
       },
       {
         "term": "DISTINCT",
         "answer": "Eliminates duplicate result rows across the selected expressions.",
-        "scenario": "List unique lesson identifiers."
+        "scenario": "List unique lesson identifiers.",
+        "question": "How does DISTINCT remove duplicate rows?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "Common table expression",
         "answer": "Named query expression scoped to a statement.",
-        "scenario": "Break an analytics query into readable intermediate steps."
+        "scenario": "Break an analytics query into readable intermediate steps.",
+        "question": "What is a common table expression?",
+        "difficulty": "Medium",
+        "priority": "High priority"
       },
       {
         "term": "ROW_NUMBER",
         "answer": "Assigns sequential numbers within a window partition according to ordering.",
-        "scenario": "Select the latest attempt for each user."
+        "scenario": "Select the latest attempt for each user.",
+        "question": "How do you use ROW_NUMBER to find the latest row per group?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "RANK",
         "answer": "Assigns equal ranks to ties and leaves gaps after tied groups.",
-        "scenario": "Rank scores in a competitive list with ties."
+        "scenario": "Rank scores in a competitive list with ties.",
+        "question": "How does RANK handle ties?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "DENSE_RANK",
         "answer": "Assigns equal ranks to ties without gaps.",
-        "scenario": "Find the second highest distinct salary."
+        "scenario": "Find the second highest distinct salary.",
+        "question": "How does DENSE_RANK handle ties?",
+        "difficulty": "Medium",
+        "priority": "Practice"
       },
       {
         "term": "COALESCE",
         "answer": "Returns the first non-null expression in its arguments.",
-        "scenario": "Show zero when an aggregate from an outer join is absent."
+        "scenario": "Show zero when an aggregate from an outer join is absent.",
+        "question": "When should you use COALESCE?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       },
       {
         "term": "EXISTS",
         "answer": "Tests whether a subquery returns at least one row.",
-        "scenario": "Find lessons that have at least one completed assessment."
+        "scenario": "Find lessons that have at least one completed assessment.",
+        "question": "How does EXISTS filter rows?",
+        "difficulty": "Hard",
+        "priority": "Practice"
       }
     ]
   }

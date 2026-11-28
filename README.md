@@ -1,14 +1,17 @@
 # AI QuiikTool
 
-A Next.js 16 / React 19 interview preparation site with a white, blue and orange design. Public lessons and optional dark mode; Clerk sign-in for assessments and cloud progress. This is a launch foundation, not the complete 150+ subtopic curriculum.
+A Next.js 16 / React 19 / Clerk Core 3 interview preparation site with a white, blue and orange design. Public lessons and optional dark mode; Clerk sign-in for assessments and cloud progress. This is a launch foundation, not the complete 150+ subtopic curriculum.
 
 ## Included
-- 20 modules, 36 populated lessons, 360 interview concept explanations and 720 MCQs (one definition and one scenario item for each concept).
+- 20 modules, 36 populated subtopics, 400 interview questions and answers, 800 candidate quiz items. Ten practice MCQs per subtopic and a 25-question scored assessment per main topic.
 - Interactive SVG/data demonstrations and topic-level code samples; examples are illustrative, not an executable browser sandbox.
 - Search, six role-based paths, flashcards and quick-reference sheets.
-- Server-scored topic, module and mixed assessments, local draft recovery, private dashboard, notes/bookmarks/completion, account data export/reset.
+- Server-scored main-topic and mixed assessments, local draft recovery, private dashboard, notes/bookmarks/completion, account data export/reset.
 - SEO metadata, canonical lesson and individual question URLs, sitemap, robots, legal templates, manual ad slots disabled by default.
 - No AI API required. AI mock interviews, voice interviews, coding sandbox, spaced repetition scheduling, and further curriculum expansion are not included.
+
+## v0.2 update
+Clerk Core 3 (@clerk/nextjs 7) replaces Core 2. Pull main, reinstall dependencies, restart and clear old localhost cookies if needed. Existing database migrations remain valid. Subtopic practice is ungraded; formal assessments are 25 questions at the main topic level. Previous stored attempts are retained.
 
 ## Local setup
 
@@ -40,7 +43,7 @@ Leave NEXT_PUBLIC_ADSENSE_ENABLED=false until approval, manual ad unit IDs and c
 - Dependency install, full build and browser tests with real environment variables.
 - Clerk OAuth redirects, cross-device persistence, RLS isolation, database error and retry flows, deletion and retention handling.
 - Verify the assessment write limit, transactional reset and configured Clerk deletion webhook; add broader API abuse monitoring and an independent content review.
-- Broaden the curriculum to the original requested coverage. Quiz distractors are selected deterministically from adjacent concepts; review difficulty and ambiguity before publishing.
+- Broaden the curriculum to the original requested coverage. Quiz distractors are selected deterministically from adjacent concepts; review difficulty, relevance and ambiguity before publishing. See src/content/research.md for research sources.
 - Verify consent/CMP, accessibility, SEO and Core Web Vitals in deployment. No claim of AdSense approval or organic ranking.
 
 Official docs: https://clerk.com/docs/nextjs/getting-started/quickstart ; https://supabase.com/docs/guides/auth/third-party/clerk ; https://vercel.com/docs/limits/fair-use-guidelines
