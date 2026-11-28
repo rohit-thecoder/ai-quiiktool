@@ -1,1 +1,1 @@
-import type {MetadataRoute} from "next";import {siteUrl} from "@/lib/site";export default function robots():MetadataRoute.Robots{return {rules:{userAgent:"*",allow:"/",disallow:["/api/","/dashboard","/sign-in","/sign-up","/assessments/","/practice/"]},sitemap:siteUrl+"/sitemap.xml"}}
+import type {MetadataRoute} from "next";import {siteUrl} from "@/lib/site";export default function robots():MetadataRoute.Robots{return {rules:{userAgent:"*",allow:"/",disallow:["/api/","/dashboard","/admin","/sign-in","/sign-up","/assessments/","/practice/"]},sitemap:siteUrl+"/sitemap.xml"}}
