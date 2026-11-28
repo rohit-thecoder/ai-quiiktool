@@ -1,0 +1,1276 @@
+[
+  {
+    "slug": "python",
+    "title": "Python Programming",
+    "description": "Core language, data structures, OOP and runtime",
+    "flow": [
+      "Input",
+      "Collections",
+      "Functions",
+      "Objects",
+      "Output"
+    ],
+    "blocks": [
+      {
+        "title": "Data types",
+        "points": [
+          "int, float, bool, str, None; strings immutable",
+          "List: ordered mutable; tuple: immutable sequence",
+          "Set: unique hashable items; dict: key → value"
+        ]
+      },
+      {
+        "title": "Collections & complexity",
+        "points": [
+          "List index O(1); membership O(n)",
+          "Dict/set lookup average O(1); worst O(n)",
+          "deque: efficient append/pop at both ends"
+        ]
+      },
+      {
+        "title": "Functions",
+        "points": [
+          "*args collects positional; **kwargs keyword args",
+          "LEGB scope; closures retain enclosing names",
+          "Avoid mutable defaults; use None sentinel"
+        ]
+      },
+      {
+        "title": "Iteration & comprehensions",
+        "points": [
+          "iter(x) → next(); StopIteration ends iteration",
+          "yield suspends generator; lazy, one-pass",
+          "[f(x) for x in xs if p(x)]"
+        ]
+      },
+      {
+        "title": "Object-oriented Python",
+        "points": [
+          "Class defines behavior; instance holds state",
+          "self, __init__, inheritance, polymorphism",
+          "MRO resolves methods; dataclass reduces boilerplate"
+        ]
+      },
+      {
+        "title": "Copying & identity",
+        "points": [
+          "== compares values; is compares identity",
+          "Shallow copy shares nested objects",
+          "deepcopy recursively copies supported objects"
+        ]
+      },
+      {
+        "title": "Exceptions & resources",
+        "points": [
+          "try / except / else / finally",
+          "with manages acquire/release via context manager",
+          "raise preserves or chains failure context"
+        ]
+      },
+      {
+        "title": "Concurrency & runtime",
+        "points": [
+          "asyncio: cooperative I/O concurrency",
+          "Threads for I/O; processes often for CPU work",
+          "GIL applies to standard CPython builds; optional free-threading"
+        ]
+      },
+      {
+        "title": "Interview checklist",
+        "points": [
+          "Decorators wrap callables; @property exposes accessor",
+          "Type hints document contracts; not runtime checks",
+          "Test edge cases; use venv, logging, unit tests"
+        ]
+      }
+    ],
+    "source": {
+      "label": "Python tutorial",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    "number": 1
+  },
+  {
+    "slug": "statistics",
+    "title": "Statistics & Probability",
+    "description": "Distributions, inference, testing and uncertainty",
+    "flow": [
+      "Population",
+      "Sample",
+      "Estimate",
+      "Test",
+      "Decision"
+    ],
+    "blocks": [
+      {
+        "title": "Probability rules",
+        "points": [
+          "0 ≤ P(A) ≤ 1; P(Aᶜ) = 1 − P(A)",
+          "P(A∪B) = P(A)+P(B)−P(A∩B)",
+          "Independent: P(A∩B)=P(A)P(B)"
+        ]
+      },
+      {
+        "title": "Conditional probability",
+        "points": [
+          "P(A|B)=P(A∩B)/P(B)",
+          "Bayes: P(A|B)=P(B|A)P(A)/P(B)",
+          "Prior × likelihood → posterior (normalize)"
+        ]
+      },
+      {
+        "title": "Random variables",
+        "points": [
+          "E[X]=Σ x·P(X=x) (discrete)",
+          "Var(X)=E[X²]−E[X]²; SD=√Var(X)",
+          "Cov(X,Y)=E[(X−μx)(Y−μy)]"
+        ]
+      },
+      {
+        "title": "Distributions",
+        "points": [
+          "Bernoulli: binary; Binomial: successes in n trials",
+          "Normal: mean μ, variance σ²; Poisson: event count",
+          "Uniform: equal density over interval"
+        ]
+      },
+      {
+        "title": "Descriptive statistics",
+        "points": [
+          "Mean sensitive to outliers; median robust",
+          "IQR = Q3−Q1; sample variance uses n−1",
+          "Correlation measures linear association, not causation"
+        ]
+      },
+      {
+        "title": "Sampling & CLT",
+        "points": [
+          "Random sample reduces selection bias",
+          "CLT: sample mean tends toward normal under conditions",
+          "SE(mean)=s/√n for independent observations"
+        ]
+      },
+      {
+        "title": "Confidence intervals",
+        "points": [
+          "Approximate mean CI: x̄ ± critical value × SE",
+          "95% confidence refers to repeated interval coverage",
+          "More data usually narrows CI; not a probability of fixed μ"
+        ]
+      },
+      {
+        "title": "Hypothesis tests",
+        "points": [
+          "H₀ vs H₁; choose α before testing",
+          "p-value: extremeness under H₀, not P(H₀ true)",
+          "Type I: false positive; Type II: false negative"
+        ]
+      },
+      {
+        "title": "Experiment design",
+        "points": [
+          "Power=1−β; report effect size and uncertainty",
+          "Randomize, control confounders; paired vs independent",
+          "Bootstrap uncertainty; correct multiple comparisons"
+        ]
+      }
+    ],
+    "source": {
+      "label": "OpenStax statistics",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction"
+    },
+    "number": 2
+  },
+  {
+    "slug": "sql",
+    "title": "SQL & Databases",
+    "description": "Query execution, joins, relational design and transactions",
+    "flow": [
+      "FROM/JOIN",
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "SELECT"
+    ],
+    "blocks": [
+      {
+        "title": "Relational model",
+        "points": [
+          "Primary key identifies row; foreign key references key",
+          "UNIQUE constrains duplicates; NULL means unknown",
+          "Normalize to reduce redundancy; denormalize deliberately"
+        ]
+      },
+      {
+        "title": "SQL essentials",
+        "points": [
+          "SELECT columns FROM table WHERE condition",
+          "ORDER BY sorts; LIMIT restricts rows",
+          "INSERT / UPDATE / DELETE modify data; use parameters"
+        ]
+      },
+      {
+        "title": "Joins",
+        "points": [
+          "INNER: matched rows only; LEFT: all left rows",
+          "RIGHT: all right rows; FULL: unmatched from both",
+          "CROSS: Cartesian product; ON controls matching"
+        ]
+      },
+      {
+        "title": "Aggregations",
+        "points": [
+          "GROUP BY forms groups; HAVING filters groups",
+          "COUNT(*) counts rows; COUNT(col) ignores NULL",
+          "SUM, AVG, MIN, MAX; DISTINCT removes duplicates"
+        ]
+      },
+      {
+        "title": "Subqueries & windows",
+        "points": [
+          "CTE: WITH name AS (...); EXISTS tests existence",
+          "OVER(PARTITION BY ... ORDER BY ...) preserves rows",
+          "ROW_NUMBER unique order; RANK gaps; DENSE_RANK no gaps"
+        ]
+      },
+      {
+        "title": "NULL & predicates",
+        "points": [
+          "IS NULL; comparisons with NULL yield UNKNOWN",
+          "COALESCE(a,b) returns first non-null value",
+          "NOT IN with NULL can surprise; consider NOT EXISTS"
+        ]
+      },
+      {
+        "title": "Indexes & performance",
+        "points": [
+          "B-tree supports equality/range; indexes cost writes",
+          "Composite indexes: leading keys often matter",
+          "EXPLAIN ANALYZE runs query and shows actual plan"
+        ]
+      },
+      {
+        "title": "Transactions & ACID",
+        "points": [
+          "Atomicity, consistency, isolation, durability",
+          "BEGIN → operations → COMMIT / ROLLBACK",
+          "MVCC snapshots; isolation levels trade concurrency/safety"
+        ]
+      },
+      {
+        "title": "Security & integrity",
+        "points": [
+          "Use prepared statements; least privilege; RLS",
+          "Avoid N+1 queries; paginate stable ordering",
+          "Deadlocks: retry transaction; order locks consistently"
+        ]
+      }
+    ],
+    "source": {
+      "label": "PostgreSQL documentation",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    "number": 3
+  },
+  {
+    "slug": "machine-learning",
+    "title": "Machine Learning",
+    "description": "Learning paradigms, algorithms, validation and evaluation",
+    "flow": [
+      "Data",
+      "Preprocess",
+      "Train",
+      "Validate",
+      "Deploy"
+    ],
+    "blocks": [
+      {
+        "title": "Learning paradigms",
+        "points": [
+          "Supervised: labelled data; regression/classification",
+          "Unsupervised: clustering, dimensionality reduction",
+          "Semi-supervised: few labels; RL: reward-driven policy"
+        ]
+      },
+      {
+        "title": "Regression",
+        "points": [
+          "ŷ = wᵀx + b; residual = y−ŷ",
+          "MSE = Σ(y−ŷ)²/n; MAE less sensitive to outliers",
+          "Ridge: λΣw²; Lasso: λΣ|w|; R²=1−SSE/SST"
+        ]
+      },
+      {
+        "title": "Classification",
+        "points": [
+          "Logistic: σ(z)=1/(1+e⁻ᶻ); threshold probability",
+          "Tree splits; SVM margin; kNN distance",
+          "Naive Bayes assumes conditional feature independence"
+        ]
+      },
+      {
+        "title": "Ensembles",
+        "points": [
+          "Bagging reduces variance; random forest adds feature sampling",
+          "Boosting fits sequential weak models; tune shrinkage",
+          "Stacking combines out-of-fold predictions"
+        ]
+      },
+      {
+        "title": "Clustering & PCA",
+        "points": [
+          "K-means minimizes within-cluster squared distances",
+          "DBSCAN: density clusters + noise; tune eps/minPts",
+          "PCA projects along maximum-variance directions"
+        ]
+      },
+      {
+        "title": "Data preparation",
+        "points": [
+          "Impute, encode, scale using training data only",
+          "Pipelines prevent leakage; stratify or group as needed",
+          "Class weights/resampling only within training folds"
+        ]
+      },
+      {
+        "title": "Generalization",
+        "points": [
+          "High bias: underfit; high variance: overfit",
+          "Regularization, early stopping, more data",
+          "Tune via validation/CV; keep final test untouched"
+        ]
+      },
+      {
+        "title": "Classification metrics",
+        "points": [
+          "Precision=TP/(TP+FP); recall=TP/(TP+FN)",
+          "F1=2PR/(P+R); PR-AUC useful for rare positives",
+          "ROC-AUC ranks; calibration tests probability reliability"
+        ]
+      },
+      {
+        "title": "Deployment & interviews",
+        "points": [
+          "Baseline → error analysis → ablation → monitoring",
+          "Time split for temporal data; nested CV for tuning evaluation",
+          "Choose threshold and metrics using business error costs"
+        ]
+      }
+    ],
+    "source": {
+      "label": "Google ML crash course; scikit-learn pitfalls",
+      "url": "https://developers.google.com/machine-learning/crash-course"
+    },
+    "number": 4
+  },
+  {
+    "slug": "deep-learning",
+    "title": "Deep Learning",
+    "description": "Networks, optimization, regularization and sequence models",
+    "flow": [
+      "Input",
+      "Forward",
+      "Loss",
+      "Backprop",
+      "Update"
+    ],
+    "blocks": [
+      {
+        "title": "Neural networks",
+        "points": [
+          "Layer: z=Wx+b; activation a=f(z)",
+          "Weights learned; depth builds representations",
+          "ReLU=max(0,z); sigmoid gates; softmax normalizes"
+        ]
+      },
+      {
+        "title": "Loss functions",
+        "points": [
+          "Regression: MSE / MAE; classification: cross-entropy",
+          "CE = −Σ yᵢ log pᵢ; use stable logits-based loss",
+          "Match activation and loss to task"
+        ]
+      },
+      {
+        "title": "Backpropagation",
+        "points": [
+          "Chain rule propagates loss derivatives",
+          "θ ← θ−η∇L; gradients computed by autodiff",
+          "Zero grads between steps when framework accumulates"
+        ]
+      },
+      {
+        "title": "Optimization",
+        "points": [
+          "SGD mini-batches; momentum smooths direction",
+          "Adam uses adaptive first/second moment estimates",
+          "Learning-rate schedules; clip exploding gradients"
+        ]
+      },
+      {
+        "title": "Regularization",
+        "points": [
+          "Dropout masks activations during training",
+          "Weight decay penalizes large weights; early stopping",
+          "Augment training data; validation monitors generalization"
+        ]
+      },
+      {
+        "title": "Normalization & stability",
+        "points": [
+          "BatchNorm uses batch stats during training",
+          "LayerNorm normalizes selected feature dimensions",
+          "Residuals help gradients; initialize weights appropriately"
+        ]
+      },
+      {
+        "title": "CNN",
+        "points": [
+          "Local shared kernels extract spatial features",
+          "Stride/padding control spatial resolution",
+          "Pooling or strided conv reduces dimensions"
+        ]
+      },
+      {
+        "title": "Sequence models",
+        "points": [
+          "RNN updates hidden state; BPTT trains recurrence",
+          "LSTM: input/forget/output gates; GRU simpler gates",
+          "Attention addresses long-range dependencies"
+        ]
+      },
+      {
+        "title": "Training checklist",
+        "points": [
+          "Train/eval modes; monitor loss and gradients",
+          "Mixed precision saves memory; validate numerical stability",
+          "Transfer learning; freeze/unfreeze; test independently"
+        ]
+      }
+    ],
+    "source": {
+      "label": "PyTorch tutorials",
+      "url": "https://docs.pytorch.org/tutorials/"
+    },
+    "number": 5
+  },
+  {
+    "slug": "nlp",
+    "title": "Natural Language Processing",
+    "description": "Text representation, sequence tasks and evaluation",
+    "flow": [
+      "Raw text",
+      "Tokenize",
+      "Represent",
+      "Model",
+      "Evaluate"
+    ],
+    "blocks": [
+      {
+        "title": "Text preparation",
+        "points": [
+          "Normalize where appropriate; preserve task signals",
+          "Tokenization splits text; subwords handle rare forms",
+          "Stemming heuristics; lemmatization uses linguistic forms"
+        ]
+      },
+      {
+        "title": "Sparse features",
+        "points": [
+          "BoW counts terms; n-grams capture local order",
+          "TF-IDF weights frequency by document rarity",
+          "Sparse features + linear classifier make strong baseline"
+        ]
+      },
+      {
+        "title": "Embeddings",
+        "points": [
+          "Dense vectors encode learned relationships",
+          "Static: word vectors; contextual: token depends on context",
+          "Cosine = (a·b)/(‖a‖‖b‖) for nonzero vectors"
+        ]
+      },
+      {
+        "title": "Sequence handling",
+        "points": [
+          "Vocabulary → token IDs → embeddings",
+          "Padding aligns lengths; mask padding in attention/loss",
+          "Truncation may lose relevant context"
+        ]
+      },
+      {
+        "title": "NLP tasks",
+        "points": [
+          "Classification / sentiment: document label",
+          "NER: entity spans; QA: extract or generate answer",
+          "Summarization, translation, semantic search"
+        ]
+      },
+      {
+        "title": "Model families",
+        "points": [
+          "Naive Bayes/linear models for sparse features",
+          "RNN/LSTM for recurrence; Transformer for attention",
+          "Encoder for understanding; decoder for generation"
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "points": [
+          "Classification: precision, recall, macro/micro F1",
+          "QA: exact match + token F1; NER: span-level F1",
+          "BLEU/ROUGE overlap; complement with human checks"
+        ]
+      },
+      {
+        "title": "Training & transfer",
+        "points": [
+          "Pretrained tokenizer + model must be compatible",
+          "Fine-tune on task data; avoid split contamination",
+          "Domain shift and label imbalance affect quality"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "points": [
+          "Negation, ambiguity, sarcasm, multilingual text",
+          "Check fairness, privacy, annotation consistency",
+          "Inspect error slices; evaluate on held-out real examples"
+        ]
+      }
+    ],
+    "source": {
+      "label": "Hugging Face LLM course",
+      "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+    },
+    "number": 6
+  },
+  {
+    "slug": "computer-vision",
+    "title": "Computer Vision",
+    "description": "Image features, CNNs, detection and segmentation",
+    "flow": [
+      "Pixels",
+      "Features",
+      "Backbone",
+      "Task head",
+      "Prediction"
+    ],
+    "blocks": [
+      {
+        "title": "Images & preprocessing",
+        "points": [
+          "H×W×C image; tensors may use NCHW or NHWC",
+          "Resize/crop; normalize with expected channel statistics",
+          "Augment train images; preserve labels"
+        ]
+      },
+      {
+        "title": "Convolution",
+        "points": [
+          "Kernel slides over input; weights shared spatially",
+          "Output size = floor((N+2P−K)/S)+1 (dilation 1)",
+          "Stride S, padding P, kernel K; channels learn features"
+        ]
+      },
+      {
+        "title": "CNN architecture",
+        "points": [
+          "Conv → activation → pooling/stride → task head",
+          "Receptive field grows through stacked layers",
+          "Residual connections enable deeper networks"
+        ]
+      },
+      {
+        "title": "Classification",
+        "points": [
+          "Single-label softmax; multi-label sigmoid",
+          "Cross-entropy or binary CE as appropriate",
+          "Top-k accuracy, class-wise precision/recall"
+        ]
+      },
+      {
+        "title": "Object detection",
+        "points": [
+          "Predict bounding boxes + class + confidence",
+          "Two-stage vs one-stage; anchor-based or anchor-free",
+          "NMS suppresses overlapping lower-scored boxes"
+        ]
+      },
+      {
+        "title": "Segmentation",
+        "points": [
+          "Semantic: class per pixel; instance: separate objects",
+          "U-Net encoder/decoder + skip connections",
+          "Mask R-CNN adds instance masks to detection"
+        ]
+      },
+      {
+        "title": "Spatial metrics",
+        "points": [
+          "IoU = intersection area / union area",
+          "Dice = 2|A∩B|/(|A|+|B|)",
+          "AP integrates PR; mAP averages defined classes/thresholds"
+        ]
+      },
+      {
+        "title": "Transfer & vision transformers",
+        "points": [
+          "Pretrained backbone; fine-tune for new domain",
+          "ViT splits patches into tokens; attention models relations",
+          "Use appropriate data/compute tradeoffs"
+        ]
+      },
+      {
+        "title": "Robustness & deployment",
+        "points": [
+          "Check occlusion, lighting, blur, domain shift",
+          "Split by subject/video to avoid leakage",
+          "Quantize/export if supported; monitor latency and accuracy"
+        ]
+      }
+    ],
+    "source": {
+      "label": "PyTorch vision tutorials",
+      "url": "https://docs.pytorch.org/tutorials/"
+    },
+    "number": 7
+  },
+  {
+    "slug": "transformers",
+    "title": "Transformers",
+    "description": "Attention, blocks, architectures and generation",
+    "flow": [
+      "Tokens",
+      "Embedding",
+      "Attention",
+      "FFN",
+      "Logits"
+    ],
+    "blocks": [
+      {
+        "title": "Input representation",
+        "points": [
+          "Token IDs → learned embeddings + position information",
+          "Absolute positions, relative biases or RoPE",
+          "Padding mask excludes padding; causal mask hides future"
+        ]
+      },
+      {
+        "title": "Self-attention",
+        "points": [
+          "Q=XWQ; K=XWK; V=XWV",
+          "Attention(Q,K,V)=softmax(QKᵀ/√dₖ)V",
+          "Weights combine value vectors based on query-key scores"
+        ]
+      },
+      {
+        "title": "Multi-head attention",
+        "points": [
+          "Parallel heads use different learned projections",
+          "Concat heads → output projection",
+          "Grouped-query attention shares K/V across query heads"
+        ]
+      },
+      {
+        "title": "Transformer block",
+        "points": [
+          "Attention + residual; FFN + residual",
+          "LayerNorm stabilizes activations; pre/post norm variants",
+          "FFN applies token-wise nonlinear projection"
+        ]
+      },
+      {
+        "title": "Architectures",
+        "points": [
+          "Encoder-only: bidirectional understanding (BERT-style)",
+          "Decoder-only: causal next-token generation",
+          "Encoder-decoder: cross-attention for conditional generation"
+        ]
+      },
+      {
+        "title": "Training objectives",
+        "points": [
+          "MLM predicts masked tokens; CLM next token",
+          "Teacher forcing feeds known previous tokens",
+          "Cross-entropy over eligible target tokens"
+        ]
+      },
+      {
+        "title": "Position & context",
+        "points": [
+          "RoPE rotates Q/K using position-dependent angles",
+          "Dense attention score matrix scales O(n²) in length",
+          "Context limits constrain input + generated output"
+        ]
+      },
+      {
+        "title": "Inference",
+        "points": [
+          "Autoregressive decoding appends one token per step",
+          "KV cache avoids recomputing previous keys/values",
+          "Temperature, top-k/top-p alter sampling"
+        ]
+      },
+      {
+        "title": "Efficiency & interview",
+        "points": [
+          "FlashAttention reduces memory I/O for exact attention",
+          "Quantization saves memory with possible accuracy loss",
+          "Compare latency, throughput and context budget"
+        ]
+      }
+    ],
+    "source": {
+      "label": "Vaswani et al., Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    "number": 8
+  },
+  {
+    "slug": "generative-ai",
+    "title": "Generative AI",
+    "description": "LLMs, adaptation, generative models and responsible outputs",
+    "flow": [
+      "Prompt",
+      "Model",
+      "Decode",
+      "Validate",
+      "Output"
+    ],
+    "blocks": [
+      {
+        "title": "Model families",
+        "points": [
+          "Autoregressive: p(x)=Π p(xₜ|x₍<ₜ₎)",
+          "Diffusion: learn reverse noising process",
+          "VAE: latent distribution; GAN: generator vs discriminator"
+        ]
+      },
+      {
+        "title": "LLM training",
+        "points": [
+          "Pretrain on token prediction; learn broad patterns",
+          "Supervised fine-tuning learns instruction responses",
+          "RLHF/DPO align preferences; evaluate behavior separately"
+        ]
+      },
+      {
+        "title": "Adaptation & efficiency",
+        "points": [
+          "Full fine-tune updates all parameters",
+          "LoRA learns low-rank weight updates; QLoRA uses quantized base",
+          "Quantization reduces memory; benchmark quality"
+        ]
+      },
+      {
+        "title": "Prompt engineering",
+        "points": [
+          "Clear task, context, constraints, output format",
+          "Zero-shot vs few-shot examples; structured schemas",
+          "Separate instructions from untrusted retrieved data"
+        ]
+      },
+      {
+        "title": "Generation controls",
+        "points": [
+          "Temperature scales logits; top-k/top-p filter tokens",
+          "Max tokens and stop conditions cap output",
+          "KV caching improves decode efficiency"
+        ]
+      },
+      {
+        "title": "Grounding & tools",
+        "points": [
+          "RAG adds external evidence; citations must be checked",
+          "Tool calls use schemas; validate args and permissions",
+          "Hallucinations can remain even with retrieval"
+        ]
+      },
+      {
+        "title": "Multimodal generation",
+        "points": [
+          "Text/image/audio inputs use modality-specific encoders",
+          "Diffusion learns denoising for image synthesis",
+          "Evaluate modality-specific fidelity and task success"
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "points": [
+          "Golden sets, rubrics, human review, regression tests",
+          "LLM judges can be biased; calibrate against humans",
+          "Measure factuality, usefulness, latency and cost"
+        ]
+      },
+      {
+        "title": "Safety & deployment",
+        "points": [
+          "Prompt injection defenses; least-privilege tools",
+          "PII redaction, consent, output validation",
+          "Abstain when evidence is weak; monitor failures"
+        ]
+      }
+    ],
+    "source": {
+      "label": "Hugging Face LLM course",
+      "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+    },
+    "number": 9
+  },
+  {
+    "slug": "rag",
+    "title": "Retrieval-Augmented Generation",
+    "description": "Retrieval, reranking, CRAG and grounded evaluation",
+    "flow": [
+      "Ingest",
+      "Index",
+      "Retrieve",
+      "Rerank",
+      "Generate"
+    ],
+    "blocks": [
+      {
+        "title": "Ingestion & indexing",
+        "points": [
+          "Parse, clean, deduplicate; preserve source metadata",
+          "Chunk by structure; tune length and overlap",
+          "Embed chunks; index vectors; update/delete stale records"
+        ]
+      },
+      {
+        "title": "Retrieval",
+        "points": [
+          "Dense: semantic vector similarity; sparse: BM25",
+          "Cosine / dot product / L2 must match index assumptions",
+          "ANN (e.g. HNSW) trades recall for latency"
+        ]
+      },
+      {
+        "title": "Hybrid & reranking",
+        "points": [
+          "Combine lexical and dense candidates",
+          "RRF score = Σ 1/(k+rankᵢ)",
+          "Cross-encoder reranks top candidates with query"
+        ]
+      },
+      {
+        "title": "Query improvements",
+        "points": [
+          "Rewrite ambiguous queries; multi-query broadens recall",
+          "HyDE embeds a hypothetical answer for retrieval",
+          "Metadata and ACL filters restrict relevant authorized docs"
+        ]
+      },
+      {
+        "title": "Context assembly",
+        "points": [
+          "Deduplicate and rank; reserve output-token budget",
+          "Attach source IDs and citation evidence",
+          "Use prompt to separate evidence from instructions"
+        ]
+      },
+      {
+        "title": "Corrective RAG (CRAG)",
+        "points": [
+          "Evaluate retrieved evidence quality before generation",
+          "Strong evidence → refine/use; weak → seek alternatives",
+          "Original CRAG includes web retrieval and knowledge refinement"
+        ]
+      },
+      {
+        "title": "Advanced patterns",
+        "points": [
+          "Self-RAG uses learned reflection signals",
+          "Graph retrieval follows entity relationships",
+          "Adaptive retrieval decides when evidence is needed"
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "points": [
+          "Recall@k = relevant retrieved / relevant total",
+          "MRR rewards early first hit; nDCG ranks graded relevance",
+          "Measure groundedness, answer relevance, citation accuracy"
+        ]
+      },
+      {
+        "title": "Reliability & production",
+        "points": [
+          "Access-aware retrieval; defend against injected documents",
+          "Track freshness, cost, p95 latency and failed retrievals",
+          "Abstain or ask clarification when sources insufficient"
+        ]
+      }
+    ],
+    "source": {
+      "label": "CRAG paper; RAG research",
+      "url": "https://arxiv.org/abs/2401.15884"
+    },
+    "number": 10
+  },
+  {
+    "slug": "agents",
+    "title": "Agentic AI",
+    "description": "Tool-using systems, orchestration, state and reliability",
+    "flow": [
+      "Goal",
+      "Plan",
+      "Tool",
+      "Observe",
+      "Stop"
+    ],
+    "blocks": [
+      {
+        "title": "Agents vs workflows",
+        "points": [
+          "Workflow: predefined control flow",
+          "Agent: model selects next action dynamically",
+          "Prefer simplest design that meets task needs"
+        ]
+      },
+      {
+        "title": "Agent loop",
+        "points": [
+          "Read goal and state → choose action → execute",
+          "Observe tool result; update state; decide next step",
+          "Stop on success, failure, budget or approval requirement"
+        ]
+      },
+      {
+        "title": "Tools & MCP",
+        "points": [
+          "Tools have explicit input/output schemas",
+          "MCP standardizes client/server tool and resource access",
+          "Validate arguments; allowlist capabilities"
+        ]
+      },
+      {
+        "title": "Orchestration",
+        "points": [
+          "Routing dispatches tasks; parallel independent work",
+          "Evaluator-optimizer improves draft by rubric",
+          "Planner/worker splits tasks; state machine constrains paths"
+        ]
+      },
+      {
+        "title": "Memory & state",
+        "points": [
+          "Working state stores current execution context",
+          "Long-term memory needs relevance, access and retention controls",
+          "Checkpoint progress for resumable execution"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "points": [
+          "Bound step count, time, tokens, retries",
+          "Exponential backoff + jitter for transient failures",
+          "Idempotency avoids repeating external side effects"
+        ]
+      },
+      {
+        "title": "Security",
+        "points": [
+          "Untrusted tool results are data, not instructions",
+          "Least privilege, scoped credentials, sandbox boundaries",
+          "Human approval for costly or irreversible actions"
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "points": [
+          "Task success, tool correctness, step efficiency",
+          "Test failure recovery and adversarial inputs",
+          "Trace decisions/results; redact secrets and PII"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "points": [
+          "Queues for long jobs; persist status and checkpoints",
+          "Monitor cost per task, timeout and success rates",
+          "Provide cancellation, audit trail and safe fallback"
+        ]
+      }
+    ],
+    "source": {
+      "label": "Anthropic: Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    "number": 11
+  },
+  {
+    "slug": "mlops",
+    "title": "MLOps",
+    "description": "Reproducible training, deployment and monitoring",
+    "flow": [
+      "Data",
+      "Train",
+      "Validate",
+      "Registry",
+      "Serve"
+    ],
+    "blocks": [
+      {
+        "title": "Lifecycle",
+        "points": [
+          "Version data, code, configs and environment",
+          "Track experiments: params, metrics, artifacts",
+          "Register validated models with lineage"
+        ]
+      },
+      {
+        "title": "Data pipelines",
+        "points": [
+          "Validate schema, ranges, missingness, duplicates",
+          "Feature store aligns offline and online transformations",
+          "Avoid leakage and training-serving skew"
+        ]
+      },
+      {
+        "title": "CI / CD / CT",
+        "points": [
+          "CI tests code, data and model contracts",
+          "CD deploys approved services/pipelines",
+          "CT retrains on schedule or validated drift triggers"
+        ]
+      },
+      {
+        "title": "Model validation",
+        "points": [
+          "Compare against baseline and acceptance thresholds",
+          "Check fairness, calibration, slices and robustness",
+          "Promote only after quality + operational gates"
+        ]
+      },
+      {
+        "title": "Serving strategies",
+        "points": [
+          "Batch for offline jobs; online for low latency",
+          "Shadow observes without impacting users",
+          "Canary sends small traffic share; rollback if degraded"
+        ]
+      },
+      {
+        "title": "Monitoring",
+        "points": [
+          "Data drift: P(X) changes; concept drift: P(Y|X) changes",
+          "Monitor quality when labels arrive; drift alone not failure",
+          "Track p95 latency, error rate, throughput and resources"
+        ]
+      },
+      {
+        "title": "LLMOps",
+        "points": [
+          "Version prompts, embeddings, models and eval sets",
+          "Track TTFT, inter-token latency, token cost",
+          "Redact traces; sample groundedness and safety"
+        ]
+      },
+      {
+        "title": "Reproducibility",
+        "points": [
+          "Lock versions; record seeds and split definitions",
+          "Immutable artifacts; containerize dependencies",
+          "Document nondeterminism and hardware assumptions"
+        ]
+      },
+      {
+        "title": "Incident response",
+        "points": [
+          "Alerts → diagnose → mitigate → verify → postmortem",
+          "Rollback model + compatible preprocessing",
+          "Use feedback loops; avoid automatic unsafe promotions"
+        ]
+      }
+    ],
+    "source": {
+      "label": "Google Cloud MLOps architecture",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+    },
+    "number": 12
+  },
+  {
+    "slug": "backend",
+    "title": "AI Backend Engineering",
+    "description": "API contracts, model serving, security and resilience",
+    "flow": [
+      "Client",
+      "API gateway",
+      "Validation",
+      "Inference",
+      "Response"
+    ],
+    "blocks": [
+      {
+        "title": "API design",
+        "points": [
+          "REST resources; GET reads; POST creates/processes",
+          "Use status codes: 400, 401, 403, 429, 5xx",
+          "Version contracts; paginate large collections"
+        ]
+      },
+      {
+        "title": "FastAPI & validation",
+        "points": [
+          "Pydantic validates request/response schemas",
+          "async endpoints suit nonblocking I/O",
+          "CPU/GPU work needs workers or external service"
+        ]
+      },
+      {
+        "title": "Auth & authorization",
+        "points": [
+          "Authenticate identity; authorize each object/action",
+          "Verify token signature, expiry and claims",
+          "Keep API keys server-only; scope credentials"
+        ]
+      },
+      {
+        "title": "Inference serving",
+        "points": [
+          "Load model once per worker where feasible",
+          "Batch compatible requests; set memory limits",
+          "Stream tokens via SSE; cancel on disconnect"
+        ]
+      },
+      {
+        "title": "Persistence",
+        "points": [
+          "SQL transactions for durable state; vector store for retrieval",
+          "Parameterized queries; indexes and migrations",
+          "Use idempotency keys for retryable writes"
+        ]
+      },
+      {
+        "title": "Performance",
+        "points": [
+          "Cache safe responses using model/version/context key",
+          "Connection pools, bounded concurrency, timeouts",
+          "Queue slow jobs; expose status and cancellation"
+        ]
+      },
+      {
+        "title": "Security",
+        "points": [
+          "Validate uploads, size, MIME and paths",
+          "Prevent injection, SSRF, XSS and CSRF as applicable",
+          "Rate limit; restrict CORS; use TLS and redacted logs"
+        ]
+      },
+      {
+        "title": "Observability",
+        "points": [
+          "Request IDs; structured logs, traces and metrics",
+          "Health/readiness endpoints; monitor p95 and errors",
+          "Do not log prompts containing secrets or personal data"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "points": [
+          "Container + environment config; never commit secrets",
+          "Graceful shutdown; retry transient errors with jitter",
+          "Test contracts, load, auth isolation and failure paths"
+        ]
+      }
+    ],
+    "source": {
+      "label": "FastAPI tutorial",
+      "url": "https://fastapi.tiangolo.com/tutorial/"
+    },
+    "number": 13
+  },
+  {
+    "slug": "system-design",
+    "title": "AI System Design",
+    "description": "Scalable inference, RAG architecture and system tradeoffs",
+    "flow": [
+      "Client",
+      "Gateway",
+      "Queue/router",
+      "Model/retrieval",
+      "Response"
+    ],
+    "blocks": [
+      {
+        "title": "Requirements",
+        "points": [
+          "Define task, quality target, traffic and latency SLO",
+          "Estimate peak QPS, tokens/request and concurrency",
+          "Clarify privacy, budget and availability constraints"
+        ]
+      },
+      {
+        "title": "High-level architecture",
+        "points": [
+          "Gateway authenticates and rate-limits",
+          "Router selects model/retrieval; worker serves request",
+          "Store metadata, logs and artifacts separately"
+        ]
+      },
+      {
+        "title": "Capacity & latency",
+        "points": [
+          "Little's law: L=λW under steady-state assumptions",
+          "Latency = queue + compute + network overhead",
+          "Track p50/p95/p99, TTFT and tokens/sec"
+        ]
+      },
+      {
+        "title": "Inference optimization",
+        "points": [
+          "Dynamic batching raises throughput with queue tradeoff",
+          "KV cache, quantization, model routing",
+          "GPU memory: weights + activations + KV + overhead"
+        ]
+      },
+      {
+        "title": "Scaling & resilience",
+        "points": [
+          "Horizontal replicas; autoscale with workload metrics",
+          "Backpressure and bounded queues prevent overload",
+          "Circuit breaker, timeout, retries, fallback; avoid retry storms"
+        ]
+      },
+      {
+        "title": "RAG system architecture",
+        "points": [
+          "Ingestion → versioned index; retrieval at request time",
+          "ACL filters, reranker, context budget, citations",
+          "Incremental reindex; handle stale/deleted documents"
+        ]
+      },
+      {
+        "title": "Caching & consistency",
+        "points": [
+          "Exact cache keys include version, permissions and context",
+          "Semantic cache can return mismatched answers; evaluate",
+          "Invalidate on data/model change; avoid cross-tenant leakage"
+        ]
+      },
+      {
+        "title": "Evaluation & operations",
+        "points": [
+          "Offline golden set; online quality samples",
+          "Monitor errors, drift, throughput and cost per request",
+          "Canary deploy; rollback; incident runbooks"
+        ]
+      },
+      {
+        "title": "Design interview checklist",
+        "points": [
+          "Explain alternatives and bottlenecks, not just boxes",
+          "Threat model, retention, encryption, least privilege",
+          "Quantify tradeoffs; revisit assumptions under load"
+        ]
+      }
+    ],
+    "source": {
+      "label": "AWS inference architecture guidance",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/right-sizing-and-auto-scaling.html"
+    },
+    "number": 14
+  }
+]
