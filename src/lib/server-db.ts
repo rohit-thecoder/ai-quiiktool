@@ -20,4 +20,3 @@ export function adminDb(){
 }
 // All queries in this repository derive ownership from a verified Clerk session.
 // This server-only role bypasses RLS. NEVER expose it to clients or accept a user ID from request bodies.
-export async function userDb(){const a=await session();if(!a)throw Error("Sign in required");return {userId:a.userId!,db:adminDb()}}

@@ -4,7 +4,7 @@ import manual from "@/content/mcqs.json";
 const authored:Record<string,{prompt:string;answer:string;distractors:string[];explanation:string}[]>=manual;
 export type QuizQuestion={id:string;prompt:string;options:string[];correct:number;explanation:string;topic:string};
 function hash(s:string){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function order<T>(items:T[],seed:string){return [...items].sort((a,b)=>hash(seed+JSON.stringify(a))-hash(seed+JSON.stringify(b)))}
+function order<T>(items:T[],seed:string){return items.map(item=>({item,key:hash(seed+JSON.stringify(item))})).sort((a,b)=>a.key-b.key).map(x=>x.item)}
 export function topicQuiz(t:Topic):QuizQuestion[]{return t.cards.flatMap((c,i)=>{
  const other=order(t.cards.filter((_,j)=>j!==i),t.slug+i).slice(0,3);
  const create=(suffix:string,prompt:string,answer:string,distractors:string[])=>{const id=t.slug+"-"+i+"-"+suffix;const options=order([answer,...distractors],id);return {id,prompt,options,correct:options.indexOf(answer),explanation:c.answer+" Example: "+c.scenario,topic:t.slug}};
@@ -17,3 +17,9 @@ const quizCache=new Map<string,QuizQuestion[]>();
 export function cachedQuiz(slug:string){const known=quizCache.get(slug);if(known)return known;const quiz=quizBySlug(slug);if(quiz.length)quizCache.set(slug,quiz);return quiz}
 export function publicQuiz(slug:string){return cachedQuiz(slug).map(({id,prompt,options})=>({id,prompt,options}))}
 export function previewQuiz(t:Topic){return practiceQuiz(t).slice(0,3).map(({id,prompt,options})=>({id,prompt,options}))}
+
+export function gradeQuiz(qs:QuizQuestion[],answers:Record<string,number>){
+ if(!qs.length||Object.keys(answers).length!==qs.length||qs.some(q=>!Object.hasOwn(answers,q.id)||!Number.isInteger(answers[q.id])||answers[q.id]<0||answers[q.id]>=q.options.length))return null;
+ const review=qs.map(q=>({id:q.id,topic:q.topic,prompt:q.prompt,selected:answers[q.id],correct:q.correct,options:q.options,explanation:q.explanation}));
+ const correct=review.filter(q=>q.selected===q.correct).length;return {score:Math.round(correct*100/qs.length),correct,total:qs.length,review};
+}
