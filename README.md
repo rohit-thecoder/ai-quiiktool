@@ -3,12 +3,12 @@
 A Next.js 16 / React 19 interview preparation site with a white, blue and orange design. Public lessons and optional dark mode; Clerk sign-in for assessments and cloud progress. This is a launch foundation, not the complete 150+ subtopic curriculum.
 
 ## Included
-- 20 modules, 24 populated lessons, 240 interview concept explanations and 480 MCQs (one definition and one scenario item for each concept).
+- 20 modules, 36 populated lessons, 360 interview concept explanations and 720 MCQs (one definition and one scenario item for each concept).
 - Interactive SVG/data demonstrations and topic-level code samples; examples are illustrative, not an executable browser sandbox.
 - Search, six role-based paths, flashcards and quick-reference sheets.
 - Server-scored topic, module and mixed assessments, local draft recovery, private dashboard, notes/bookmarks/completion, account data export/reset.
-- SEO metadata, canonical lesson URLs, sitemap, robots, legal templates, manual ad slots disabled by default.
-- No AI API required. AI mock interviews, voice interviews, coding sandbox, spaced repetition scheduling, advanced curriculum and individual question URLs are not included.
+- SEO metadata, canonical lesson and individual question URLs, sitemap, robots, legal templates, manual ad slots disabled by default.
+- No AI API required. AI mock interviews, voice interviews, coding sandbox, spaced repetition scheduling, and further curriculum expansion are not included.
 
 ## Local setup
 
@@ -16,7 +16,7 @@ Install Node 20.9+ and Bun. From the repo:
 
     bun install
     cp .env.example .env.local
-    bun test
+    bun run test
     bun run typecheck
     bun run dev
 

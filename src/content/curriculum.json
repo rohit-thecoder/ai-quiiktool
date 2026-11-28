@@ -1510,5 +1510,761 @@
         "scenario": "Propose testing hybrid retrieval against a dense-only baseline."
       }
     ]
+  },
+  {
+    "module": "math",
+    "moduleName": "Mathematics for AI",
+    "moduleDesc": "Linear algebra and optimization",
+    "slug": "calculus",
+    "title": "Calculus and gradients",
+    "description": "Understand partial derivatives, chain rule and gradient geometry.",
+    "example": "Differentiate a loss function before reasoning about parameter updates.",
+    "source": "https://www.deeplearningbook.org/contents/numerical.html",
+    "visual": "gradient",
+    "cards": [
+      {
+        "term": "Derivative",
+        "answer": "Instantaneous rate of change of a scalar function with respect to its input.",
+        "scenario": "Find the slope of x squared at x equals three."
+      },
+      {
+        "term": "Partial derivative",
+        "answer": "Derivative with respect to one variable holding other independent variables fixed.",
+        "scenario": "Differentiate a loss with respect to one weight."
+      },
+      {
+        "term": "Chain rule",
+        "answer": "Derivative of a composition is a product of local derivatives in scalar form.",
+        "scenario": "Differentiate sigmoid applied to a linear score."
+      },
+      {
+        "term": "Jacobian",
+        "answer": "Matrix of first-order partial derivatives of vector-valued outputs.",
+        "scenario": "Represent how each output activation changes with each input."
+      },
+      {
+        "term": "Hessian",
+        "answer": "Matrix of second-order partial derivatives of a scalar function.",
+        "scenario": "Inspect local curvature of an optimization objective."
+      },
+      {
+        "term": "Stationary point",
+        "answer": "Point where the gradient is zero for a differentiable function.",
+        "scenario": "Find candidate extrema by solving the first-order condition."
+      },
+      {
+        "term": "Convex function",
+        "answer": "Function whose value on a line segment is at most the corresponding weighted endpoint values.",
+        "scenario": "Reason that a local minimizer of a convex objective is global."
+      },
+      {
+        "term": "Saddle point",
+        "answer": "Stationary point that is neither a local minimum nor a local maximum.",
+        "scenario": "Analyze the origin for x squared minus y squared."
+      },
+      {
+        "term": "Directional derivative",
+        "answer": "Rate of change along a specified unit direction, given by the gradient dot direction when differentiable.",
+        "scenario": "Measure how loss changes when a weight vector moves along a direction."
+      },
+      {
+        "term": "Finite differences",
+        "answer": "Approximates derivatives using changes in function values at nearby inputs.",
+        "scenario": "Numerically check an analytical gradient using small perturbations."
+      }
+    ]
+  },
+  {
+    "module": "statistics",
+    "moduleName": "Statistics & Probability",
+    "moduleDesc": "Reasoning under uncertainty",
+    "slug": "experimental-design",
+    "title": "Experimental design and hypothesis tests",
+    "description": "Reason about comparisons, uncertainty and evaluation design.",
+    "example": "Use an independent test set or paired evaluation design for comparing systems.",
+    "source": "https://www.itl.nist.gov/div898/handbook/",
+    "visual": "metrics",
+    "cards": [
+      {
+        "term": "Null hypothesis",
+        "answer": "Reference hypothesis tested against observed evidence.",
+        "scenario": "Start from the assumption that a model change has no effect."
+      },
+      {
+        "term": "Alternative hypothesis",
+        "answer": "Competing claim about the parameter or distribution.",
+        "scenario": "Test whether a new model improves mean accuracy."
+      },
+      {
+        "term": "Significance level",
+        "answer": "Preselected upper bound on Type I error probability under the null for a valid test.",
+        "scenario": "Choose alpha before analyzing experimental results."
+      },
+      {
+        "term": "Type II error",
+        "answer": "Failure to reject a false null hypothesis.",
+        "scenario": "Miss an improvement that truly exists."
+      },
+      {
+        "term": "Statistical power",
+        "answer": "Probability of rejecting the null under a specified alternative.",
+        "scenario": "Estimate whether a study can detect a meaningful effect."
+      },
+      {
+        "term": "Effect size",
+        "answer": "Quantitative magnitude of a difference or relationship.",
+        "scenario": "Report the absolute F1 gain rather than only significance."
+      },
+      {
+        "term": "Paired comparison",
+        "answer": "Compares measurements linked to the same units or examples.",
+        "scenario": "Evaluate two classifiers on identical held-out cases."
+      },
+      {
+        "term": "Bootstrap",
+        "answer": "Resamples observations with replacement to approximate a sampling distribution under appropriate assumptions.",
+        "scenario": "Estimate uncertainty in an accuracy difference by resampling test examples."
+      },
+      {
+        "term": "Multiple testing",
+        "answer": "Conducting many tests increases false-positive risk unless controlled.",
+        "scenario": "Correct for comparing many independent model variants."
+      },
+      {
+        "term": "Random assignment",
+        "answer": "Allocates experimental units using a random mechanism to reduce systematic group differences.",
+        "scenario": "Randomize users into two product variants."
+      }
+    ]
+  },
+  {
+    "module": "machine-learning",
+    "moduleName": "Machine Learning",
+    "moduleDesc": "Core learning algorithms",
+    "slug": "ensemble-learning",
+    "title": "Ensemble learning",
+    "description": "Understand why combining models can improve prediction and where it fails.",
+    "example": "Compare a single model, bagging and boosting using the same evaluation splits.",
+    "source": "https://scikit-learn.org/stable/modules/ensemble.html",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Bagging",
+        "answer": "Fits multiple estimators on resampled data and aggregates their predictions.",
+        "scenario": "Train trees on bootstrap samples to reduce prediction variance."
+      },
+      {
+        "term": "Bootstrap sample",
+        "answer": "Sample drawn with replacement from an original dataset.",
+        "scenario": "Construct training subsets with repeated observations."
+      },
+      {
+        "term": "Out-of-bag estimate",
+        "answer": "Evaluates an example using ensemble members whose bootstrap samples excluded it.",
+        "scenario": "Approximate random forest performance without a separate validation fit."
+      },
+      {
+        "term": "Boosting",
+        "answer": "Builds a sequence of learners to improve a combined objective.",
+        "scenario": "Add trees that improve the current model's errors."
+      },
+      {
+        "term": "AdaBoost",
+        "answer": "Sequentially emphasizes examples that prior weak classifiers misclassified under its weighting scheme.",
+        "scenario": "Train weak classifiers with adjusted sample weights."
+      },
+      {
+        "term": "Gradient boosting",
+        "answer": "Adds learners that approximate negative loss gradients.",
+        "scenario": "Fit successive trees to residual-like targets."
+      },
+      {
+        "term": "Shrinkage",
+        "answer": "Scales each new learner's contribution using a learning rate.",
+        "scenario": "Reduce the impact of individual boosting stages."
+      },
+      {
+        "term": "Stacking",
+        "answer": "Trains a meta-model on predictions of base estimators, typically out-of-fold.",
+        "scenario": "Combine tree and linear model predictions using a second-level model."
+      },
+      {
+        "term": "Voting",
+        "answer": "Aggregates class predictions or probabilities across classifiers.",
+        "scenario": "Average class probabilities from multiple models."
+      },
+      {
+        "term": "Diversity",
+        "answer": "Differences in component errors that can make aggregation beneficial.",
+        "scenario": "Combine models whose failures are not strongly correlated."
+      }
+    ]
+  },
+  {
+    "module": "machine-learning",
+    "moduleName": "Machine Learning",
+    "moduleDesc": "Core learning algorithms",
+    "slug": "regularization",
+    "title": "Regularization and generalization",
+    "description": "Understand model complexity, bias, variance and train-test separation.",
+    "example": "Tune regularization with validation data and inspect learning curves.",
+    "source": "https://scikit-learn.org/stable/modules/linear_model.html",
+    "visual": "regression",
+    "cards": [
+      {
+        "term": "Bias",
+        "answer": "Systematic error of an estimator relative to a target under repeated sampling.",
+        "scenario": "A rigid linear model misses a nonlinear pattern consistently."
+      },
+      {
+        "term": "Variance",
+        "answer": "Sensitivity of fitted predictions to changes in training data.",
+        "scenario": "A deep tree changes dramatically after a few examples are replaced."
+      },
+      {
+        "term": "L1 penalty",
+        "answer": "Adds a term proportional to the sum of absolute coefficients.",
+        "scenario": "Encourage a sparse linear model."
+      },
+      {
+        "term": "L2 penalty",
+        "answer": "Adds a term proportional to the sum of squared coefficients.",
+        "scenario": "Shrink large coefficients without generally forcing exact zeros."
+      },
+      {
+        "term": "Elastic net",
+        "answer": "Combines L1 and L2 coefficient penalties.",
+        "scenario": "Select features while retaining stability among correlated predictors."
+      },
+      {
+        "term": "Early stopping",
+        "answer": "Stops iterative training using validation performance or another stopping criterion.",
+        "scenario": "Keep the checkpoint before validation loss starts deteriorating."
+      },
+      {
+        "term": "Learning curve",
+        "answer": "Plots performance as a function of training set size or training progress, with axes stated.",
+        "scenario": "Inspect whether more training examples may reduce the train-validation gap."
+      },
+      {
+        "term": "Hyperparameter",
+        "answer": "Setting chosen outside the fitted model parameter optimization.",
+        "scenario": "Select a tree's maximum depth before fitting."
+      },
+      {
+        "term": "Nested cross-validation",
+        "answer": "Uses inner folds for tuning and outer folds for evaluation.",
+        "scenario": "Estimate performance after hyperparameter selection without optimistic reuse of validation folds."
+      },
+      {
+        "term": "Test set",
+        "answer": "Held-out data reserved for final evaluation and not routine model selection.",
+        "scenario": "Measure performance only after choosing the final configuration."
+      }
+    ]
+  },
+  {
+    "module": "deep-learning",
+    "moduleName": "Deep Learning",
+    "moduleDesc": "Neural network foundations",
+    "slug": "sequence-models",
+    "title": "RNN, LSTM and sequence learning",
+    "description": "Understand recurrent state, gated memory and sequence training.",
+    "example": "Compare recurrent architectures and transformers for variable-length sequence problems.",
+    "source": "https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html",
+    "visual": "network",
+    "cards": [
+      {
+        "term": "Recurrent neural network",
+        "answer": "Processes sequence steps using a recurrent hidden state.",
+        "scenario": "Summarize a stream of measurements one time step at a time."
+      },
+      {
+        "term": "Hidden state",
+        "answer": "Internal representation passed between recurrent time steps.",
+        "scenario": "Carry information from earlier words into processing the next word."
+      },
+      {
+        "term": "Backpropagation through time",
+        "answer": "Computes gradients by differentiating through unrolled recurrent steps.",
+        "scenario": "Train shared recurrent weights across a sequence."
+      },
+      {
+        "term": "Vanishing gradient",
+        "answer": "Gradient magnitude becomes very small through repeated transformations.",
+        "scenario": "Earlier time steps receive little learning signal."
+      },
+      {
+        "term": "Exploding gradient",
+        "answer": "Gradient magnitude grows excessively through repeated transformations.",
+        "scenario": "Observe unstable large parameter updates during recurrent training."
+      },
+      {
+        "term": "LSTM",
+        "answer": "Gated recurrent architecture with a cell state designed to manage long-range information.",
+        "scenario": "Retain relevant events over many sequence positions."
+      },
+      {
+        "term": "Forget gate",
+        "answer": "LSTM mechanism controlling how much previous cell state is retained.",
+        "scenario": "Discard outdated contextual information."
+      },
+      {
+        "term": "Input gate",
+        "answer": "LSTM mechanism controlling how much candidate information is written to the cell.",
+        "scenario": "Update memory with a relevant new observation."
+      },
+      {
+        "term": "GRU",
+        "answer": "Gated recurrent unit using update and reset gates without a separate LSTM-style cell state.",
+        "scenario": "Use a simpler gated recurrence for sequence classification."
+      },
+      {
+        "term": "Bidirectional RNN",
+        "answer": "Combines forward and backward sequence processing when both contexts are available.",
+        "scenario": "Tag words using preceding and following text in an offline task."
+      }
+    ]
+  },
+  {
+    "module": "nlp",
+    "moduleName": "Natural Language Processing",
+    "moduleDesc": "Text representations",
+    "slug": "nlp-evaluation",
+    "title": "NLP tasks and evaluation",
+    "description": "Compare common text tasks and evaluation methods.",
+    "example": "Match metrics to task structure, annotation quality and the intended use.",
+    "source": "https://huggingface.co/docs/evaluate/index",
+    "visual": "metrics",
+    "cards": [
+      {
+        "term": "Text classification",
+        "answer": "Assigns one or more predefined labels to a text input.",
+        "scenario": "Categorize support tickets by issue type."
+      },
+      {
+        "term": "Named entity recognition",
+        "answer": "Identifies and classifies spans corresponding to entity types.",
+        "scenario": "Extract organization names and locations from articles."
+      },
+      {
+        "term": "Sentiment analysis",
+        "answer": "Estimates expressed attitude or sentiment from text.",
+        "scenario": "Classify customer feedback as positive or negative."
+      },
+      {
+        "term": "Extractive question answering",
+        "answer": "Returns a supported span from an input passage.",
+        "scenario": "Locate a date explicitly written in a policy document."
+      },
+      {
+        "term": "Abstractive summarization",
+        "answer": "Generates a concise summary that may use new phrasing.",
+        "scenario": "Produce a short paraphrased account of a long article."
+      },
+      {
+        "term": "Exact match",
+        "answer": "Counts predictions matching a reference under a specified normalization.",
+        "scenario": "Score short factual answers against expected strings."
+      },
+      {
+        "term": "Token-level F1",
+        "answer": "Harmonic mean of token overlap precision and recall for a defined comparison.",
+        "scenario": "Evaluate partially overlapping short QA answers."
+      },
+      {
+        "term": "BLEU",
+        "answer": "Measures modified n-gram precision with a brevity penalty against references.",
+        "scenario": "Evaluate machine translation at corpus level."
+      },
+      {
+        "term": "ROUGE",
+        "answer": "Family of overlap metrics commonly used for summary evaluation.",
+        "scenario": "Measure reference n-gram or subsequence coverage."
+      },
+      {
+        "term": "Inter-annotator agreement",
+        "answer": "Measures consistency among independent human labelers.",
+        "scenario": "Check whether sentiment labels are reliably defined."
+      }
+    ]
+  },
+  {
+    "module": "computer-vision",
+    "moduleName": "Computer Vision",
+    "moduleDesc": "Image understanding",
+    "slug": "object-detection",
+    "title": "Object detection and segmentation",
+    "description": "Distinguish localization, instance masks and evaluation thresholds.",
+    "example": "Choose detection or segmentation according to the required output granularity.",
+    "source": "https://pytorch.org/vision/stable/models.html",
+    "visual": "conv",
+    "cards": [
+      {
+        "term": "Image classification",
+        "answer": "Assigns labels to an entire image.",
+        "scenario": "Determine whether a photo contains a cat without locating it."
+      },
+      {
+        "term": "Object detection",
+        "answer": "Predicts object categories and their spatial locations, commonly boxes.",
+        "scenario": "Locate each car in a street image."
+      },
+      {
+        "term": "Bounding box",
+        "answer": "Rectangle parameterization representing a region containing an object.",
+        "scenario": "Store an object's position and extent using coordinates."
+      },
+      {
+        "term": "Semantic segmentation",
+        "answer": "Assigns a class label to each pixel without separating individual instances.",
+        "scenario": "Label road, sky and pedestrian pixels."
+      },
+      {
+        "term": "Instance segmentation",
+        "answer": "Distinguishes separate object instances using masks.",
+        "scenario": "Produce a distinct pixel mask for each person."
+      },
+      {
+        "term": "Non-maximum suppression",
+        "answer": "Suppresses redundant overlapping detections according to scores and an overlap threshold.",
+        "scenario": "Remove duplicate boxes around the same object."
+      },
+      {
+        "term": "IoU threshold",
+        "answer": "Overlap cutoff used to determine matches under a detection evaluation protocol.",
+        "scenario": "Count a predicted box as matching only if overlap meets a specified cutoff."
+      },
+      {
+        "term": "Average precision",
+        "answer": "Summarizes precision-recall behavior under a specified matching and interpolation convention.",
+        "scenario": "Evaluate ranked detections for one object category."
+      },
+      {
+        "term": "Mean average precision",
+        "answer": "Averages AP over classes and potentially IoU thresholds according to protocol.",
+        "scenario": "Report a detector benchmark across categories."
+      },
+      {
+        "term": "Anchor box",
+        "answer": "Predefined candidate box shape or reference used in some detection architectures.",
+        "scenario": "Predict offsets relative to a set of reference boxes."
+      }
+    ]
+  },
+  {
+    "module": "llms",
+    "moduleName": "Large Language Models",
+    "moduleDesc": "Training and inference",
+    "slug": "fine-tuning",
+    "title": "LLM fine-tuning and alignment",
+    "description": "Understand adaptation approaches and preference training.",
+    "example": "Compare prompting, retrieval and adaptation against the same representative evaluation set.",
+    "source": "https://huggingface.co/docs/peft/index",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Pretraining",
+        "answer": "Learns broad representations or next-token prediction from a large training corpus.",
+        "scenario": "Train a base language model before task-specific adaptation."
+      },
+      {
+        "term": "Supervised fine-tuning",
+        "answer": "Updates a pretrained model using supervised task examples.",
+        "scenario": "Train on curated instruction-response pairs."
+      },
+      {
+        "term": "Full fine-tuning",
+        "answer": "Updates all or most base model parameters.",
+        "scenario": "Adapt a model when compute and memory budgets allow."
+      },
+      {
+        "term": "Parameter-efficient fine-tuning",
+        "answer": "Adapts a limited subset or added parameters rather than all base weights.",
+        "scenario": "Train adapter parameters on a domain dataset."
+      },
+      {
+        "term": "QLoRA",
+        "answer": "Uses low-rank adaptation with a quantized frozen base model to reduce memory.",
+        "scenario": "Fine-tune a large model on constrained GPU memory."
+      },
+      {
+        "term": "Catastrophic forgetting",
+        "answer": "Loss of previously acquired capabilities after new training.",
+        "scenario": "Observe degradation on general tasks after narrow domain adaptation."
+      },
+      {
+        "term": "Reward model",
+        "answer": "Learned function that scores outputs according to preference or reward data.",
+        "scenario": "Predict which of two assistant responses a human prefers."
+      },
+      {
+        "term": "RLHF",
+        "answer": "Uses human preference information and reinforcement learning to optimize behavior in a common alignment pipeline.",
+        "scenario": "Optimize a policy using a learned preference reward."
+      },
+      {
+        "term": "DPO",
+        "answer": "Direct preference optimization trains from preferred and rejected responses with a reference policy formulation.",
+        "scenario": "Use pairwise preference data without running a separate online RL loop."
+      },
+      {
+        "term": "Held-out evaluation",
+        "answer": "Tests adaptation using examples excluded from tuning.",
+        "scenario": "Check whether domain gains generalize to unseen prompts."
+      }
+    ]
+  },
+  {
+    "module": "generative-ai",
+    "moduleName": "Generative AI",
+    "moduleDesc": "Reliable generation",
+    "slug": "llm-evaluation",
+    "title": "LLM evaluation and safety",
+    "description": "Measure reliability, robustness and failure behavior.",
+    "example": "Create evaluation sets from realistic user tasks and test against regressions.",
+    "source": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Golden dataset",
+        "answer": "Curated set of representative inputs with reference answers or expected criteria.",
+        "scenario": "Check factual QA after changing a prompt."
+      },
+      {
+        "term": "Rubric",
+        "answer": "Explicit criteria and scoring rules for evaluating responses.",
+        "scenario": "Score grounding, completeness and clarity separately."
+      },
+      {
+        "term": "Human evaluation",
+        "answer": "Uses qualified reviewers to judge outputs under a defined procedure.",
+        "scenario": "Compare nuanced answers where automatic metrics miss important errors."
+      },
+      {
+        "term": "LLM-as-judge",
+        "answer": "Uses a language model to assess outputs with a specified rubric and validation.",
+        "scenario": "Scale response comparison while auditing judge bias."
+      },
+      {
+        "term": "Pairwise evaluation",
+        "answer": "Compares two candidate outputs under the same criteria.",
+        "scenario": "Ask reviewers which response better satisfies the task."
+      },
+      {
+        "term": "Regression test",
+        "answer": "Repeated check for behavior that should remain correct after changes.",
+        "scenario": "Ensure previously solved cases still work after model updates."
+      },
+      {
+        "term": "Adversarial test",
+        "answer": "Deliberately challenging input designed to expose failure modes.",
+        "scenario": "Test whether a retrieved instruction can override tool authorization."
+      },
+      {
+        "term": "False refusal",
+        "answer": "Rejecting a request that is allowed and could be answered safely.",
+        "scenario": "Detect a harmless question unnecessarily blocked by a safety layer."
+      },
+      {
+        "term": "Groundedness check",
+        "answer": "Checks whether generated claims are supported by available evidence.",
+        "scenario": "Flag sentences that cannot be traced to supplied passages."
+      },
+      {
+        "term": "Cost-quality tradeoff",
+        "answer": "Balances resource expenditure against measured output quality.",
+        "scenario": "Compare cheaper and larger models on a fixed test set."
+      }
+    ]
+  },
+  {
+    "module": "agents",
+    "moduleName": "Agentic AI",
+    "moduleDesc": "Tool-using systems",
+    "slug": "agent-orchestration",
+    "title": "Agent orchestration and reliability",
+    "description": "Design state machines, control retries and evaluate agent traces.",
+    "example": "Prefer bounded workflows with explicit permissions and recoverable transitions.",
+    "source": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "visual": "agent",
+    "cards": [
+      {
+        "term": "State machine",
+        "answer": "Represents allowed states and transitions based on events or conditions.",
+        "scenario": "Route an agent from retrieval to review or completion."
+      },
+      {
+        "term": "Conditional routing",
+        "answer": "Selects a subsequent step based on evaluated state.",
+        "scenario": "Send an invalid result to a repair step."
+      },
+      {
+        "term": "Checkpoint",
+        "answer": "Persisted snapshot of execution state used for recovery.",
+        "scenario": "Resume a workflow after a service interruption."
+      },
+      {
+        "term": "Retry policy",
+        "answer": "Defines which failures to retry, limits and delay strategy.",
+        "scenario": "Retry a temporary network failure but not an invalid credential."
+      },
+      {
+        "term": "Exponential backoff",
+        "answer": "Increases delay between retry attempts, commonly with jitter.",
+        "scenario": "Reduce repeated load on an overloaded tool service."
+      },
+      {
+        "term": "Dead-letter queue",
+        "answer": "Holds messages that could not be processed after configured attempts.",
+        "scenario": "Inspect persistently failing background tasks."
+      },
+      {
+        "term": "Tool allowlist",
+        "answer": "Explicit set of approved tools or actions for a workflow.",
+        "scenario": "Restrict a research agent to read-only search functions."
+      },
+      {
+        "term": "Least privilege",
+        "answer": "Grant only the permissions necessary for the task.",
+        "scenario": "Give a document summarizer read access rather than administrative access."
+      },
+      {
+        "term": "Trace",
+        "answer": "Ordered record of execution events and relevant metadata.",
+        "scenario": "Inspect which tool calls produced an incorrect final answer."
+      },
+      {
+        "term": "Termination condition",
+        "answer": "Rule that ends execution based on completion, failure or budget.",
+        "scenario": "Stop an agent when a verified answer is obtained or the step limit is reached."
+      }
+    ]
+  },
+  {
+    "module": "mlops",
+    "moduleName": "MLOps & LLMOps",
+    "moduleDesc": "Operational reliability",
+    "slug": "llmops",
+    "title": "LLMOps and inference monitoring",
+    "description": "Understand tracing, quality monitoring and model-serving costs.",
+    "example": "Measure latency, token use, cost and task quality with privacy-aware traces.",
+    "source": "https://opentelemetry.io/docs/",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Time to first token",
+        "answer": "Elapsed time until the first generated token becomes available.",
+        "scenario": "Measure how quickly a streaming response begins."
+      },
+      {
+        "term": "Inter-token latency",
+        "answer": "Time between successive output tokens under a defined measurement method.",
+        "scenario": "Assess how smoothly a generated response streams."
+      },
+      {
+        "term": "Token budget",
+        "answer": "Maximum allocated input and output tokens for a task or request.",
+        "scenario": "Reserve output space after adding retrieved passages."
+      },
+      {
+        "term": "Prompt versioning",
+        "answer": "Tracks prompt definitions and their changes using reproducible identifiers.",
+        "scenario": "Compare prompt revisions on a fixed evaluation set."
+      },
+      {
+        "term": "Semantic cache",
+        "answer": "Reuses results for sufficiently similar inputs under controlled equivalence and safety rules.",
+        "scenario": "Avoid regenerating answers for equivalent public FAQs."
+      },
+      {
+        "term": "Trace redaction",
+        "answer": "Removes or masks sensitive values from operational telemetry.",
+        "scenario": "Prevent secrets and personal information from entering logs."
+      },
+      {
+        "term": "Fallback model",
+        "answer": "Alternative model used under a defined failure or capacity policy.",
+        "scenario": "Route a simple task to a secondary provider during an outage."
+      },
+      {
+        "term": "Quality sampling",
+        "answer": "Reviews a representative subset of outputs for quality signals.",
+        "scenario": "Audit production answers for unsupported claims."
+      },
+      {
+        "term": "Cost per request",
+        "answer": "Total attributable compute or service expense for processing a request.",
+        "scenario": "Compare serving cost across different context sizes."
+      },
+      {
+        "term": "Latency percentile",
+        "answer": "Value below which a stated fraction of observed latencies fall.",
+        "scenario": "Report p95 rather than only average response time."
+      }
+    ]
+  },
+  {
+    "module": "coding",
+    "moduleName": "AI Coding Interview",
+    "moduleDesc": "Algorithmic reasoning",
+    "slug": "sql-interview",
+    "title": "SQL interview patterns",
+    "description": "Practice joins, aggregation, windows and query correctness.",
+    "example": "Build query results step by step and validate duplicates, nulls and grouping.",
+    "source": "https://www.postgresql.org/docs/current/tutorial-window.html",
+    "visual": "matrix",
+    "cards": [
+      {
+        "term": "WHERE",
+        "answer": "Filters input rows before grouping in logical query processing.",
+        "scenario": "Select attempts from the last month before aggregating."
+      },
+      {
+        "term": "COUNT star",
+        "answer": "Counts rows including rows whose individual fields are null.",
+        "scenario": "Count every attempt in a filtered result."
+      },
+      {
+        "term": "COUNT column",
+        "answer": "Counts rows where the named expression is not null.",
+        "scenario": "Count only records that have a submitted score."
+      },
+      {
+        "term": "DISTINCT",
+        "answer": "Eliminates duplicate result rows across the selected expressions.",
+        "scenario": "List unique lesson identifiers."
+      },
+      {
+        "term": "Common table expression",
+        "answer": "Named query expression scoped to a statement.",
+        "scenario": "Break an analytics query into readable intermediate steps."
+      },
+      {
+        "term": "ROW_NUMBER",
+        "answer": "Assigns sequential numbers within a window partition according to ordering.",
+        "scenario": "Select the latest attempt for each user."
+      },
+      {
+        "term": "RANK",
+        "answer": "Assigns equal ranks to ties and leaves gaps after tied groups.",
+        "scenario": "Rank scores in a competitive list with ties."
+      },
+      {
+        "term": "DENSE_RANK",
+        "answer": "Assigns equal ranks to ties without gaps.",
+        "scenario": "Find the second highest distinct salary."
+      },
+      {
+        "term": "COALESCE",
+        "answer": "Returns the first non-null expression in its arguments.",
+        "scenario": "Show zero when an aggregate from an outer join is absent."
+      },
+      {
+        "term": "EXISTS",
+        "answer": "Tests whether a subquery returns at least one row.",
+        "scenario": "Find lessons that have at least one completed assessment."
+      }
+    ]
   }
 ]
