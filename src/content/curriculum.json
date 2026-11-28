@@ -367,7 +367,8 @@
         "scenario": "Fit an imputer on all records before splitting and obtain overly optimistic evaluation.",
         "question": "What is data leakage and how do you prevent it?",
         "difficulty": "Medium",
-        "priority": "High priority"
+        "priority": "High priority",
+        "detail": "Fit imputers, scalers, feature selectors and resampling only inside training folds. Also inspect time-dependent features, duplicates and features derived from the target. Leakage can produce impressive but misleading validation scores."
       },
       {
         "term": "Stratified split",
@@ -492,7 +493,8 @@
         "scenario": "Fit a line by penalizing large errors quadratically.",
         "question": "How does ordinary least squares estimate coefficients?",
         "difficulty": "Medium",
-        "priority": "High priority"
+        "priority": "High priority",
+        "detail": "For a model ŷ = Xβ, the objective is to minimize ||y − Xβ||². With full column rank, the normal equations have a unique coefficient solution; numerical implementations typically prefer QR or SVD to explicitly inverting XᵀX. Linear regression does not require normally distributed inputs, although classical inferential assumptions matter for standard errors."
       },
       {
         "term": "Mean squared error",
@@ -508,7 +510,8 @@
         "scenario": "Compare prediction performance against a mean baseline.",
         "question": "Can R-squared be negative?",
         "difficulty": "Medium",
-        "priority": "Practice"
+        "priority": "Practice",
+        "detail": "R² = 1 − SSE/SST when SST is nonzero. A negative held-out R² means the model's squared error exceeds the reference based on the observed evaluation-target mean. It does not necessarily mean the model has a negative correlation with the target."
       },
       {
         "term": "Homoscedasticity",
@@ -747,7 +750,8 @@
         "scenario": "Measure how many flagged emails actually are spam.",
         "question": "When is precision more important than recall?",
         "difficulty": "Easy",
-        "priority": "Core"
+        "priority": "Core",
+        "detail": "Precision = TP/(TP + FP), when the denominator is nonzero. For a spam filter, high precision helps avoid wrongly labeling legitimate emails. Recall answers a different question: what fraction of actual spam was caught?"
       },
       {
         "term": "Recall",
@@ -755,7 +759,8 @@
         "scenario": "Measure how many real disease cases are detected.",
         "question": "When should you prioritize recall?",
         "difficulty": "Easy",
-        "priority": "Core"
+        "priority": "Core",
+        "detail": "Recall = TP/(TP + FN), when the denominator is nonzero. Changing the score threshold changes the predicted-positive set; lower thresholds normally increase or preserve recall, while precision need not change monotonically."
       },
       {
         "term": "Specificity",
@@ -803,7 +808,8 @@
         "scenario": "Observe very good training error and much worse validation error.",
         "question": "How do you detect overfitting?",
         "difficulty": "Medium",
-        "priority": "Practice"
+        "priority": "Practice",
+        "detail": "Start by verifying the split and absence of leakage, then compare learning curves and errors on representative held-out data. Common remedies include more suitable data, reduced complexity, regularization and early stopping. A gap may also indicate distribution shift rather than only excessive model complexity."
       },
       {
         "term": "Underfitting",
@@ -1276,7 +1282,8 @@
         "scenario": "Compute contextual output while preventing large logits from saturating softmax.",
         "question": "Why divide attention logits by the square root of the key dimension?",
         "difficulty": "Medium",
-        "priority": "High priority"
+        "priority": "High priority",
+        "detail": "The standard operation is softmax(QKᵀ/√dₖ + mask)V. If independent query and key coordinates have unit variance, their dot product variance grows with dₖ. Scaling helps prevent overly large logits and saturated softmax."
       },
       {
         "term": "Multi-head attention",
@@ -1284,7 +1291,8 @@
         "scenario": "Let different heads capture different relations.",
         "question": "Why use multiple attention heads?",
         "difficulty": "Medium",
-        "priority": "High priority"
+        "priority": "High priority",
+        "detail": "Each head has separate learned projections of queries, keys and values. Outputs are concatenated and projected to model width. Multiple heads can learn different relationships but the attention weights are not guaranteed faithful causal explanations."
       },
       {
         "term": "Causal mask",
@@ -1401,7 +1409,8 @@
         "scenario": "Make stochastic generation less varied.",
         "question": "How does temperature change token sampling?",
         "difficulty": "Easy",
-        "priority": "Core"
+        "priority": "Core",
+        "detail": "Sampling typically applies softmax(logits/T) for T > 0. Lower temperature concentrates probability on higher logits; higher temperature spreads probability. It changes sampling behavior rather than supplying new facts or improving retrieval."
       },
       {
         "term": "Top-k sampling",
@@ -1425,7 +1434,8 @@
         "scenario": "Speed incremental generation at the cost of memory.",
         "question": "Why does a KV cache accelerate inference?",
         "difficulty": "Medium",
-        "priority": "Practice"
+        "priority": "Practice",
+        "detail": "During generation, a decoder stores prior keys and values instead of recomputing them for each new position. Memory scales with sequence length, number of layers, KV head count and head dimension. Grouped-query attention can reduce the cache footprint."
       },
       {
         "term": "Instruction tuning",
@@ -1571,7 +1581,8 @@
         "scenario": "Divide a long policy document into section-aware passages.",
         "question": "How do you choose document chunk boundaries in RAG?",
         "difficulty": "Easy",
-        "priority": "Core"
+        "priority": "Core",
+        "detail": "A useful chunk must carry enough context to answer likely queries but not so much irrelevant material that retrieval loses precision. Evaluate chunk size, boundaries and overlap on representative retrieval queries. Keep document identifiers for citations and permission filtering."
       },
       {
         "term": "Embedding model",
@@ -1603,7 +1614,8 @@
         "scenario": "Find exact keywords and paraphrases in one search pipeline.",
         "question": "Why combine lexical and dense retrieval?",
         "difficulty": "Medium",
-        "priority": "High priority"
+        "priority": "High priority",
+        "detail": "Lexical search captures exact identifiers and rare keywords, while dense retrieval helps with semantic paraphrases. Combine rankings through a defined fusion method such as reciprocal rank fusion; tune and evaluate the hybrid system against both component baselines."
       },
       {
         "term": "Reranking",
@@ -1664,7 +1676,8 @@
         "scenario": "Use a retrieval evaluator before generating an answer and invoke an authorized fallback.",
         "question": "How does Corrective RAG handle poor retrieval?",
         "difficulty": "Easy",
-        "priority": "Core"
+        "priority": "Core",
+        "detail": "The CRAG paper uses a retrieval evaluator to assess document relevance and trigger corrective retrieval actions. An application can choose bounded query reformulation, alternate authorized sources or abstention. CRAG is distinct from the simpler pattern of retrieving once and always generating."
       },
       {
         "term": "Self-RAG",
@@ -1720,7 +1733,8 @@
         "scenario": "Detect unsupported assertions even when an answer sounds plausible.",
         "question": "How do you evaluate faithfulness in RAG?",
         "difficulty": "Medium",
-        "priority": "Practice"
+        "priority": "Practice",
+        "detail": "Evaluate whether each substantive claim is supported by supplied evidence, independently of whether the answer is relevant to the question. A faithful answer may still be incomplete or irrelevant. Human review can be important when automated judges disagree."
       },
       {
         "term": "Answer relevance",
@@ -1805,7 +1819,8 @@
         "scenario": "Ask for approval before publishing generated content.",
         "question": "When should an agent request human approval?",
         "difficulty": "Medium",
-        "priority": "Practice"
+        "priority": "Practice",
+        "detail": "Separate low-risk information retrieval from consequential actions. Before a write or external side effect, validate tool arguments, verify permissions and ask for explicit approval when required. Use idempotency and audit records to manage retries."
       },
       {
         "term": "Idempotency",
@@ -2863,7 +2878,8 @@
         "scenario": "Encourage a sparse linear model.",
         "question": "How does L1 regularization encourage sparsity?",
         "difficulty": "Easy",
-        "priority": "Core"
+        "priority": "Core",
+        "detail": "The L1 objective adds λΣ|wᵢ| to the fitting loss. The nondifferentiable point at zero helps produce exact zero weights in many optimization solutions, unlike ordinary L2 shrinkage. Tune λ using validation data."
       },
       {
         "term": "L2 penalty",
@@ -2871,7 +2887,8 @@
         "scenario": "Shrink large coefficients without generally forcing exact zeros.",
         "question": "How does L2 regularization affect weights?",
         "difficulty": "Medium",
-        "priority": "High priority"
+        "priority": "High priority",
+        "detail": "The L2 penalty adds a term proportional to λΣwᵢ², encouraging smaller weights. It can stabilize correlated predictors and reduce model variance but introduces bias. Avoid treating penalty strength as universally comparable across libraries."
       },
       {
         "term": "Elastic net",
@@ -3663,6 +3680,750 @@
         "scenario": "Find lessons that have at least one completed assessment.",
         "question": "How does EXISTS filter rows?",
         "difficulty": "Hard",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "python",
+    "moduleName": "Python Programming",
+    "moduleDesc": "Programming foundations",
+    "slug": "python-oop",
+    "title": "Python OOP and software design",
+    "description": "Understand classes, object behavior and maintainable AI pipeline code.",
+    "example": "Use small composable classes for preprocessing, inference and evaluation.",
+    "source": "https://docs.python.org/3/tutorial/classes.html",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Class and instance",
+        "question": "What is the difference between a class and an instance?",
+        "difficulty": "Easy",
+        "answer": "A class defines a type and its behavior; an instance is a particular object of that type with its own state.",
+        "scenario": "Instantiate two preprocessing objects with different configurations.",
+        "priority": "Core"
+      },
+      {
+        "term": "Instance attribute",
+        "question": "How do instance variables differ from class variables?",
+        "difficulty": "Easy",
+        "answer": "Instance attributes normally belong to individual objects; class attributes are shared through the class unless shadowed.",
+        "scenario": "Keep a fitted scaler's learned mean on the instance rather than a mutable class attribute.",
+        "priority": "Core"
+      },
+      {
+        "term": "Initialization",
+        "question": "What is the purpose of __init__ in Python?",
+        "difficulty": "Easy",
+        "answer": "It initializes an already-created instance. Object creation is handled by __new__.",
+        "scenario": "Store model configuration when creating an inference service.",
+        "priority": "Core"
+      },
+      {
+        "term": "Inheritance",
+        "question": "When is inheritance useful, and when should you prefer composition?",
+        "difficulty": "Medium",
+        "answer": "Inheritance expresses a subtype relationship. Composition delegates work to contained objects and can reduce coupling.",
+        "scenario": "Compose a pipeline from a tokenizer, retriever and generator.",
+        "priority": "Core"
+      },
+      {
+        "term": "Polymorphism",
+        "question": "How does Python support polymorphism?",
+        "difficulty": "Medium",
+        "answer": "Different objects can expose a compatible interface, often through duck typing, and be used interchangeably.",
+        "scenario": "Call predict on compatible sklearn estimators.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Method resolution order",
+        "question": "How does Python resolve methods in multiple inheritance?",
+        "difficulty": "Hard",
+        "answer": "Python uses C3 linearization to compute a consistent class ordering; super follows that ordering.",
+        "scenario": "Inspect Class.__mro__ when a method is inherited from multiple parents.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Static method",
+        "question": "What is the difference between staticmethod and classmethod?",
+        "difficulty": "Medium",
+        "answer": "A static method receives no implicit instance or class argument; a class method receives the class as its first argument.",
+        "scenario": "Use a classmethod as an alternative constructor and a staticmethod for a stateless helper.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Property",
+        "question": "Why use @property instead of exposing an attribute directly?",
+        "difficulty": "Medium",
+        "answer": "A property exposes managed attribute access through methods while preserving normal access syntax.",
+        "scenario": "Validate an inference threshold before allowing it to change.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Abstract base class",
+        "question": "How can an abstract base class enforce an interface?",
+        "difficulty": "Medium",
+        "answer": "Abstract methods declare operations subclasses must implement before instantiation, unless a concrete implementation is available.",
+        "scenario": "Require every retriever implementation to provide a search method.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Dataclass",
+        "question": "When should you use a dataclass?",
+        "difficulty": "Medium",
+        "answer": "A dataclass generates methods such as initialization and representation from declared fields; optional flags affect equality and mutability.",
+        "scenario": "Represent typed experiment settings with less boilerplate.",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "data-science",
+    "moduleName": "Data Science & Preprocessing",
+    "moduleDesc": "Prepare trustworthy data",
+    "slug": "eda",
+    "title": "EDA and feature diagnostics",
+    "description": "Understand how to inspect distributions, missingness and feature relationships before training.",
+    "example": "Check data quality and split the dataset before fitting transformations.",
+    "source": "https://developers.google.com/machine-learning/crash-course/numerical-data/first-steps",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Histogram",
+        "question": "What can a histogram tell you about a numerical feature?",
+        "difficulty": "Easy",
+        "answer": "It summarizes counts or densities in bins, revealing distribution shape, concentration and possible skew.",
+        "scenario": "Inspect the distribution of transaction amounts before scaling.",
+        "priority": "Core"
+      },
+      {
+        "term": "Median",
+        "question": "Why may median be preferable to mean for skewed data?",
+        "difficulty": "Easy",
+        "answer": "The median is an order statistic and is less sensitive to extreme observations than the mean.",
+        "scenario": "Describe a highly skewed salary distribution.",
+        "priority": "Core"
+      },
+      {
+        "term": "Interquartile range",
+        "question": "How is the IQR used in exploratory analysis?",
+        "difficulty": "Easy",
+        "answer": "IQR equals Q3 minus Q1 and describes the middle half of observations; fences can flag possible outliers, not automatically prove errors.",
+        "scenario": "Flag unusually large measurements for investigation.",
+        "priority": "Core"
+      },
+      {
+        "term": "Skewness",
+        "question": "What does a positively skewed distribution look like?",
+        "difficulty": "Medium",
+        "answer": "It has a longer or heavier right tail under the usual interpretation; a few high values can pull the mean upward.",
+        "scenario": "Inspect a dataset of purchase values with a few large orders.",
+        "priority": "Core"
+      },
+      {
+        "term": "Correlation matrix",
+        "question": "What can a correlation matrix reveal, and what can it miss?",
+        "difficulty": "Medium",
+        "answer": "It highlights pairwise linear relationships but may miss nonlinear associations and does not establish causality.",
+        "scenario": "Identify redundant input features while checking nonlinear plots.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Missingness pattern",
+        "question": "How do missingness patterns affect model design?",
+        "difficulty": "Medium",
+        "answer": "Missing values may be unrelated to observed data, depend on observed variables or depend on unobserved values; treatment depends on assumptions.",
+        "scenario": "Investigate whether unrecorded lab values are associated with clinical workflow.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Duplicate records",
+        "question": "Why detect duplicate or near-duplicate examples before splitting?",
+        "difficulty": "Medium",
+        "answer": "Duplicates can make held-out evaluation overly optimistic when nearly identical examples cross splits.",
+        "scenario": "Deduplicate repeated text documents or split related records together.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Target distribution",
+        "question": "Why examine the distribution of the target variable?",
+        "difficulty": "Easy",
+        "answer": "It reveals imbalance, skew and missing or invalid labels, helping choose metrics and data strategies.",
+        "scenario": "Use precision-recall analysis for rare positive events.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Feature cross",
+        "question": "What is a feature cross and when can it help?",
+        "difficulty": "Medium",
+        "answer": "It represents interactions between features that may not be captured by an additive model.",
+        "scenario": "Combine location and hour to model demand patterns.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Training-serving skew",
+        "question": "What is training-serving skew and how do you detect it?",
+        "difficulty": "Hard",
+        "answer": "It is a mismatch between training and serving feature computation or distribution; compare logged serving features with the training pipeline.",
+        "scenario": "Detect inconsistent units between training and production inputs.",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "machine-learning",
+    "moduleName": "Machine Learning",
+    "moduleDesc": "Core learning algorithms",
+    "slug": "ml-fundamentals",
+    "title": "Machine learning fundamentals",
+    "description": "Understand supervised, unsupervised and reinforcement learning and how to frame ML problems.",
+    "example": "Choose a learning formulation that matches available labels and intended decisions.",
+    "source": "https://developers.google.com/machine-learning/crash-course",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Supervised learning",
+        "question": "How does supervised learning differ from unsupervised learning?",
+        "difficulty": "Easy",
+        "answer": "Supervised learning uses input-target examples; unsupervised learning seeks useful structure without target labels.",
+        "scenario": "Train a classifier on labeled emails versus cluster unlabeled customer records.",
+        "priority": "Core"
+      },
+      {
+        "term": "Regression",
+        "question": "How does regression differ from classification?",
+        "difficulty": "Easy",
+        "answer": "Regression predicts numeric targets; classification predicts categorical outcomes, often using class probabilities.",
+        "scenario": "Predict a continuous house price versus whether a house will sell.",
+        "priority": "Core"
+      },
+      {
+        "term": "Unsupervised learning",
+        "question": "When is unsupervised learning appropriate?",
+        "difficulty": "Easy",
+        "answer": "Use it when target labels are unavailable and the goal is to discover structure, representations or anomalies.",
+        "scenario": "Explore groups of similar customer behavior without predefined labels.",
+        "priority": "Core"
+      },
+      {
+        "term": "Semi-supervised learning",
+        "question": "How does semi-supervised learning use unlabeled data?",
+        "difficulty": "Medium",
+        "answer": "It combines labeled and unlabeled observations using assumptions or training strategies that extract useful information from both.",
+        "scenario": "Train with a small labeled corpus and carefully selected pseudo-labels.",
+        "priority": "Core"
+      },
+      {
+        "term": "Reinforcement learning",
+        "question": "How is reinforcement learning different from supervised prediction?",
+        "difficulty": "Medium",
+        "answer": "An agent interacts with an environment and optimizes expected cumulative reward, often with delayed feedback.",
+        "scenario": "Learn a policy for choosing actions over a sequence of decisions.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Loss function",
+        "question": "What is the difference between a loss function and an evaluation metric?",
+        "difficulty": "Medium",
+        "answer": "Loss drives parameter fitting; evaluation metrics summarize desired performance and may be nondifferentiable or different from the optimized loss.",
+        "scenario": "Train with cross-entropy and evaluate precision at a selected threshold.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Parametric model",
+        "question": "How do parametric and nonparametric models differ?",
+        "difficulty": "Medium",
+        "answer": "Parametric models use a fixed-dimensional parameterization for a chosen architecture; nonparametric approaches can increase effective complexity with data.",
+        "scenario": "Compare linear regression with a nearest-neighbor estimator.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Generalization",
+        "question": "What does generalization mean in machine learning?",
+        "difficulty": "Medium",
+        "answer": "Generalization is performance on relevant unseen examples rather than merely fitting training data.",
+        "scenario": "Assess a model on independent examples drawn from its intended deployment setting.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Baseline",
+        "question": "Why should you train a simple baseline first?",
+        "difficulty": "Easy",
+        "answer": "A baseline provides a reference for incremental value and can expose data or metric problems early.",
+        "scenario": "Compare a complex classifier against a majority-class rule and logistic regression.",
+        "priority": "Practice"
+      },
+      {
+        "term": "No free lunch",
+        "question": "Why is there no universally best ML algorithm?",
+        "difficulty": "Hard",
+        "answer": "Under broad assumptions averaged across possible tasks, no algorithm dominates all others; useful inductive biases depend on the target problem.",
+        "scenario": "Compare candidate models empirically rather than assuming a neural network is best.",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "evaluation",
+    "moduleName": "Model Evaluation & Optimization",
+    "moduleDesc": "Measure generalization",
+    "slug": "validation-strategies",
+    "title": "Validation and hyperparameter tuning",
+    "description": "Design evaluation splits that reflect the real prediction setting.",
+    "example": "Select tuning settings on validation data, then reserve test data for final evaluation.",
+    "source": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Holdout validation",
+        "question": "When is a single train-validation-test split sufficient?",
+        "difficulty": "Easy",
+        "answer": "It can be appropriate with enough independent representative data; small samples or unstable estimates may benefit from repeated validation.",
+        "scenario": "Separate a large labeled dataset into disjoint partitions.",
+        "priority": "Core"
+      },
+      {
+        "term": "K-fold validation",
+        "question": "How does k-fold cross-validation work?",
+        "difficulty": "Easy",
+        "answer": "Divide data into k folds; train on k minus one and evaluate on the held-out fold in turn.",
+        "scenario": "Run five validation fits on a modest independent dataset.",
+        "priority": "Core"
+      },
+      {
+        "term": "Stratified K-fold",
+        "question": "Why use stratified K-fold in imbalanced classification?",
+        "difficulty": "Medium",
+        "answer": "It approximately preserves class frequencies in folds, reducing folds with few minority examples where feasible.",
+        "scenario": "Ensure rare fraud cases appear across validation folds.",
+        "priority": "Core"
+      },
+      {
+        "term": "Group K-fold",
+        "question": "When is group-based cross-validation necessary?",
+        "difficulty": "Medium",
+        "answer": "Use it when observations are dependent within groups and the intended evaluation involves unseen groups.",
+        "scenario": "Hold out complete patients, users or organizations.",
+        "priority": "Core"
+      },
+      {
+        "term": "Time-series split",
+        "question": "Why should time-series validation respect chronological order?",
+        "difficulty": "Medium",
+        "answer": "Training on future observations can leak information unavailable at the prediction time.",
+        "scenario": "Train on earlier months and evaluate on subsequent months.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Grid search",
+        "question": "How does grid search tune hyperparameters?",
+        "difficulty": "Easy",
+        "answer": "It evaluates a predefined set of hyperparameter combinations using an evaluation procedure.",
+        "scenario": "Compare several tree depths and minimum leaf sizes.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Random search",
+        "question": "Why can random search outperform grid search under a fixed budget?",
+        "difficulty": "Medium",
+        "answer": "It can explore more distinct values of influential dimensions when only some hyperparameters matter strongly.",
+        "scenario": "Sample learning rates and regularization strengths from suitable distributions.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Nested validation",
+        "question": "How does nested cross-validation avoid optimistic tuning estimates?",
+        "difficulty": "Hard",
+        "answer": "The inner loop selects settings and the outer loop evaluates the resulting selection procedure on untouched outer folds.",
+        "scenario": "Compare hyperparameter-tuned models without evaluating tuning on outer labels.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Threshold tuning",
+        "question": "Why should a decision threshold be selected on validation data?",
+        "difficulty": "Medium",
+        "answer": "Choosing it on final test outcomes contaminates the final estimate; use validation data and a defined error-cost objective.",
+        "scenario": "Pick a threshold that balances false positives and false negatives.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Confidence reporting",
+        "question": "How would you report uncertainty in model performance?",
+        "difficulty": "Hard",
+        "answer": "Use an appropriate uncertainty method that respects dependencies and sampling design, such as paired bootstrap for independent cases.",
+        "scenario": "Report an interval for the difference in accuracy on shared test examples.",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "transformers",
+    "moduleName": "Transformers",
+    "moduleDesc": "Attention and sequence modeling",
+    "slug": "transformer-architectures",
+    "title": "Transformer architectures and training",
+    "description": "Compare encoder, decoder and sequence-to-sequence architectures.",
+    "example": "Match the model's attention pattern and training objective to the downstream task.",
+    "source": "https://huggingface.co/docs/transformers/model_doc/encoder-decoder",
+    "visual": "attention",
+    "cards": [
+      {
+        "term": "Encoder-only architecture",
+        "question": "Why is an encoder-only transformer useful for text classification?",
+        "difficulty": "Easy",
+        "answer": "Bidirectional contextual representations can use the full input, making them suitable for classification or token labeling.",
+        "scenario": "Encode a complete support ticket before predicting its category.",
+        "priority": "Core"
+      },
+      {
+        "term": "Decoder-only architecture",
+        "question": "Why are decoder-only models suitable for autoregressive text generation?",
+        "difficulty": "Easy",
+        "answer": "Causal self-attention conditions predictions on a prefix, allowing generation by repeated next-token prediction.",
+        "scenario": "Generate an answer one token at a time.",
+        "priority": "Core"
+      },
+      {
+        "term": "Encoder-decoder architecture",
+        "question": "When would you use an encoder-decoder transformer?",
+        "difficulty": "Medium",
+        "answer": "An encoder represents source input and a decoder generates target output using cross-attention to those representations.",
+        "scenario": "Translate a source sentence to another language.",
+        "priority": "Core"
+      },
+      {
+        "term": "Masked language modeling",
+        "question": "How does masked language modeling train an encoder?",
+        "difficulty": "Medium",
+        "answer": "Selected input tokens are hidden or altered and the model learns to recover the original tokens from context.",
+        "scenario": "Learn bidirectional representations from incomplete sentences.",
+        "priority": "Core"
+      },
+      {
+        "term": "Causal language modeling",
+        "question": "What is the training objective of a causal language model?",
+        "difficulty": "Medium",
+        "answer": "Predict subsequent tokens from preceding tokens, commonly minimizing next-token cross-entropy.",
+        "scenario": "Train a decoder using a shifted target sequence.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Teacher forcing",
+        "question": "What is teacher forcing in sequence generation training?",
+        "difficulty": "Medium",
+        "answer": "Training provides ground-truth previous output tokens rather than the model's own sampled outputs.",
+        "scenario": "Predict the next translation token given the reference prefix.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Exposure bias",
+        "question": "What is exposure bias in autoregressive generation?",
+        "difficulty": "Hard",
+        "answer": "Training on reference prefixes differs from inference on model-generated prefixes, potentially allowing errors to compound.",
+        "scenario": "A wrong generated token changes subsequent generation context.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Pre-normalization",
+        "question": "What is the difference between pre-norm and post-norm transformer blocks?",
+        "difficulty": "Hard",
+        "answer": "Pre-norm normalizes inputs before a sublayer, while post-norm normalizes after adding the residual; optimization behavior differs.",
+        "scenario": "Compare residual paths in deep transformer stacks.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Attention head dimension",
+        "question": "How does model width relate to head dimension in standard multi-head attention?",
+        "difficulty": "Medium",
+        "answer": "With equal-sized heads and a standard partition, each head has dimension model width divided by head count.",
+        "scenario": "A 768-wide model with 12 heads uses 64 dimensions per head.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Grouped-query attention",
+        "question": "Why use grouped-query attention during LLM inference?",
+        "difficulty": "Hard",
+        "answer": "Several query heads share key and value heads, reducing KV cache memory relative to full multi-head attention.",
+        "scenario": "Serve long sequences with a smaller cache footprint.",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "backend",
+    "moduleName": "AI Backend Engineering",
+    "moduleDesc": "Serving reliable APIs",
+    "slug": "api-security",
+    "title": "Authentication and secure AI APIs",
+    "description": "Design application security around verified identity, authorization and untrusted inputs.",
+    "example": "Verify identity on the server and restrict data access to the authorized user.",
+    "source": "https://owasp.org/API-Security/",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Session token",
+        "question": "How does a backend verify an authenticated session?",
+        "difficulty": "Medium",
+        "answer": "Validate a token using the identity provider's supported verification mechanism, including applicable signature, issuer, audience and expiry checks.",
+        "scenario": "Reject a request that presents an expired or invalidly signed token.",
+        "priority": "Core"
+      },
+      {
+        "term": "Object authorization",
+        "question": "How do you prevent users from accessing other users' records?",
+        "difficulty": "Medium",
+        "answer": "Authorize every object access using the verified identity and applicable permissions; never trust a client-supplied owner ID.",
+        "scenario": "Filter saved assessments by the authenticated user's identity.",
+        "priority": "Core"
+      },
+      {
+        "term": "Server-only secret",
+        "question": "Why must privileged API keys stay on the server?",
+        "difficulty": "Easy",
+        "answer": "A browser bundle is inspectable; exposing privileged keys grants capabilities outside intended application controls.",
+        "scenario": "Use a server-only database credential for validated administrative operations.",
+        "priority": "Core"
+      },
+      {
+        "term": "Input validation",
+        "question": "Why validate model or API inputs server-side?",
+        "difficulty": "Easy",
+        "answer": "Client checks can be bypassed; the server must enforce types, limits and business rules.",
+        "scenario": "Reject an assessment request containing invalid option indexes.",
+        "priority": "Core"
+      },
+      {
+        "term": "SQL injection",
+        "question": "How do parameterized queries prevent SQL injection?",
+        "difficulty": "Medium",
+        "answer": "They separate data values from executable SQL syntax so user strings are not interpreted as SQL commands.",
+        "scenario": "Bind an input user identifier rather than interpolating it into a query.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Cross-site request forgery",
+        "question": "What is CSRF and how can an application mitigate it?",
+        "difficulty": "Hard",
+        "answer": "CSRF induces a browser to send an authenticated unwanted request; defenses depend on session design and include origin checks, CSRF tokens and suitable cookie settings.",
+        "scenario": "Reject untrusted-origin state-changing requests where cookie authentication is used.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Cross-site scripting",
+        "question": "What is XSS and why is generated content a potential risk?",
+        "difficulty": "Medium",
+        "answer": "XSS executes attacker-controlled script in a user's browser when unsafe content is interpreted as code.",
+        "scenario": "Render model output as escaped text or sanitize allowed markup.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Resource limits",
+        "question": "How would you protect an expensive model API from abuse?",
+        "difficulty": "Medium",
+        "answer": "Enforce per-user quotas, bounded inputs, concurrency limits, timeouts and cost monitoring.",
+        "scenario": "Limit request size and number of inference calls per user.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Audit log",
+        "question": "What information belongs in a security audit log?",
+        "difficulty": "Medium",
+        "answer": "Record relevant action, actor, time and outcome while minimizing personal data and excluding secrets.",
+        "scenario": "Record unauthorized tool requests without storing raw credentials.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Defense in depth",
+        "question": "Why is row-level security useful even with server-side checks?",
+        "difficulty": "Hard",
+        "answer": "Database policies add an independent boundary to appropriate access paths; privileged service roles require explicit server controls.",
+        "scenario": "Restrict ordinary database reads to rows owned by a verified user.",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "system-design",
+    "moduleName": "AI System Design",
+    "moduleDesc": "Scalable AI applications",
+    "slug": "rag-system-design",
+    "title": "RAG system design interviews",
+    "description": "Design ingestion, retrieval, generation, evaluation and observability for a document assistant.",
+    "example": "State requirements first, then choose architecture and measurable quality targets.",
+    "source": "https://arxiv.org/abs/2005.11401",
+    "visual": "rag",
+    "cards": [
+      {
+        "term": "Ingestion pipeline",
+        "question": "How would you design document ingestion for a RAG system?",
+        "difficulty": "Medium",
+        "answer": "Extract content, retain provenance and permissions, split into retrieval units, create representations and version the index.",
+        "scenario": "Ingest updated product documentation with source IDs and update timestamps.",
+        "priority": "Core"
+      },
+      {
+        "term": "Incremental indexing",
+        "question": "How do you update a RAG index without rebuilding everything?",
+        "difficulty": "Medium",
+        "answer": "Track stable document IDs, content hashes and versions; update changed chunks and remove stale ones consistently.",
+        "scenario": "Re-embed changed documentation sections after a content release.",
+        "priority": "Core"
+      },
+      {
+        "term": "Access-aware retrieval",
+        "question": "How do you enforce document permissions in enterprise RAG?",
+        "difficulty": "Hard",
+        "answer": "Apply authorization before or during retrieval and preserve restrictions through context and generation; do not rely on a model to filter secrets.",
+        "scenario": "Retrieve only documents a signed-in employee is allowed to read.",
+        "priority": "Core"
+      },
+      {
+        "term": "Retrieval bottleneck",
+        "question": "How do you diagnose whether a RAG error is caused by retrieval or generation?",
+        "difficulty": "Medium",
+        "answer": "Measure evidence retrieval with labeled queries, then evaluate generation with correct or retrieved context to isolate failures.",
+        "scenario": "Compare recall at a cutoff and answer faithfulness on the same cases.",
+        "priority": "Core"
+      },
+      {
+        "term": "Context budget",
+        "question": "How do you decide how much retrieved context to include?",
+        "difficulty": "Medium",
+        "answer": "Balance evidence coverage, relevance, redundancy, token limits, cost and latency; validate the choice on representative cases.",
+        "scenario": "Deduplicate near-identical chunks and retain relevant evidence.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Citation mapping",
+        "question": "How would you produce reliable citations in a RAG application?",
+        "difficulty": "Hard",
+        "answer": "Keep source IDs and span provenance through ingestion and retrieval, require claims to reference supplied evidence, and validate cited identifiers.",
+        "scenario": "Link an answer claim to the exact document section used.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Freshness policy",
+        "question": "How do you keep RAG answers up to date?",
+        "difficulty": "Medium",
+        "answer": "Define freshness requirements, synchronize source changes, invalidate dependent caches and expose source timestamps when relevant.",
+        "scenario": "Refresh a policy index when a new document version is published.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Fallback strategy",
+        "question": "What should the system do when retrieval confidence is low?",
+        "difficulty": "Medium",
+        "answer": "Use a calibrated evaluation signal and a bounded fallback such as query reformulation, authorized alternate sources or abstention.",
+        "scenario": "Ask for clarification when the question cannot be grounded in available evidence.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Offline evaluation",
+        "question": "Which offline metrics would you use to evaluate a document assistant?",
+        "difficulty": "Hard",
+        "answer": "Use retrieval metrics and answer-level groundedness, relevance and correctness with a representative labeled dataset and human review.",
+        "scenario": "Measure recall@k and claim support for queries with known evidence.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Operational monitoring",
+        "question": "What would you monitor after deploying a RAG service?",
+        "difficulty": "Medium",
+        "answer": "Track retrieval and generation latency, errors, token cost, answer quality samples, source freshness and privacy-safe traces.",
+        "scenario": "Investigate increased p95 latency after changing the reranker.",
+        "priority": "Practice"
+      }
+    ]
+  },
+  {
+    "module": "sql",
+    "moduleName": "SQL & Databases",
+    "moduleDesc": "Data query foundations",
+    "slug": "sql-transactions",
+    "title": "PostgreSQL transactions and performance",
+    "description": "Understand isolation, locks, index tradeoffs and query plans.",
+    "example": "Use database invariants and transactions rather than trusting concurrent client operations.",
+    "source": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "visual": "matrix",
+    "cards": [
+      {
+        "term": "Atomicity",
+        "question": "What does atomicity mean in database transactions?",
+        "difficulty": "Easy",
+        "answer": "All operations in a transaction commit as a unit or none take effect after rollback.",
+        "scenario": "Save a test attempt and related updates together.",
+        "priority": "Core"
+      },
+      {
+        "term": "Consistency",
+        "question": "What does consistency mean in the ACID properties?",
+        "difficulty": "Medium",
+        "answer": "A correctly designed transaction preserves defined database constraints and invariants from one valid state to another.",
+        "scenario": "Reject a test record with more correct answers than total questions.",
+        "priority": "Core"
+      },
+      {
+        "term": "Isolation",
+        "question": "How does isolation affect concurrent transactions?",
+        "difficulty": "Medium",
+        "answer": "It controls how concurrent operations interact and which anomalies can occur under a given isolation level.",
+        "scenario": "Prevent a concurrency anomaly when two workers update a shared quota.",
+        "priority": "Core"
+      },
+      {
+        "term": "Durability",
+        "question": "What does transaction durability guarantee?",
+        "difficulty": "Easy",
+        "answer": "Committed changes survive failures within the guarantees of the configured database and storage system.",
+        "scenario": "A saved test remains after a database process restarts under durable configuration.",
+        "priority": "Core"
+      },
+      {
+        "term": "MVCC",
+        "question": "How does PostgreSQL MVCC support concurrent reads and writes?",
+        "difficulty": "Hard",
+        "answer": "It maintains row versions and snapshot visibility rules so many readers can see a consistent snapshot without blocking writers.",
+        "scenario": "Read a consistent set of records while another transaction modifies them.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Read committed",
+        "question": "How does PostgreSQL Read Committed isolation work?",
+        "difficulty": "Medium",
+        "answer": "Each statement sees committed data as of its own snapshot, with specified behavior for concurrent updates.",
+        "scenario": "Two successive SELECT statements may observe newly committed changes.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Serializable isolation",
+        "question": "What guarantees does Serializable isolation provide?",
+        "difficulty": "Hard",
+        "answer": "Successful concurrent transactions have an outcome consistent with some serial order; serialization failures may require a complete retry.",
+        "scenario": "Protect a multi-row invariant from write-skew anomalies.",
+        "priority": "High priority"
+      },
+      {
+        "term": "Deadlock",
+        "question": "What is a database deadlock and how can you handle it?",
+        "difficulty": "Medium",
+        "answer": "Transactions wait cyclically for locks held by one another; the database aborts one participant, which can be retried appropriately.",
+        "scenario": "Acquire shared resources in a consistent order to reduce deadlocks.",
+        "priority": "Practice"
+      },
+      {
+        "term": "B-tree index",
+        "question": "When is a B-tree index useful?",
+        "difficulty": "Medium",
+        "answer": "It commonly supports equality, ordered and range queries; performance depends on selectivity and query structure.",
+        "scenario": "Retrieve a user's recent attempts using an index on owner and timestamp.",
+        "priority": "Practice"
+      },
+      {
+        "term": "Query plan",
+        "question": "How do you read EXPLAIN ANALYZE safely?",
+        "difficulty": "Hard",
+        "answer": "Inspect estimated and observed rows, scan choices and timings; the ANALYZE option actually executes the statement.",
+        "scenario": "Analyze a SELECT query for inaccurate row estimates and expensive scans.",
         "priority": "Practice"
       }
     ]

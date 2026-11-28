@@ -1150,5 +1150,261 @@
       ],
       "explanation": "COALESCE evaluates arguments for the first non-null value."
     }
+  ],
+  "python-oop": [
+    {
+      "prompt": "Which Python method initializes an existing instance?",
+      "answer": "__init__",
+      "distractors": [
+        "__len__",
+        "__iter__",
+        "__str__"
+      ],
+      "explanation": "The initializer sets instance state after creation."
+    },
+    {
+      "prompt": "Which design combines a retriever and generator as contained objects?",
+      "answer": "Composition",
+      "distractors": [
+        "Multiple inheritance only",
+        "Global mutable variables",
+        "Method overriding alone"
+      ],
+      "explanation": "Composition delegates work to separate objects."
+    },
+    {
+      "prompt": "What implicit argument does a classmethod receive?",
+      "answer": "The class",
+      "distractors": [
+        "The current instance",
+        "The operating system",
+        "No implicit argument"
+      ],
+      "explanation": "A classmethod is bound to the class."
+    }
+  ],
+  "eda": [
+    {
+      "prompt": "Which statistic is usually more resistant to an extreme value?",
+      "answer": "Median",
+      "distractors": [
+        "Arithmetic mean",
+        "Sum",
+        "Maximum"
+      ],
+      "explanation": "The median depends on ordered position."
+    },
+    {
+      "prompt": "What is IQR if Q1=10 and Q3=30?",
+      "answer": "20",
+      "distractors": [
+        "40",
+        "10",
+        "3"
+      ],
+      "explanation": "IQR is Q3 minus Q1."
+    },
+    {
+      "prompt": "What should you do before placing near-duplicate documents in train and test?",
+      "answer": "Group or deduplicate them before splitting",
+      "distractors": [
+        "Always copy every document into test",
+        "Fit on the test labels",
+        "Ignore all similarities"
+      ],
+      "explanation": "Related examples crossing the split can inflate metrics."
+    }
+  ],
+  "ml-fundamentals": [
+    {
+      "prompt": "Which task is a regression problem?",
+      "answer": "Predict next month's numeric sales",
+      "distractors": [
+        "Predict spam versus not spam",
+        "Cluster unlabeled text",
+        "Choose actions to maximize delayed reward"
+      ],
+      "explanation": "A numeric prediction is regression."
+    },
+    {
+      "prompt": "Which learning formulation uses reward from environment interaction?",
+      "answer": "Reinforcement learning",
+      "distractors": [
+        "Ordinary supervised regression",
+        "PCA",
+        "One-hot encoding"
+      ],
+      "explanation": "RL optimizes cumulative reward from actions."
+    },
+    {
+      "prompt": "Why compare against a majority-class baseline?",
+      "answer": "To reveal whether a classifier adds predictive value",
+      "distractors": [
+        "To eliminate the need for evaluation",
+        "To guarantee class balance",
+        "To train on future labels"
+      ],
+      "explanation": "A simple baseline provides a meaningful reference."
+    }
+  ],
+  "validation-strategies": [
+    {
+      "prompt": "How many folds are used for training in one iteration of five-fold cross-validation?",
+      "answer": "4",
+      "distractors": [
+        "5",
+        "1",
+        "2"
+      ],
+      "explanation": "Each iteration uses four training folds and one validation fold."
+    },
+    {
+      "prompt": "Which split is appropriate for forecasting next month?",
+      "answer": "Train on earlier observations and validate later",
+      "distractors": [
+        "Shuffle future data into training",
+        "Train on validation targets",
+        "Use exactly the same rows for both sets"
+      ],
+      "explanation": "Temporal evaluation preserves prediction-time information."
+    },
+    {
+      "prompt": "Which loop selects hyperparameters in nested cross-validation?",
+      "answer": "Inner loop",
+      "distractors": [
+        "Outer test fold",
+        "Both using the same held-out labels",
+        "No loop"
+      ],
+      "explanation": "The outer fold estimates performance of the inner selection process."
+    }
+  ],
+  "transformer-architectures": [
+    {
+      "prompt": "Which architecture commonly uses bidirectional contextual encoding for classification?",
+      "answer": "Encoder-only",
+      "distractors": [
+        "Strict causal decoder only",
+        "K-means",
+        "Ordinary least squares"
+      ],
+      "explanation": "Encoder representations can use both sides of an input."
+    },
+    {
+      "prompt": "A model has width 768 and 12 equally sized heads. What is the head dimension?",
+      "answer": "64",
+      "distractors": [
+        "12",
+        "768",
+        "9216"
+      ],
+      "explanation": "Divide model width by the head count."
+    },
+    {
+      "prompt": "What does grouped-query attention reduce compared with full multi-head attention?",
+      "answer": "Number of distinct key/value heads and KV cache memory",
+      "distractors": [
+        "Number of input tokens to exactly one",
+        "All model parameters to zero",
+        "Need for query heads"
+      ],
+      "explanation": "Multiple query heads share key/value heads."
+    }
+  ],
+  "api-security": [
+    {
+      "prompt": "Which user ID should authorize access to saved scores?",
+      "answer": "The verified session identity",
+      "distractors": [
+        "An arbitrary body user_id",
+        "The page title",
+        "A user-editable cookie without verification"
+      ],
+      "explanation": "The backend derives identity from the verified session."
+    },
+    {
+      "prompt": "Where should a privileged database key be stored?",
+      "answer": "Server-only environment variable",
+      "distractors": [
+        "Public frontend JavaScript",
+        "A public GitHub README",
+        "A URL query parameter"
+      ],
+      "explanation": "Privileged keys must not be exposed to clients."
+    },
+    {
+      "prompt": "Which technique separates SQL instructions from user data?",
+      "answer": "Parameterized query",
+      "distractors": [
+        "String concatenation",
+        "Disabling authentication",
+        "Using a longer table name"
+      ],
+      "explanation": "Bound parameters keep data distinct from SQL syntax."
+    }
+  ],
+  "rag-system-design": [
+    {
+      "prompt": "Where should access control be applied in enterprise RAG?",
+      "answer": "Before or during retrieval and throughout context use",
+      "distractors": [
+        "Only after displaying a leaked answer",
+        "Only in a system prompt",
+        "Never for indexed documents"
+      ],
+      "explanation": "Permissions must constrain the evidence made available."
+    },
+    {
+      "prompt": "What should you measure to isolate retrieval quality?",
+      "answer": "Recall of known supporting passages at a chosen cutoff",
+      "distractors": [
+        "Only the generated answer length",
+        "Only GPU temperature",
+        "Only frontend page views"
+      ],
+      "explanation": "Retrieval metrics isolate evidence availability."
+    },
+    {
+      "prompt": "Which item is useful for detecting changed documents?",
+      "answer": "Stable ID and content hash",
+      "distractors": [
+        "A randomly chosen output token",
+        "A user's display font",
+        "The total number of buttons"
+      ],
+      "explanation": "Content hashes can identify changed inputs for incremental indexing."
+    }
+  ],
+  "sql-transactions": [
+    {
+      "prompt": "Which property ensures a group of writes succeeds or fails together?",
+      "answer": "Atomicity",
+      "distractors": [
+        "A larger cache",
+        "A primary key alone",
+        "Sorting"
+      ],
+      "explanation": "Atomicity applies to the complete transaction."
+    },
+    {
+      "prompt": "What may happen when a Serializable transaction detects an incompatible concurrent schedule?",
+      "answer": "A serialization failure requiring retry",
+      "distractors": [
+        "It must silently ignore the conflict",
+        "Every transaction always succeeds",
+        "The database deletes all indexes"
+      ],
+      "explanation": "The database may abort a transaction to preserve serializability."
+    },
+    {
+      "prompt": "What does EXPLAIN ANALYZE do in PostgreSQL?",
+      "answer": "Executes the statement and reports observed plan information",
+      "distractors": [
+        "Only validates spelling without executing",
+        "Automatically creates every missing index",
+        "Always rolls back any write"
+      ],
+      "explanation": "ANALYZE actually runs the query."
+    }
   ]
 }

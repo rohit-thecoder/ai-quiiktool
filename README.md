@@ -3,7 +3,7 @@
 A Next.js 16 / React 19 / Clerk Core 3 interview preparation site with a white, blue and orange design. Public lessons and optional dark mode; Clerk sign-in for assessments and cloud progress. This is a launch foundation, not the complete 150+ subtopic curriculum.
 
 ## Included
-- 20 modules, 36 populated subtopics, 400 interview questions and answers, 908 candidate quiz items (108 individually authored MCQs plus 800 concept/application items). Ten practice MCQs per subtopic, including three individually authored questions and a 25-question scored assessment per main topic.
+- 20 modules, 44 populated subtopics, 480 interview questions and answers, 1092 candidate quiz items (132 individually authored MCQs plus 960 concept/application items). Ten practice MCQs per subtopic, including three individually authored questions and a 25-question scored assessment per main topic.
 - Interactive SVG/data demonstrations and topic-level code samples; examples are illustrative, not an executable browser sandbox.
 - Search, six role-based paths, flashcards and quick-reference sheets.
 - Server-scored main-topic and mixed assessments, local draft recovery, private dashboard, notes/bookmarks/completion, account data export/reset.
@@ -43,7 +43,7 @@ Leave NEXT_PUBLIC_ADSENSE_ENABLED=false until approval, manual ad unit IDs and c
 - Dependency install, full build and browser tests with real environment variables.
 - Clerk OAuth redirects, cross-device persistence, RLS isolation, database error and retry flows, deletion and retention handling.
 - Verify the assessment write limit, transactional reset and configured Clerk deletion webhook; add broader API abuse monitoring and an independent content review.
-- Broaden the curriculum to the original requested coverage. Most quiz distractors are selected deterministically from adjacent concepts, while 108 MCQs have individually written distractors; review difficulty, relevance and ambiguity before publishing. See src/content/research.md for research sources.
+- Broaden the curriculum to the original requested coverage. Most quiz distractors are selected deterministically from adjacent concepts, while 132 MCQs have individually written distractors; review difficulty, relevance and ambiguity before publishing. See src/content/research.md for research sources.
 - Verify consent/CMP, accessibility, SEO and Core Web Vitals in deployment. No claim of AdSense approval or organic ranking.
 
 Official docs: https://clerk.com/docs/nextjs/getting-started/quickstart ; https://supabase.com/docs/guides/auth/third-party/clerk ; https://vercel.com/docs/limits/fair-use-guidelines
