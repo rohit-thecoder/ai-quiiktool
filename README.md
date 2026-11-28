@@ -24,12 +24,14 @@ On Windows PowerShell use Copy-Item .env.example .env.local. Never add real cred
 
 ### Supabase
 1. In Supabase, add Clerk as a third-party auth provider and follow https://supabase.com/docs/guides/auth/third-party/clerk and https://clerk.com/docs/guides/development/integrations/databases/supabase. Enable the Supabase integration in Clerk so session tokens carry the authenticated role.
-2. Execute supabase/migrations/001_initial.sql in the SQL editor. Confirm RLS and grants. Test with two separate accounts to verify isolation.
+2. Execute supabase/migrations/001_initial.sql and then 002_account_safety.sql in the SQL editor. Confirm RLS and grants. Test with two separate accounts to verify isolation.
 3. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Set SUPABASE_SECRET_KEY to a server-only Supabase secret (or SUPABASE_SERVICE_ROLE_KEY for a legacy project). Server writes use verified Clerk user IDs; RLS protects direct reads; authenticated browser roles cannot write scores.
 4. The public source contains the educational answer bank by design, so these are self-study assessments, not cheating-resistant certification exams. The server independently calculates saved scores.
 
 ### Deploy
 Run bun run typecheck, bun run test (Node test runner via package script), bun run build. Import the repository in Vercel or another Next.js host, configure environment variables, set production Clerk domain/sign-in and social OAuth settings, and connect ai.quiiktool.com. Confirm all routes and API interactions on a staging deployment before production.
+
+Configure a Clerk webhook for user.deleted at /api/webhooks/clerk and set CLERK_WEBHOOK_SIGNING_SECRET in the deployment environment. This enables automatic removal of saved learning records when an account is deleted. Set SUPPORT_EMAIL to a private support contact.
 
 ## Ads and analytics
 Leave NEXT_PUBLIC_ADSENSE_ENABLED=false until approval, manual ad unit IDs and compliance requirements are fulfilled. Add the publisher record to root-domain ads.txt as directed by AdSense. Disable Auto ads if they would insert ads on assessment or auth pages. Configure a Google-certified CMP where required (EEA/UK/Switzerland), and verify consent/analytics behavior before switching ads on. The built-in optional consent banner is not a certified CMP and changing consent may require a reload to stop already-loaded third-party scripts. Vercel Hobby is non-commercial; use an eligible commercial plan or other host before monetization. Verify privacy and terms and provide a private support contact before public account launch.
@@ -37,7 +39,7 @@ Leave NEXT_PUBLIC_ADSENSE_ENABLED=false until approval, manual ad unit IDs and c
 ## Production checks still required
 - Dependency install, full build and browser tests with real environment variables.
 - Clerk OAuth redirects, cross-device persistence, RLS isolation, database error and retry flows, deletion and retention handling.
-- Add rate limits and abuse monitoring, transactional reset, automated Clerk account-deletion cleanup, and an independent content review.
+- Verify the assessment write limit, transactional reset and configured Clerk deletion webhook; add broader API abuse monitoring and an independent content review.
 - Broaden the curriculum to the original requested coverage. Quiz distractors are selected deterministically from adjacent concepts; review difficulty and ambiguity before publishing.
 - Verify consent/CMP, accessibility, SEO and Core Web Vitals in deployment. No claim of AdSense approval or organic ranking.
 
