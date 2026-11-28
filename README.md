@@ -69,3 +69,6 @@ The panel is read-only; uses live Clerk directory and Supabase counts; daily reg
 
 ## Mindmap revision atlas (v0.6)
 Public /mindmaps includes 14 main-topic sheets in the requested order. Original deterministic SVG artwork in public/mindmaps, with zoom, open image, SVG save, landscape printing, and an equivalent readable text version. Edit src/content/mindmaps.json and run bun run mindmaps:generate to regenerate all assets. Sources linked on each page. Static content; no new packages, database changes, or keys. Remaining curriculum topics outside the requested 14 do not yet have sheets. No CMS changes.
+
+## Expanded revision atlas (v0.6.1)
+All 14 sheets now contain detailed algorithm/architecture panels with original SVG schematics, equations, caveats and decision criteria. Each page has multiple study references and a readable text counterpart. Regenerate via bun run mindmaps:generate. No database migration or new dependencies. Sheets are large zoomable references rather than one-screen summaries; diagrams are conceptual, not empirical charts.

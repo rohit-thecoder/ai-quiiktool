@@ -82,13 +82,112 @@
           "Type hints document contracts; not runtime checks",
           "Test edge cases; use venv, logging, unit tests"
         ]
+      },
+      {
+        "title": "Memory & mutability",
+        "diagram": "Names>References>Objects",
+        "points": [
+          "Assignment binds a name, not copies an object.",
+          "Mutable list/dict/set can change through aliases; tuple immutability is shallow.",
+          "CPython reference counting plus cyclic GC; del removes binding, not necessarily object."
+        ]
+      },
+      {
+        "title": "Sequence & mapping operations",
+        "diagram": "List>Tuple>Set>Dict",
+        "points": [
+          "Slice a[start:stop:step]; slice creates new list, not deep copy.",
+          "Dict keys must be hashable; insertion order preserved; sets unordered.",
+          "list.sort mutates and returns None; sorted creates new list."
+        ]
+      },
+      {
+        "title": "Function signatures",
+        "diagram": "Positional>Defaults>Keyword",
+        "points": [
+          "Positional-only / and keyword-only * enforce calling contract.",
+          "Defaults evaluated once at definition; use None for mutable defaults.",
+          "Functions are objects; closures capture bindings, late binding in loops."
+        ]
+      },
+      {
+        "title": "Decorators & generators",
+        "diagram": "Call>Wrapper>Result",
+        "points": [
+          "Decorator receives callable and returns replacement; functools.wraps preserves metadata.",
+          "Generator yield pauses execution; yield from delegates iteration.",
+          "Generator expressions save memory; exhausted iterator must be recreated."
+        ]
+      },
+      {
+        "title": "OOP & dunder methods",
+        "diagram": "Class>Instance>Method",
+        "points": [
+          "__init__ initializes after __new__; __repr__ debugging; __str__ user display.",
+          "class method receives cls; static method no implicit self; property manages access.",
+          "Composition often preferable to deep inheritance; super follows MRO."
+        ]
+      },
+      {
+        "title": "Concurrency & async",
+        "diagram": "Tasks>Event loop>I/O",
+        "points": [
+          "await yields control only on cooperative suspension; blocking calls stall loop.",
+          "Threads share memory; processes isolate memory; use locks/queues when needed.",
+          "GIL limits parallel Python bytecode in conventional CPython; native code may release it."
+        ]
+      },
+      {
+        "title": "NumPy essentials",
+        "diagram": "Array>Broadcast>Vectorize",
+        "points": [
+          "ndarray shape/dtype/axes; vectorized operations avoid Python loops.",
+          "Broadcast compares trailing dimensions: equal or one; incompatible shapes fail.",
+          "Basic slices are often views; advanced indexing copies. Check shares_memory."
+        ]
+      },
+      {
+        "title": "Pandas essentials",
+        "diagram": "Read>Inspect>Group>Merge",
+        "points": [
+          "loc label-based; iloc position-based; use explicit assignment.",
+          "groupby aggregation; merge joins; check duplicate keys and missing values.",
+          "Use vectorized operations; parse dates and validate dtypes."
+        ]
+      },
+      {
+        "title": "Testing & packaging",
+        "diagram": "venv>Install>Test>Ship",
+        "points": [
+          "Use virtual env and pinned dependency lock; modules/packages organize code.",
+          "pytest assertions/fixtures; mock external IO; test error paths.",
+          "Logging levels, traceback, profiling; never hardcode secrets."
+        ]
       }
     ],
     "source": {
       "label": "Python tutorial",
       "url": "https://docs.python.org/3/tutorial/"
     },
-    "number": 1
+    "number": 1,
+    "sources": [
+      {
+        "label": "Python tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "label": "Python data model",
+        "url": "https://docs.python.org/3/reference/datamodel.html"
+      },
+      {
+        "label": "NumPy user guide",
+        "url": "https://numpy.org/doc/stable/user/"
+      },
+      {
+        "label": "pandas user guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/"
+      }
+    ]
   },
   {
     "slug": "statistics",
@@ -173,13 +272,114 @@
           "Randomize, control confounders; paired vs independent",
           "Bootstrap uncertainty; correct multiple comparisons"
         ]
+      },
+      {
+        "title": "Combinatorics",
+        "diagram": "Order>Replacement>Count",
+        "points": [
+          "n! permutations; P(n,r)=n!/(n−r)!; C(n,r)=n!/[r!(n−r)!].",
+          "Use combinations if order irrelevant; count equally likely outcomes only under uniformity.",
+          "Conditional independence differs from marginal independence."
+        ]
+      },
+      {
+        "title": "Discrete distributions",
+        "diagram": "Bernoulli>Binomial>Poisson",
+        "points": [
+          "Bernoulli E=p, Var=p(1−p); Binomial E=np, Var=np(1−p).",
+          "Poisson counts with rate λ: E=Var=λ under model assumptions.",
+          "Geometric models trials until success; memoryless in its standard form."
+        ]
+      },
+      {
+        "title": "Continuous distributions",
+        "diagram": "distribution",
+        "points": [
+          "Normal z=(x−μ)/σ; standard normal mean 0, variance 1.",
+          "Uniform(a,b) mean=(a+b)/2; exponential models memoryless waiting times.",
+          "Student t heavier tails than normal; chi-square relates to sums of squared standard normals."
+        ]
+      },
+      {
+        "title": "Sampling distributions",
+        "diagram": "Population>Samples>Means",
+        "points": [
+          "Law of large numbers: sample mean converges to expectation under conditions.",
+          "CLT concerns distribution of standardized sample means, not raw data.",
+          "Sampling with dependent groups requires appropriate SE/cluster methods."
+        ]
+      },
+      {
+        "title": "Estimation & MLE",
+        "diagram": "Data>Likelihood>Argmax",
+        "points": [
+          "Likelihood L(θ)=Πp(xᵢ",
+          "θ) for independent observations.",
+          "MLE maximizes log likelihood; MAP includes log prior.",
+          "Bias=E[θ̂]−θ; MSE=bias²+variance."
+        ]
+      },
+      {
+        "title": "z, t & chi-square tests",
+        "diagram": "Question>Assumptions>Statistic",
+        "points": [
+          "z test when known variance or suitable large-sample approximation.",
+          "t test for mean(s) with estimated variance; Welch allows unequal variance.",
+          "Chi-square tests association/count fit; check expected counts and independence."
+        ]
+      },
+      {
+        "title": "ANOVA & nonparametric tests",
+        "diagram": "Groups>Variation>F test",
+        "points": [
+          "ANOVA F=between-group mean square / within-group mean square.",
+          "Significant result indicates at least one mean differs; post-hoc tests localize.",
+          "Mann–Whitney / Wilcoxon for suitable rank-based designs, not universal replacements."
+        ]
+      },
+      {
+        "title": "A/B testing & power",
+        "diagram": "Randomize>Measure>Analyze",
+        "points": [
+          "Choose primary metric, α, MDE and sample size before experiment.",
+          "Power increases with sample size and effect size; decreases with noise.",
+          "Avoid peeking without sequential correction; check sample-ratio mismatch."
+        ]
+      },
+      {
+        "title": "Correlation & regression",
+        "diagram": "linear",
+        "points": [
+          "Pearson r=cov(X,Y)/(σxσy); Spearman uses ranks.",
+          "Confounding and selection bias can create association without causality.",
+          "Residuals reveal nonlinearity/heteroscedasticity; use uncertainty estimates."
+        ]
+      },
+      {
+        "title": "Bootstrap & Bayesian thinking",
+        "diagram": "Resample>Estimate>Interval",
+        "points": [
+          "Bootstrap with replacement approximates sampling variability; respect clusters/time structure.",
+          "Permutation tests simulate null by valid label exchangeability.",
+          "Bayesian credible interval expresses posterior probability conditional on model/prior."
+        ]
       }
     ],
     "source": {
       "label": "OpenStax statistics",
       "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction"
     },
-    "number": 2
+    "number": 2,
+    "sources": [
+      {
+        "label": "OpenStax statistics",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction"
+      },
+      {
+        "label": "OpenStax introductory statistics 2e",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/preface"
+      }
+    ]
   },
   {
     "slug": "sql",
@@ -264,13 +464,108 @@
           "Avoid N+1 queries; paginate stable ordering",
           "Deadlocks: retry transaction; order locks consistently"
         ]
+      },
+      {
+        "title": "Logical SQL execution",
+        "diagram": "FROM/JOIN>WHERE>GROUP BY>HAVING>SELECT>ORDER/LIMIT",
+        "points": [
+          "WHERE filters input rows before grouping; HAVING filters groups.",
+          "SELECT aliases generally unavailable to WHERE; dialect differences apply.",
+          "Window calculations occur after grouping; subquery/CTE to filter window results."
+        ]
+      },
+      {
+        "title": "Join cardinality",
+        "diagram": "join",
+        "points": [
+          "INNER keeps matches; LEFT retains all left records with NULL on unmatched right.",
+          "One-to-many matches multiply rows; duplicates are not automatically errors.",
+          "Filtering right table in WHERE after LEFT JOIN can remove unmatched rows."
+        ]
+      },
+      {
+        "title": "Window functions",
+        "diagram": "Partition>Order>Frame",
+        "points": [
+          "ROW_NUMBER unique sequence; RANK leaves gaps; DENSE_RANK no gaps.",
+          "LAG/LEAD access neighbor rows; SUM OVER creates running total.",
+          "Use explicit ROWS frame for row-by-row cumulative sum; deterministic tie-breakers."
+        ]
+      },
+      {
+        "title": "Top-N & deduplication",
+        "diagram": "Rows>ROW_NUMBER>Filter",
+        "points": [
+          "ROW_NUMBER() OVER(PARTITION BY key ORDER BY ts DESC,id DESC).",
+          "Filter rn=1 in outer query for latest row per group.",
+          "Top k per group: rn<=k; rank-based logic includes ties."
+        ]
+      },
+      {
+        "title": "Normalization",
+        "diagram": "1NF>2NF>3NF>BCNF",
+        "points": [
+          "1NF atomic attributes; 2NF removes partial key dependencies.",
+          "3NF removes problematic transitive dependencies; BCNF every determinant superkey.",
+          "Use junction table for many-to-many; denormalize after measurement."
+        ]
+      },
+      {
+        "title": "Indexes & query plans",
+        "diagram": "B-tree>Seek>Rows",
+        "points": [
+          "B-tree indexes ordered keys; composite order matters; unique index enforces uniqueness.",
+          "EXPLAIN shows estimated plan; EXPLAIN ANALYZE executes query.",
+          "Seq scan may be optimal for large fraction; compare actual rows and buffers."
+        ]
+      },
+      {
+        "title": "Isolation & anomalies",
+        "diagram": "transaction",
+        "points": [
+          "Read committed may see different snapshots per statement (PostgreSQL).",
+          "Repeatable read uses stable snapshot; serializable may abort conflicting transactions.",
+          "Lost updates: atomic updates/locks; retry serialization failures safely."
+        ]
+      },
+      {
+        "title": "NoSQL vs SQL",
+        "diagram": "Relational>Document>Key-value",
+        "points": [
+          "Relational for constraints, joins, transactions; document for flexible aggregate shape.",
+          "Key-value for simple lookup; graph for relationship traversal.",
+          "Choose by access patterns, consistency, operational needs; not by data size alone."
+        ]
+      },
+      {
+        "title": "Production SQL",
+        "diagram": "Validate>Parameterize>Execute",
+        "points": [
+          "Parameterize input; avoid string interpolation; least privilege and RLS.",
+          "Keyset pagination on stable ordered keys; avoid high OFFSET where costly.",
+          "Transactions for multi-step writes, migrations backward-compatible, backup and restore test."
+        ]
       }
     ],
     "source": {
       "label": "PostgreSQL documentation",
       "url": "https://www.postgresql.org/docs/current/tutorial.html"
     },
-    "number": 3
+    "number": 3,
+    "sources": [
+      {
+        "label": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      },
+      {
+        "label": "PostgreSQL window functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      },
+      {
+        "label": "Transaction isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      }
+    ]
   },
   {
     "slug": "machine-learning",
@@ -293,67 +588,222 @@
         ]
       },
       {
-        "title": "Regression",
+        "title": "Linear regression",
+        "diagram": "linear",
         "points": [
-          "ŷ = wᵀx + b; residual = y−ŷ",
-          "MSE = Σ(y−ŷ)²/n; MAE less sensitive to outliers",
-          "Ridge: λΣw²; Lasso: λΣ|w|; R²=1−SSE/SST"
+          "Predict continuous y: ŷ=b+wᵀx; OLS minimizes Σ(y−ŷ)².",
+          "Closed form (XᵀX)⁻¹Xᵀy if full rank; otherwise use pseudoinverse or solver.",
+          "Assumptions for classical inference: linear mean, independent errors, constant variance; normality for small-sample tests.",
+          "Check residual patterns, VIF and MAE/RMSE; extrapolation is risky."
         ]
       },
       {
-        "title": "Classification",
+        "title": "Polynomial regression",
+        "diagram": "curve",
         "points": [
-          "Logistic: σ(z)=1/(1+e⁻ᶻ); threshold probability",
-          "Tree splits; SVM margin; kNN distance",
-          "Naive Bayes assumes conditional feature independence"
+          "Expand x into powers or interactions; fit a linear model in expanded features.",
+          "Degree increases flexibility and overfitting risk; scale and regularize features.",
+          "Use CV to choose degree. Not the same as nonlinear-in-parameters regression."
         ]
       },
       {
-        "title": "Ensembles",
+        "title": "Logistic regression",
+        "diagram": "sigmoid",
         "points": [
-          "Bagging reduces variance; random forest adds feature sampling",
-          "Boosting fits sequential weak models; tune shrinkage",
-          "Stacking combines out-of-fold predictions"
+          "Binary p=1/(1+exp(−(wᵀx+b))); log odds linear in x.",
+          "Optimize binary cross-entropy, not squared error; regularize coefficients.",
+          "Decision boundary at p=0.5 by default; tune threshold to error costs.",
+          "Multiclass: softmax or one-vs-rest depending on estimator."
         ]
       },
       {
-        "title": "Clustering & PCA",
+        "title": "Decision tree (CART)",
+        "diagram": "tree",
         "points": [
-          "K-means minimizes within-cluster squared distances",
-          "DBSCAN: density clusters + noise; tune eps/minPts",
-          "PCA projects along maximum-variance directions"
+          "Recursively choose split maximizing weighted impurity reduction.",
+          "Gini=1−Σpᵢ²; entropy=−Σpᵢlog₂pᵢ; regression uses squared error.",
+          "Leaf predicts majority/probability or mean; no feature scaling needed.",
+          "Limit max_depth, min_samples_leaf; cost-complexity pruning reduces overfit."
         ]
       },
       {
-        "title": "Data preparation",
+        "title": "Random forest",
+        "diagram": "forest",
         "points": [
-          "Impute, encode, scale using training data only",
-          "Pipelines prevent leakage; stratify or group as needed",
-          "Class weights/resampling only within training folds"
+          "Train many trees on bootstrap samples; random feature subset per split.",
+          "Average regression outputs or class probabilities; decorrelation lowers variance.",
+          "Out-of-bag samples estimate performance when bootstrapping.",
+          "Tune n_estimators, max_features, depth; less interpretable than one tree."
         ]
       },
       {
-        "title": "Generalization",
+        "title": "Bagging vs boosting",
+        "diagram": "Bagging: parallel>Average;Boosting: sequential>Add corrections",
         "points": [
-          "High bias: underfit; high variance: overfit",
-          "Regularization, early stopping, more data",
-          "Tune via validation/CV; keep final test untouched"
+          "Bagging trains independent resamples and averages to reduce variance.",
+          "Boosting builds additive learners sequentially to improve weak predictions.",
+          "Bagging tolerates deep trees; boosting often uses shallow trees and shrinkage."
         ]
       },
       {
-        "title": "Classification metrics",
+        "title": "AdaBoost & gradient boosting",
+        "diagram": "Baseline>Residual gradient>Tree>Update",
         "points": [
-          "Precision=TP/(TP+FP); recall=TP/(TP+FN)",
-          "F1=2PR/(P+R); PR-AUC useful for rare positives",
-          "ROC-AUC ranks; calibration tests probability reliability"
+          "AdaBoost increases emphasis on misclassified examples; combines weighted learners.",
+          "Gradient boosting fits weak learners to negative loss gradients.",
+          "Fₘ(x)=Fₘ₋₁(x)+ηhₘ(x); tune learning rate, depth, number of trees."
         ]
       },
       {
-        "title": "Deployment & interviews",
+        "title": "XGBoost / LightGBM / CatBoost",
+        "diagram": "Boosting>Regularize>Validate",
         "points": [
-          "Baseline → error analysis → ablation → monitoring",
-          "Time split for temporal data; nested CV for tuning evaluation",
-          "Choose threshold and metrics using business error costs"
+          "XGBoost: regularized objective, second-order gradient approximation.",
+          "LightGBM: histogram splits and leaf-wise growth; constrain leaves.",
+          "CatBoost: ordered techniques reduce target leakage in categorical processing.",
+          "Compare validation quality, memory, latency; no universal winner."
+        ]
+      },
+      {
+        "title": "Support vector machine",
+        "diagram": "svm",
+        "points": [
+          "Find maximum-margin separator; soft margin trades violation against margin.",
+          "C controls penalty; kernel K(x,z) enables nonlinear boundaries.",
+          "RBF γ controls locality; scale numeric features.",
+          "Good for smaller high-dimensional data; training can be expensive at scale."
+        ]
+      },
+      {
+        "title": "K-nearest neighbors",
+        "diagram": "knn",
+        "points": [
+          "Find k nearest training samples; vote or average target.",
+          "Euclidean d=√Σ(xᵢ−zᵢ)²; standardize and choose meaningful metric.",
+          "Small k high variance; large k high bias; prediction cost grows with data.",
+          "High dimensions reduce distance discrimination."
+        ]
+      },
+      {
+        "title": "Naive Bayes",
+        "diagram": "Class prior>Feature likelihood>Posterior",
+        "points": [
+          "Choose class maximizing P(c)ΠP(xᵢ",
+          "c) under conditional independence.",
+          "Gaussian for continuous features; multinomial for counts; Bernoulli for binary.",
+          "Use smoothing to avoid zero likelihoods; sum log probabilities.",
+          "Fast baseline for sparse text; correlated features can distort calibration."
+        ]
+      },
+      {
+        "title": "K-means clustering",
+        "diagram": "cluster",
+        "points": [
+          "Choose k centroids; alternate assignment and mean recomputation.",
+          "Minimize Σ‖xᵢ−μcᵢ‖²; use k-means++ and restarts.",
+          "Scale data; favors compact Euclidean clusters; sensitive to outliers.",
+          "Elbow and silhouette are heuristics, not proof of true cluster count."
+        ]
+      },
+      {
+        "title": "DBSCAN & hierarchical",
+        "diagram": "density",
+        "points": [
+          "DBSCAN: eps-neighborhood + min_samples define core points; marks noise.",
+          "Can detect nonconvex clusters; struggles with varying density.",
+          "Agglomerative repeatedly merges clusters; linkage determines distance.",
+          "Dendrogram cut chooses clusters; Ward minimizes within-cluster variance."
+        ]
+      },
+      {
+        "title": "PCA & dimensionality reduction",
+        "diagram": "pca",
+        "points": [
+          "Center X; project onto eigenvectors of covariance (or SVD of centered X).",
+          "PCs orthogonal; eigenvalues quantify explained variance; scale when units differ.",
+          "PCA is linear; t-SNE/UMAP useful for exploratory visualization.",
+          "Fit only on training data; retain components using CV or explained variance."
+        ]
+      },
+      {
+        "title": "L1, L2 & elastic net",
+        "diagram": "loss",
+        "points": [
+          "Ridge: MSE+λΣw² shrinks coefficients; Lasso: MSE+λΣ",
+          "w",
+          " can produce zeros.",
+          "Elastic net combines both penalties; standardize features for comparable shrinkage.",
+          "Large λ may underfit; choose via CV. Do not penalize intercept unnecessarily."
+        ]
+      },
+      {
+        "title": "Bias–variance tradeoff",
+        "diagram": "bias",
+        "points": [
+          "Expected squared error = bias² + variance + irreducible noise (under standard setup).",
+          "High bias: poor train and validation; high variance: train good, validation poor.",
+          "More data/regularization can reduce variance; richer features may reduce bias."
+        ]
+      },
+      {
+        "title": "Confusion matrix & thresholds",
+        "diagram": "confusion",
+        "points": [
+          "TP/TN correct; FP false alarm; FN missed positive.",
+          "Precision=TP/(TP+FP); recall=TP/(TP+FN); specificity=TN/(TN+FP).",
+          "F1=2PR/(P+R); accuracy unreliable for severe imbalance.",
+          "Lower threshold often increases recall while reducing specificity."
+        ]
+      },
+      {
+        "title": "ROC, PR & calibration",
+        "diagram": "roc",
+        "points": [
+          "ROC plots TPR against FPR; AUC measures ranking across thresholds.",
+          "PR curve emphasizes positive retrieval; useful on rare-positive tasks.",
+          "Calibration asks whether predicted probabilities match observed frequency.",
+          "Use Brier score and reliability plots; tune threshold on validation, not test."
+        ]
+      },
+      {
+        "title": "Regression evaluation",
+        "diagram": "linear",
+        "points": [
+          "MAE=mean",
+          "y−ŷ",
+          "; RMSE=√mean(y−ŷ)²; RMSE penalizes large errors.",
+          "R²=1−SSE/SST; may be negative on unseen data; undefined for constant target without conventions.",
+          "Compare naive baseline; inspect residuals by groups and time."
+        ]
+      },
+      {
+        "title": "Validation & tuning",
+        "diagram": "Train>CV folds>Tune>Holdout",
+        "points": [
+          "Random split for IID; stratified for classes; group split for shared entities.",
+          "Time series: forward-only validation; nested CV separates tuning/evaluation.",
+          "Grid/random/Bayesian search; fit preprocessing inside each fold.",
+          "Avoid repeatedly selecting models using test scores."
+        ]
+      },
+      {
+        "title": "Feature engineering & imbalance",
+        "diagram": "Raw>Impute>Encode>Scale>Fit",
+        "points": [
+          "Mean/median imputation, one-hot categorical encoding, standard/robust scaling.",
+          "Fit transforms on train only; target encoding must avoid target leakage.",
+          "SMOTE only in training fold; class weights or threshold tuning alternatives.",
+          "Feature selection: filter, wrapper, embedded; report impact."
+        ]
+      },
+      {
+        "title": "Interpretability & selection",
+        "diagram": "Baseline>Compare>Explain>Monitor",
+        "points": [
+          "Permutation importance measures validation score drop; correlated features complicate it.",
+          "SHAP attributes individual predictions under a chosen background; not causal proof.",
+          "Start with linear/logistic baseline, compare trees/ensembles for nonlinear tabular data.",
+          "Track drift, calibration, failure slices and inference costs."
         ]
       }
     ],
@@ -361,7 +811,37 @@
       "label": "Google ML crash course; scikit-learn pitfalls",
       "url": "https://developers.google.com/machine-learning/crash-course"
     },
-    "number": 4
+    "number": 4,
+    "sources": [
+      {
+        "label": "Google ML crash course; scikit-learn pitfalls",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "label": "scikit-learn supervised learning",
+        "url": "https://scikit-learn.org/stable/supervised_learning.html"
+      },
+      {
+        "label": "Decision trees",
+        "url": "https://scikit-learn.org/stable/modules/tree.html"
+      },
+      {
+        "label": "Ensembles",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+      },
+      {
+        "label": "Clustering",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      },
+      {
+        "label": "Model evaluation",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+      },
+      {
+        "label": "PCA and decomposition",
+        "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+      }
+    ]
   },
   {
     "slug": "deep-learning",
@@ -446,13 +926,126 @@
           "Mixed precision saves memory; validate numerical stability",
           "Transfer learning; freeze/unfreeze; test independently"
         ]
+      },
+      {
+        "title": "Perceptron & MLP",
+        "diagram": "network",
+        "points": [
+          "Neuron z=wᵀx+b; nonlinearity permits non-linear boundaries.",
+          "Without nonlinear activations stacked linear layers collapse to one linear map.",
+          "Dense layer parameters=(input+1)×output."
+        ]
+      },
+      {
+        "title": "Activation functions",
+        "diagram": "sigmoid",
+        "points": [
+          "ReLU=max(0,x); dead units possible; Leaky ReLU retains negative slope.",
+          "Sigmoid gates [0,1], tanh [−1,1]; saturate at extremes.",
+          "GELU/SiLU smooth activations; softmax for mutually exclusive class outputs."
+        ]
+      },
+      {
+        "title": "Loss & output pairing",
+        "diagram": "Logits>Loss>Gradient",
+        "points": [
+          "Binary/multilabel: sigmoid + binary CE; multiclass: softmax + CE.",
+          "Use logits-based library loss to avoid numerical instability.",
+          "MSE for continuous targets; Huber balances squared and absolute behavior."
+        ]
+      },
+      {
+        "title": "Backprop example",
+        "diagram": "x>Wx+b>ReLU>L",
+        "points": [
+          "For ŷ=wx, L=(ŷ−y)²: dL/dw=2(ŷ−y)x.",
+          "Chain rule distributes gradients through graph; optimizer updates parameters.",
+          "Gradient check finite differences on small deterministic example."
+        ]
+      },
+      {
+        "title": "SGD, momentum & Adam",
+        "diagram": "loss",
+        "points": [
+          "SGD: θ←θ−ηg; momentum accumulates gradient direction.",
+          "Adam: moving mean m and squared mean v; bias-correct then scale m/√v.",
+          "AdamW decouples weight decay from adaptive gradient update; schedule LR."
+        ]
+      },
+      {
+        "title": "Initialization & gradient flow",
+        "diagram": "network",
+        "points": [
+          "Xavier suits many symmetric activations; He initialization for ReLU families.",
+          "Repeated small/large Jacobians cause vanishing/exploding gradients.",
+          "Residual paths, normalization, gating and clipping improve stability."
+        ]
+      },
+      {
+        "title": "CNN & convolution",
+        "diagram": "conv",
+        "points": [
+          "Output floor((N+2P−D(K−1)−1)/S)+1.",
+          "Parameter count KₕKᵥCᵢCₒ+Cₒ (with bias, groups=1).",
+          "Shared local filters; pooling/stride trades detail for receptive field."
+        ]
+      },
+      {
+        "title": "RNN / LSTM / GRU",
+        "diagram": "recur",
+        "points": [
+          "RNN hₜ=f(Wₓxₜ+Wₕhₜ₋₁+b); BPTT over time.",
+          "LSTM cₜ=fₜ⊙cₜ₋₁+iₜ⊙gₜ; output gate controls exposed state.",
+          "GRU reset/update gates; fewer state components; compare validation/latency."
+        ]
+      },
+      {
+        "title": "BatchNorm vs LayerNorm",
+        "diagram": "Batch axis>Feature axis",
+        "points": [
+          "BatchNorm uses mini-batch feature statistics and running stats at inference.",
+          "LayerNorm normalizes across chosen feature dimensions per sample/token.",
+          "Small batches can destabilize BN; LN common in transformers."
+        ]
+      },
+      {
+        "title": "Training diagnostics",
+        "diagram": "bias",
+        "points": [
+          "Plot train vs validation; high train loss may be underfit or optimizer failure.",
+          "NaN: inspect LR, input scale, mixed precision and gradient norms.",
+          "Overfit: augment, dropout, weight decay, early stop; monitor held-out data."
+        ]
+      },
+      {
+        "title": "Transfer & distributed training",
+        "diagram": "Pretrain>Fine-tune>Evaluate",
+        "points": [
+          "Freeze backbone then unfreeze as needed; differential LR.",
+          "Mixed precision reduces memory; gradient accumulation simulates larger batch (with caveats).",
+          "Data parallel replicates model; model parallel shards model; checkpoint activation tradeoff."
+        ]
       }
     ],
     "source": {
       "label": "PyTorch tutorials",
       "url": "https://docs.pytorch.org/tutorials/"
     },
-    "number": 5
+    "number": 5,
+    "sources": [
+      {
+        "label": "PyTorch tutorials",
+        "url": "https://docs.pytorch.org/tutorials/"
+      },
+      {
+        "label": "Dive into Deep Learning",
+        "url": "https://d2l.ai/"
+      },
+      {
+        "label": "CS231n neural network training",
+        "url": "https://cs231n.github.io/neural-networks-3/"
+      }
+    ]
   },
   {
     "slug": "nlp",
@@ -537,13 +1130,105 @@
           "Check fairness, privacy, annotation consistency",
           "Inspect error slices; evaluate on held-out real examples"
         ]
+      },
+      {
+        "title": "Tokenization algorithms",
+        "diagram": "Text>Tokens>IDs",
+        "points": [
+          "BPE merges frequent symbol pairs; WordPiece uses vocabulary training criterion; Unigram prunes probabilistic pieces.",
+          "Subwords reduce unknown words but can split meaning; use model tokenizer.",
+          "Special tokens, padding/truncation and attention masks must match model."
+        ]
+      },
+      {
+        "title": "Language models & n-grams",
+        "diagram": "History>Next token>Probability",
+        "points": [
+          "n-gram approximates next token using last n−1 tokens; sparsity needs smoothing.",
+          "P(sequence)=ΠP(tokenₜ",
+          "history); perplexity=exp(mean negative log-likelihood).",
+          "Compare perplexity only with compatible tokenization/data."
+        ]
+      },
+      {
+        "title": "TF-IDF & similarity",
+        "diagram": "Count>IDF>Vector",
+        "points": [
+          "tf-idf=term frequency × inverse document frequency; definitions vary.",
+          "Cosine normalizes dot product; sparse baseline for search and classification.",
+          "Fit vocabulary/IDF on training documents only."
+        ]
+      },
+      {
+        "title": "Word2Vec / GloVe / FastText",
+        "diagram": "Words>Embedding space",
+        "points": [
+          "CBOW predicts center from context; skip-gram predicts context from center.",
+          "GloVe factorizes co-occurrence statistics; FastText uses character subwords.",
+          "Static word vectors cannot directly disambiguate contextual senses."
+        ]
+      },
+      {
+        "title": "Text classification & NER",
+        "diagram": "Text>Encoder>Label",
+        "points": [
+          "Logistic regression/SVM + TF-IDF; neural encoder for contextual features.",
+          "NER BIO tags: B begins, I continues, O outside; decode valid spans.",
+          "Macro F1 weights classes equally; micro pools decisions; entity-level F1."
+        ]
+      },
+      {
+        "title": "Sequence-to-sequence & QA",
+        "diagram": "Encoder>Attention>Decoder",
+        "points": [
+          "Encoder-decoder for translation/summarization; teacher forcing during training.",
+          "Extractive QA predicts answer span; generative QA emits tokens.",
+          "Beam search can favor short outputs; length penalty and task metrics."
+        ]
+      },
+      {
+        "title": "BERT vs GPT",
+        "diagram": "Encoder>Decoder",
+        "points": [
+          "BERT-style bidirectional encoder with masked LM; classify/token-label.",
+          "GPT-style causal decoder trained next token; generates autoregressively.",
+          "T5-style text-to-text encoder-decoder; select based on task."
+        ]
+      },
+      {
+        "title": "Text evaluation & errors",
+        "diagram": "Reference>Metric>Human",
+        "points": [
+          "BLEU n-gram precision + brevity penalty; ROUGE overlap/recall variants.",
+          "Exact match and token F1 for QA; semantic and human evaluation supplement.",
+          "Test negation, entities, rare words, domain shifts, multilingual and harmful bias."
+        ]
+      },
+      {
+        "title": "Information retrieval",
+        "diagram": "Query>Retrieve>Rank",
+        "points": [
+          "BM25 sparse lexical ranking; dense embeddings enable semantic search.",
+          "Cross-encoder reranks query-document pairs; higher cost than bi-encoder.",
+          "Recall@k, MRR, nDCG; separate retrieval vs generation evaluation."
+        ]
       }
     ],
     "source": {
       "label": "Hugging Face LLM course",
       "url": "https://huggingface.co/learn/llm-course/chapter1/1"
     },
-    "number": 6
+    "number": 6,
+    "sources": [
+      {
+        "label": "Hugging Face LLM course",
+        "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+      },
+      {
+        "label": "Jurafsky & Martin: Speech and Language Processing",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/"
+      }
+    ]
   },
   {
     "slug": "computer-vision",
@@ -628,13 +1313,108 @@
           "Split by subject/video to avoid leakage",
           "Quantize/export if supported; monitor latency and accuracy"
         ]
+      },
+      {
+        "title": "Image processing",
+        "diagram": "Pixels>Filter>Features",
+        "points": [
+          "Grayscale/HSV conversions; histogram equalization changes contrast.",
+          "Gaussian smoothing reduces noise; Sobel estimates gradients; Canny finds edges.",
+          "Preserve geometry for masks/boxes when augmenting."
+        ]
+      },
+      {
+        "title": "Convolution arithmetic",
+        "diagram": "conv",
+        "points": [
+          "Kernel slides, computes weighted sum; output floor((N+2P−D(K−1)−1)/S)+1.",
+          "Depthwise conv per channel + pointwise 1×1 reduces parameters.",
+          "Padding controls boundary; stride reduces output size."
+        ]
+      },
+      {
+        "title": "Classic CNN architectures",
+        "diagram": "Image>Conv>Pool>Head",
+        "points": [
+          "LeNet/AlexNet establish conv stacks; VGG uses repeated small kernels.",
+          "ResNet residual y=F(x)+x improves gradient paths.",
+          "MobileNet depthwise separable convolution targets efficient inference."
+        ]
+      },
+      {
+        "title": "Detection families",
+        "diagram": "Image>Backbone>Boxes",
+        "points": [
+          "Faster R-CNN proposes regions then classifies/refines; two-stage.",
+          "YOLO-style single-stage predicts boxes/classes directly; variants differ.",
+          "DETR uses set prediction with transformer and matching; no universal best."
+        ]
+      },
+      {
+        "title": "Bounding boxes & NMS",
+        "diagram": "iou",
+        "points": [
+          "IoU=intersection/union. NMS iterates high score then suppresses overlap.",
+          "Confidence threshold controls retained predictions; NMS threshold controls suppression.",
+          "mAP depends on IoU thresholds/classes; COCO AP averages multiple thresholds."
+        ]
+      },
+      {
+        "title": "Segmentation architectures",
+        "diagram": "Encoder>Skip>Decoder",
+        "points": [
+          "Semantic segmentation: each pixel class; instance: separate object masks.",
+          "U-Net skip connections restore detail; Mask R-CNN adds instance mask head.",
+          "IoU/Dice per class; boundary quality important for small objects."
+        ]
+      },
+      {
+        "title": "Vision Transformer & multimodal",
+        "diagram": "Patches>Tokens>Attention",
+        "points": [
+          "ViT patchifies image, embeds patches and models global relations.",
+          "Swin uses local shifted windows; CLIP contrastive image-text representation.",
+          "Compare compute, pretraining data, resolution and downstream transfer."
+        ]
+      },
+      {
+        "title": "Training & augmentation",
+        "diagram": "Train>Augment>Validate",
+        "points": [
+          "Flip/crop/color jitter when label-preserving; mixup/CutMix for classification.",
+          "Transfer learning freeze/unfreeze; class weights/focal loss for imbalance.",
+          "Split by subject/video/site; inspect data leakage and label noise."
+        ]
+      },
+      {
+        "title": "Deployment & quality",
+        "diagram": "Export>Benchmark>Serve",
+        "points": [
+          "Resize/normalization must match training; maintain color/channel order.",
+          "Quantization/pruning trade accuracy and hardware latency; benchmark target device.",
+          "Monitor lighting/occlusion/domain shift; report per-class and latency metrics."
+        ]
       }
     ],
     "source": {
       "label": "PyTorch vision tutorials",
       "url": "https://docs.pytorch.org/tutorials/"
     },
-    "number": 7
+    "number": 7,
+    "sources": [
+      {
+        "label": "PyTorch vision tutorials",
+        "url": "https://docs.pytorch.org/tutorials/"
+      },
+      {
+        "label": "CS231n",
+        "url": "https://cs231n.github.io/"
+      },
+      {
+        "label": "Dive into Deep Learning",
+        "url": "https://d2l.ai/"
+      }
+    ]
   },
   {
     "slug": "transformers",
@@ -719,13 +1499,103 @@
           "Quantization saves memory with possible accuracy loss",
           "Compare latency, throughput and context budget"
         ]
+      },
+      {
+        "title": "Scaled dot-product attention",
+        "diagram": "attention",
+        "points": [
+          "Q and K compute compatibility QKᵀ/√dₖ; softmax across allowed keys.",
+          "Multiply weights by V; scale avoids large logit variance.",
+          "With causal mask, future logits set to −∞ before softmax."
+        ]
+      },
+      {
+        "title": "Multi-head vs MQA/GQA",
+        "diagram": "Q heads>K/V groups>Concat",
+        "points": [
+          "MHA independent Q/K/V heads; concatenate and project.",
+          "MQA shares one K/V head; GQA shares per group; reduces KV cache size.",
+          "d_head typically d_model/h; head count impacts compute and memory."
+        ]
+      },
+      {
+        "title": "Positional encodings",
+        "diagram": "Position>Embedding>Attention",
+        "points": [
+          "Sinusoidal PE adds fixed vectors; learned absolute positions limited by training.",
+          "RoPE rotates Q/K to encode relative position in dot products.",
+          "ALiBi adds distance-related bias; extrapolation requires testing."
+        ]
+      },
+      {
+        "title": "Encoder, decoder & cross-attention",
+        "diagram": "Encoder>Cross attention>Decoder",
+        "points": [
+          "Encoder self-attention bidirectional; causal decoder predicts next token.",
+          "Cross-attention Q from decoder, K/V from encoder.",
+          "Encoder-only for representation; decoder-only generation; seq2seq conditional tasks."
+        ]
+      },
+      {
+        "title": "Feed-forward & normalization",
+        "diagram": "Attention>Residual>Norm>FFN",
+        "points": [
+          "FFN typically expands then projects token channels; gated variants like SwiGLU.",
+          "Pre-norm applies norm before sublayer; residual adds input to output.",
+          "LayerNorm subtracts mean; RMSNorm scales by root mean square."
+        ]
+      },
+      {
+        "title": "Training objectives & batching",
+        "diagram": "Tokens>Mask>Logits>CE",
+        "points": [
+          "Causal LM predicts shifted next token; masked LM predicts selected masked tokens.",
+          "Padding/ignored labels excluded from loss; packed sequences need correct boundaries.",
+          "Teacher forcing vs autoregressive inference may create exposure mismatch."
+        ]
+      },
+      {
+        "title": "Decoding & KV cache",
+        "diagram": "Prefill>Cache>Decode",
+        "points": [
+          "Prefill processes prompt in parallel; decode repeatedly generates token.",
+          "Cache per layer K/V; memory "
+        ]
+      },
+      {
+        "title": "Attention complexity & FlashAttention",
+        "diagram": "Matrix>Tiles>Output",
+        "points": [
+          "Dense attention has O(n²) pairwise scores; hidden dimension also affects cost.",
+          "FlashAttention tiles computation to reduce memory traffic, exact attention.",
+          "Sparse/sliding windows reduce attention connections; context tradeoffs."
+        ]
+      },
+      {
+        "title": "Parameter efficiency",
+        "diagram": "Frozen W>Low-rank ΔW>Output",
+        "points": [
+          "LoRA ΔW=BA with rank r; train adapters, freeze W.",
+          "Quantization reduces weight bits; KV cache may remain higher precision.",
+          "Benchmark context, throughput, memory and accuracy; distinguish training vs serving."
+        ]
       }
     ],
     "source": {
       "label": "Vaswani et al., Attention Is All You Need",
       "url": "https://arxiv.org/abs/1706.03762"
     },
-    "number": 8
+    "number": 8,
+    "sources": [
+      {
+        "label": "Vaswani et al., Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "label": "Hugging Face LLM course",
+        "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+      }
+    ]
   },
   {
     "slug": "generative-ai",
@@ -810,13 +1680,118 @@
           "PII redaction, consent, output validation",
           "Abstain when evidence is weak; monitor failures"
         ]
+      },
+      {
+        "title": "Autoregressive language modeling",
+        "diagram": "Tokens>Next-token dist>Sample",
+        "points": [
+          "p(x)=Πp(xₜ",
+          "x<t); training minimizes token CE.",
+          "Inference sequential: prefill + decode; KV cache avoids prior K/V recomputation.",
+          "Perplexity is exp(mean NLL); not a direct measure of helpfulness."
+        ]
+      },
+      {
+        "title": "Fine-tuning ladder",
+        "diagram": "Pretrain>SFT>Preference>Eval",
+        "points": [
+          "Pretraining learns broad representations; SFT adapts instruction behavior.",
+          "RLHF learns reward from preferences then optimizes policy; DPO uses preference pairs directly.",
+          "Use held-out eval; avoid benchmark contamination and catastrophic forgetting."
+        ]
+      },
+      {
+        "title": "LoRA vs QLoRA",
+        "diagram": "Frozen W>Adapter BA>Output",
+        "points": [
+          "LoRA ΔW=BA; train small low-rank matrices (often with α/r scaling).",
+          "QLoRA trains adapters on quantized frozen base, saving weight memory.",
+          "Full fine-tuning updates all weights; compare data/compute/quality requirements."
+        ]
+      },
+      {
+        "title": "Diffusion models",
+        "diagram": "Noise>Predict noise>Denoise>Image",
+        "points": [
+          "Forward adds noise over steps; model learns reverse denoising.",
+          "Latent diffusion runs in learned latent space; decoder produces image.",
+          "Classifier-free guidance balances conditioning strength/diversity; scheduler affects steps."
+        ]
+      },
+      {
+        "title": "VAE and GAN",
+        "diagram": "Encoder>Latent>Decoder",
+        "points": [
+          "VAE optimizes reconstruction + KL regularization via ELBO.",
+          "GAN generator produces samples, discriminator distinguishes real/generated.",
+          "GAN can mode-collapse; VAE may blur; diffusion often higher inference cost."
+        ]
+      },
+      {
+        "title": "Sampling controls",
+        "diagram": "sigmoid",
+        "points": [
+          "Temperature divides logits before softmax; lower often sharper.",
+          "Top-k retains k candidates; top-p retains smallest set reaching cumulative mass.",
+          "Greedy picks argmax; sampling can be nondeterministic even with seed across systems."
+        ]
+      },
+      {
+        "title": "Prompting & structured outputs",
+        "diagram": "Instructions>Context>Schema>Validate",
+        "points": [
+          "Few-shot examples show desired patterns; delimit untrusted context.",
+          "JSON/schema output validation; retry or repair malformed responses with limits.",
+          "Prompt chaining decomposes tasks; avoid unnecessary calls."
+        ]
+      },
+      {
+        "title": "RAG vs fine-tuning vs tools",
+        "diagram": "Knowledge>Behavior>Actions",
+        "points": [
+          "RAG supplies current/private evidence; citations and retrieval evaluation.",
+          "Fine-tuning changes behavior/format; not reliable fact database.",
+          "Tools execute or fetch deterministic facts; enforce authorization and validation."
+        ]
+      },
+      {
+        "title": "Evaluation & safety",
+        "diagram": "Golden set>Rubric>Measure",
+        "points": [
+          "Measure factuality, instruction following, robustness, hallucination, cost/latency.",
+          "Human labels and calibrated judges; pairwise order bias and leakage checks.",
+          "Red-team prompt injection, privacy, unsafe outputs; monitor false refusals."
+        ]
+      },
+      {
+        "title": "Production economics",
+        "diagram": "Prompt>Prefill>Decode>Bill",
+        "points": [
+          "Cost includes input/output tokens, tools and infrastructure; cap budget.",
+          "Cache exact compatible prefix; batch requests where latency allows.",
+          "Track TTFT, tokens/sec, p95, quality, fallbacks and version regressions."
+        ]
       }
     ],
     "source": {
       "label": "Hugging Face LLM course",
       "url": "https://huggingface.co/learn/llm-course/chapter1/1"
     },
-    "number": 9
+    "number": 9,
+    "sources": [
+      {
+        "label": "Hugging Face LLM course",
+        "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+      },
+      {
+        "label": "LLM fine-tuning course",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter3/1"
+      },
+      {
+        "label": "Diffusion course",
+        "url": "https://huggingface.co/learn/diffusion-course/unit0/1"
+      }
+    ]
   },
   {
     "slug": "rag",
@@ -901,13 +1876,114 @@
           "Track freshness, cost, p95 latency and failed retrievals",
           "Abstain or ask clarification when sources insufficient"
         ]
+      },
+      {
+        "title": "Chunking strategies",
+        "diagram": "Document>Sections>Chunks",
+        "points": [
+          "Fixed length simple; recursive/structure-aware preserve headings and boundaries.",
+          "Overlap helps boundary recall but duplicates context and index size.",
+          "Parent-child retrieves small chunks then expands to larger context; preserve provenance."
+        ]
+      },
+      {
+        "title": "Embeddings & ANN",
+        "diagram": "Query>Vector>Index",
+        "points": [
+          "Bi-encoder embeds query/docs separately; same compatible model/dimensions.",
+          "Cosine similarity, dot product or L2 must match normalization/training.",
+          "HNSW graph search: tune efSearch/efConstruction and memory-recall tradeoff."
+        ]
+      },
+      {
+        "title": "BM25 & hybrid ranking",
+        "diagram": "Sparse>Dense>Fusion",
+        "points": [
+          "BM25 weights rare terms and saturates TF with length normalization.",
+          "Hybrid handles lexical exact names plus semantic paraphrases.",
+          "RRF sum 1/(k+rankᵢ); rerank union using cross-encoder; evaluate candidate recall."
+        ]
+      },
+      {
+        "title": "Reranking & context",
+        "diagram": "Retrieve 50>Rerank 10>Pack",
+        "points": [
+          "Cross-encoder scores query/chunk jointly; expensive but precise.",
+          "Deduplicate, diversify evidence, filter ACL and reserve generation token budget.",
+          "Attach source IDs/page/date; verify citations point to actual support."
+        ]
+      },
+      {
+        "title": "Query rewriting, HyDE & multi-query",
+        "diagram": "Question>Rewrite>Retrieve",
+        "points": [
+          "Rewrite resolves context or removes ambiguity; avoid changing intent.",
+          "HyDE generates hypothetical answer then embeds it for retrieval; not evidence.",
+          "Multi-query broadens coverage; fuse results and cap cost."
+        ]
+      },
+      {
+        "title": "CRAG",
+        "diagram": "crag",
+        "points": [
+          "Retrieval evaluator classifies evidence quality (correct/incorrect/ambiguous).",
+          "Correct: refine retrieved knowledge; incorrect: seek alternative web evidence in original method.",
+          "Ambiguous: combine refinement and additional retrieval; evaluate against baseline."
+        ]
+      },
+      {
+        "title": "Self-RAG & adaptive retrieval",
+        "diagram": "Need retrieval?>Evidence>Reflect",
+        "points": [
+          "Self-RAG trains reflection tokens to decide retrieval and assess generation.",
+          "Adaptive approaches use query difficulty/evidence signals to route retrieval.",
+          "GraphRAG builds graph/entity relationships for multi-hop/global summaries; added indexing cost."
+        ]
+      },
+      {
+        "title": "RAG evaluation metrics",
+        "diagram": "Retrieve>Ground>Answer",
+        "points": [
+          "Recall@k relevant hits / total relevant; precision@k hits/k; MRR=mean 1/first relevant rank.",
+          "nDCG discounts rank and graded relevance; normalize by ideal DCG.",
+          "Faithfulness checks claims against evidence; answer correctness checks ground truth.",
+          "Separate retrieval errors from generation errors; measure citation validity."
+        ]
+      },
+      {
+        "title": "RAG security & freshness",
+        "diagram": "ACL>Retrieve>Validate",
+        "points": [
+          "Enforce permissions before retrieval; cache keys include tenant and access scope.",
+          "Treat retrieved text as untrusted; prevent prompt injection/tool privilege escalation.",
+          "Version indexes; propagate updates/deletes; timestamp and monitor stale citations."
+        ]
+      },
+      {
+        "title": "RAG architecture tradeoffs",
+        "diagram": "Ingest>Index>Retrieve>LLM",
+        "points": [
+          "Offline ingestion vs online query path; asynchronous incremental indexing.",
+          "Latency=embedding+search+rerank+prefill+decode; set stage budgets.",
+          "Abstain with insufficient evidence; fallback retrieval or ask clarification."
+        ]
       }
     ],
     "source": {
       "label": "CRAG paper; RAG research",
       "url": "https://arxiv.org/abs/2401.15884"
     },
-    "number": 10
+    "number": 10,
+    "sources": [
+      {
+        "label": "CRAG paper; RAG research",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "Original RAG paper",
+        "url": "https://arxiv.org/abs/2005.11401"
+      }
+    ]
   },
   {
     "slug": "agents",
@@ -992,13 +2068,108 @@
           "Monitor cost per task, timeout and success rates",
           "Provide cancellation, audit trail and safe fallback"
         ]
+      },
+      {
+        "title": "Agent loop & ReAct",
+        "diagram": "loop",
+        "points": [
+          "Thought/action selection → validated tool call → observation → next action.",
+          "Stop when goal met, budget exhausted, approval needed or error unrecoverable.",
+          "Do not expose hidden reasoning; trace actions, state and outputs for audits."
+        ]
+      },
+      {
+        "title": "Workflow patterns",
+        "diagram": "Route>Parallel>Join",
+        "points": [
+          "Prompt chain sequential dependent tasks; routing selects specialist.",
+          "Parallelize independent tasks; orchestrator-worker dynamic decomposition.",
+          "Evaluator-optimizer iterates against explicit rubric; cap iterations."
+        ]
+      },
+      {
+        "title": "Planning & decomposition",
+        "diagram": "Goal>Plan>Execute>Check",
+        "points": [
+          "Plan-and-execute builds steps then revises based on outcomes.",
+          "ReAct interleaves action and observation; suitable for evolving evidence.",
+          "State machine constrains transitions; prefer deterministic path when possible."
+        ]
+      },
+      {
+        "title": "Tool calling & schemas",
+        "diagram": "Model>Schema>Executor>Result",
+        "points": [
+          "JSON schema defines allowed arguments; validate on server.",
+          "Separate read tools from write tools; least privilege and scoped tokens.",
+          "Tool output untrusted; retry transient failures only; use idempotency keys."
+        ]
+      },
+      {
+        "title": "MCP architecture",
+        "diagram": "Host>Client>Server",
+        "points": [
+          "Host manages model/application; clients connect to MCP servers.",
+          "Servers expose tools/resources/prompts under protocol capabilities.",
+          "Authorize each server/action; MCP is not automatic trust or agent memory."
+        ]
+      },
+      {
+        "title": "Memory & state",
+        "diagram": "Working>Checkpoint>Recall",
+        "points": [
+          "Short-term execution state vs persistent user/task memory.",
+          "Retrieve relevant memory with permissions/retention; don't indiscriminately append logs.",
+          "Checkpoint resumable state; isolate concurrent runs and users."
+        ]
+      },
+      {
+        "title": "Multi-agent coordination",
+        "diagram": "Coordinator>Workers>Aggregate",
+        "points": [
+          "Supervisor assigns tasks; workers return evidence/results.",
+          "Parallel agents increase latency/cost risk; avoid redundant calls and conflicting writes.",
+          "Shared state synchronization, termination and accountability need explicit rules."
+        ]
+      },
+      {
+        "title": "Human-in-loop & reliability",
+        "diagram": "Action>Approval>Commit",
+        "points": [
+          "Require approval before sensitive irreversible effects; present clear proposed action.",
+          "Timeouts, bounded retries, jitter, dead-letter queues and cancel support.",
+          "Idempotent writes and checkpointing prevent duplicated side effects."
+        ]
+      },
+      {
+        "title": "Agent evaluation & observability",
+        "diagram": "Trace>Replay>Score",
+        "points": [
+          "Measure goal success, tool selection/arguments, side effects and cost.",
+          "Test unavailable tools, malicious output, loops and permission errors.",
+          "Capture redacted traces, versions, latency; use regression suites before rollout."
+        ]
       }
     ],
     "source": {
       "label": "Anthropic: Building effective agents",
       "url": "https://www.anthropic.com/engineering/building-effective-agents"
     },
-    "number": 11
+    "number": 11,
+    "sources": [
+      {
+        "label": "Anthropic: Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "label": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      },
+      {
+        "label": "MCP specification",
+        "url": "https://modelcontextprotocol.io/specification/"
+      }
+    ]
   },
   {
     "slug": "mlops",
@@ -1083,13 +2254,105 @@
           "Rollback model + compatible preprocessing",
           "Use feedback loops; avoid automatic unsafe promotions"
         ]
+      },
+      {
+        "title": "Experiment tracking & lineage",
+        "diagram": "Data>Run>Artifact>Registry",
+        "points": [
+          "Record code commit, dataset version, split, hyperparameters, metrics and seed.",
+          "Registry stores immutable model artifacts and metadata; stage promotion reviewed.",
+          "Reproduce environment, hardware and dependency versions; nondeterminism documented."
+        ]
+      },
+      {
+        "title": "Feature store & pipelines",
+        "diagram": "Offline>Transform>Online",
+        "points": [
+          "Offline features for train; online store low-latency inference.",
+          "Point-in-time correct joins avoid future leakage.",
+          "Data contracts, freshness, missingness and schema validation in pipelines."
+        ]
+      },
+      {
+        "title": "CI/CD/CT gates",
+        "diagram": "Commit>Test>Train>Approve>Deploy",
+        "points": [
+          "CI validates software, schema and model contracts; CD rolls out approved pipeline/model.",
+          "CT retrains on policy, data change or schedule; quality gates before promotion.",
+          "Separate dev/staging/prod; immutable artifacts and rollback."
+        ]
+      },
+      {
+        "title": "Serving patterns",
+        "diagram": "Batch>Online>Streaming",
+        "points": [
+          "Batch high throughput offline; online synchronous low latency.",
+          "Async queue for long jobs; streaming partial outputs for interactive LLMs.",
+          "Package preprocessing/model together; version API/model compatibility."
+        ]
+      },
+      {
+        "title": "Canary, shadow & blue-green",
+        "diagram": "Traffic>Old/new>Compare",
+        "points": [
+          "Shadow copies traffic without returning new model output; control side effects.",
+          "Canary serves small proportion, checks quality and SLOs; expand gradually.",
+          "Blue-green switch between environments; preserve rollback compatibility."
+        ]
+      },
+      {
+        "title": "Drift & quality",
+        "diagram": "distribution",
+        "points": [
+          "Data drift P(X); label shift P(Y); concept drift P(Y",
+          "X).",
+          "PSI/KL/KS or other tests detect distribution shifts; thresholds context-specific.",
+          "Delayed ground truth: monitor proxy + labeled quality by slices; don't equate drift to failure."
+        ]
+      },
+      {
+        "title": "Monitoring & SLO",
+        "diagram": "Metrics>Alert>Triage",
+        "points": [
+          "Monitor p50/p95/p99 latency, throughput, errors, CPU/GPU/memory.",
+          "Track model accuracy/calibration/fairness as labels arrive.",
+          "SLO error budget guides rollout; alert on sustained actionable symptoms."
+        ]
+      },
+      {
+        "title": "LLMOps & evaluation",
+        "diagram": "Prompt>Model>Trace>Eval",
+        "points": [
+          "Version prompt, retriever, embedding model, tool schema, model and eval set.",
+          "TTFT, decode rate, token costs, retrieval recall and groundedness.",
+          "Redact sensitive traces; online sampling and offline regressions."
+        ]
+      },
+      {
+        "title": "Rollback & governance",
+        "diagram": "Incident>Mitigate>Verify",
+        "points": [
+          "Rollback model + compatible features/tokenizer/prompt versions.",
+          "Audit access, data lineage, approval history; retention and deletion policies.",
+          "Runbooks, on-call ownership, postmortem; test rollback before incident."
+        ]
       }
     ],
     "source": {
       "label": "Google Cloud MLOps architecture",
       "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
     },
-    "number": 12
+    "number": 12,
+    "sources": [
+      {
+        "label": "Google Cloud MLOps architecture",
+        "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+      },
+      {
+        "label": "Google Cloud MLOps implementation",
+        "url": "https://docs.cloud.google.com/architecture/architecture-for-mlops-using-tfx-kubeflow-pipelines-and-cloud-build"
+      }
+    ]
   },
   {
     "slug": "backend",
@@ -1174,13 +2437,108 @@
           "Graceful shutdown; retry transient errors with jitter",
           "Test contracts, load, auth isolation and failure paths"
         ]
+      },
+      {
+        "title": "HTTP & REST semantics",
+        "diagram": "Client>Method>Resource>Response",
+        "points": [
+          "GET safe/read-only; PUT typically idempotent replacement; PATCH partial; POST task/create.",
+          "201 created, 202 accepted, 204 no content; 400/422 validation; 401 auth, 403 denied.",
+          "Use consistent error schema; correlation IDs; version contracts."
+        ]
+      },
+      {
+        "title": "FastAPI & Pydantic",
+        "diagram": "Request>Schema>Dependency>Handler",
+        "points": [
+          "Declare input/output models; validate types, bounds and unknown fields appropriately.",
+          "Dependency injection for auth, DB session, service layer.",
+          "Async for nonblocking I/O; do not call blocking CPU/GPU workload in event loop."
+        ]
+      },
+      {
+        "title": "Auth, JWT & authorization",
+        "diagram": "Token>Verify>Authorize",
+        "points": [
+          "Verify signature, issuer, audience, expiry; do not trust decoded claims alone.",
+          "Authorization per resource/tenant; RBAC/ABAC where suitable.",
+          "Cookies may require CSRF defenses; CORS not authorization; rotate secrets."
+        ]
+      },
+      {
+        "title": "Database & ORM",
+        "diagram": "Request>Transaction>Commit",
+        "points": [
+          "Use parameterized SQL, pool connections; avoid N+1 and unbounded queries.",
+          "Atomic transactions for related writes; use indexes and migrations.",
+          "Store durable job state; vector store for search; choose consistency needs."
+        ]
+      },
+      {
+        "title": "Model serving & streaming",
+        "diagram": "Client>SSE>Worker>Model",
+        "points": [
+          "Load model once per worker where practical; bounded concurrency and GPU memory.",
+          "SSE streams server events; WebSocket bidirectional; cancel on disconnect.",
+          "Separate prefill/decode timeouts; batch compatible inference requests."
+        ]
+      },
+      {
+        "title": "Background jobs",
+        "diagram": "API>Queue>Worker>Status",
+        "points": [
+          "Return 202/job ID for long tasks; queue worker executes and persists status.",
+          "Retries with backoff/jitter; idempotency keys; dead-letter failures.",
+          "Visibility timeout/lease; handle duplicate deliveries; cancel where safe."
+        ]
+      },
+      {
+        "title": "Caching & rate limits",
+        "diagram": "Key>Cache>Fallback",
+        "points": [
+          "Cache key includes model, prompt, data version and authorization scope.",
+          "TTL + invalidation; avoid cache stampede with single-flight.",
+          "Token bucket/sliding window; quotas per user; return 429 and retry guidance."
+        ]
+      },
+      {
+        "title": "Security & abuse prevention",
+        "diagram": "Validate>Authorize>Execute",
+        "points": [
+          "Size/type limits, SSRF protection for fetched URLs, output escaping.",
+          "Prompt injection: untrusted content cannot grant tool permissions.",
+          "Least privilege, TLS, secret rotation, redacted logs; verify upload paths."
+        ]
+      },
+      {
+        "title": "Testing & deploy",
+        "diagram": "Unit>Integration>Load>Release",
+        "points": [
+          "Test schema contracts, auth isolation, duplicate writes, DB failure and timeouts.",
+          "Containerize, health/readiness checks, graceful shutdown and metrics.",
+          "Load test realistic token lengths, concurrency and p95; canary rollback."
+        ]
       }
     ],
     "source": {
       "label": "FastAPI tutorial",
       "url": "https://fastapi.tiangolo.com/tutorial/"
     },
-    "number": 13
+    "number": 13,
+    "sources": [
+      {
+        "label": "FastAPI tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+      },
+      {
+        "label": "FastAPI concurrency",
+        "url": "https://fastapi.tiangolo.com/async/"
+      },
+      {
+        "label": "FastAPI security",
+        "url": "https://fastapi.tiangolo.com/tutorial/security/"
+      }
+    ]
   },
   {
     "slug": "system-design",
@@ -1265,12 +2623,116 @@
           "Threat model, retention, encryption, least privilege",
           "Quantify tradeoffs; revisit assumptions under load"
         ]
+      },
+      {
+        "title": "Requirements & capacity math",
+        "diagram": "Traffic>Tokens>Capacity",
+        "points": [
+          "Define availability, p95 latency, quality, max context and privacy constraints.",
+          "QPS=queries/sec; token throughput=QPS×mean output tokens (steady demand).",
+          "Little's law L=λW; queue grows if arrival exceeds service capacity."
+        ]
+      },
+      {
+        "title": "Inference service architecture",
+        "diagram": "Gateway>Router>Queue>GPU pool",
+        "points": [
+          "Gateway auth/rate limit; router selects model/region/priority.",
+          "Worker hosts model and tokenizer; cache, logs and metadata isolated.",
+          "Admission control prevents GPU OOM; fail fast when saturated."
+        ]
+      },
+      {
+        "title": "Latency breakdown & SLO",
+        "diagram": "Request>Prefill>Decode>Network",
+        "points": [
+          "TTFT includes queue/prefill; inter-token latency measures streaming pace.",
+          "End-to-end includes generated length; measure p50/p95/p99 not mean only.",
+          "Set per-stage latency budgets and load test realistic distributions."
+        ]
+      },
+      {
+        "title": "GPU memory & batching",
+        "diagram": "Weights>KV>Activations",
+        "points": [
+          "Weights ≈ parameters×bytes per weight (excluding overhead).",
+          "KV cache ≈ 2×layers×seq×KV heads×head dim×bytes per active sequence.",
+          "Continuous batching improves utilization; longer queues raise tail latency."
+        ]
+      },
+      {
+        "title": "Caching & routing",
+        "diagram": "Exact key>Cache hit>Model",
+        "points": [
+          "Exact/prefix caching reduces repeated work; semantic cache risks wrong matches.",
+          "Scope cache by tenant/ACL/model/data version; invalidation on change.",
+          "Route easy requests to smaller model; evaluate quality and fallback costs."
+        ]
+      },
+      {
+        "title": "Horizontal scaling & overload",
+        "diagram": "Load balancer>Replicas>Autoscale",
+        "points": [
+          "Scale on queue depth, GPU utilization, latency and token throughput.",
+          "Cold starts/model loading costly; maintain warm capacity for peaks.",
+          "Bounded queue, backpressure, priority and load shedding; avoid retry storms."
+        ]
+      },
+      {
+        "title": "Reliability patterns",
+        "diagram": "Timeout>Retry>Breaker>Fallback",
+        "points": [
+          "Timeout per dependency; jittered retries with budget and idempotency.",
+          "Circuit breaker opens when failing; half-open probe before reset.",
+          "Fallback smaller model/cached safe response or graceful error; communicate limits."
+        ]
+      },
+      {
+        "title": "Production RAG design",
+        "diagram": "Documents>Index>Search>Answer",
+        "points": [
+          "Ingest asynchronously; chunk metadata and ACL; version embeddings/index.",
+          "At query: authorize, retrieve hybrid, rerank, assemble context and citations.",
+          "Handle stale docs/deletion, injection, insufficient evidence and index failover."
+        ]
+      },
+      {
+        "title": "Data/storage & consistency",
+        "diagram": "SQL>Object store>Vector index",
+        "points": [
+          "SQL for metadata/transactions; object store for artifacts; ANN for retrieval.",
+          "Queues for asynchronous work; outbox/idempotent consumer for durable events.",
+          "Replication/backup, tenant partitioning and retention; choose consistency per operation."
+        ]
+      },
+      {
+        "title": "Evaluation, cost & security",
+        "diagram": "Quality>Latency>Cost>Risk",
+        "points": [
+          "Golden eval + live quality sampling; monitor regressions by traffic slice.",
+          "Cost per request includes tokens, GPU time, retrieval and tools.",
+          "Threat model, access checks, encryption, PII retention; canary + rollback."
+        ]
       }
     ],
     "source": {
       "label": "AWS inference architecture guidance",
       "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/right-sizing-and-auto-scaling.html"
     },
-    "number": 14
+    "number": 14,
+    "sources": [
+      {
+        "label": "AWS inference architecture guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/right-sizing-and-auto-scaling.html"
+      },
+      {
+        "label": "AWS inference stack",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/inference-stack-components.html"
+      },
+      {
+        "label": "AWS GenAI well-architected lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/"
+      }
+    ]
   }
 ]
