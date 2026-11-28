@@ -15,7 +15,7 @@ export async function loadQuickRevision():Promise<RevisionSet>{
 }
 export async function publishQuickRevision(questions:RevisionQuestion[],expectedUpdatedAt:string|null){
  const a=await session();if(!a||!isAdminId(a.userId))return {ok:false as const,status:403,code:"ADMIN_REQUIRED",message:"Admin access required."};
- const parsed=revisionQuestionsSchema.safeParse(questions);if(!parsed.success)return {ok:false as const,status:400,code:"INVALID_QUESTIONS",message:"Publish exactly ten unique, complete questions."};
+ const parsed=revisionQuestionsSchema.safeParse(questions);if(!parsed.success)return {ok:false as const,status:400,code:"INVALID_QUESTIONS",message:"Publish between 1 and 200 unique, complete questions."};
  try{const db=adminDb();const updatedAt=new Date().toISOString();const row={questions:parsed.data,updated_at:updatedAt,updated_by:a.userId};
  const result=expectedUpdatedAt===null?await db.from("quick_revision").insert({id:1,...row}).select("updated_at").single():await db.from("quick_revision").update(row).eq("id",1).eq("updated_at",expectedUpdatedAt).select("updated_at").maybeSingle();
  if(result.error?.code==="23505"||(!result.error&&!result.data))return {ok:false as const,status:409,code:"REVISION_CONFLICT",message:"Another editor published a new set. Copy your draft if needed, reload and try again."};
