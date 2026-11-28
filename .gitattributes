@@ -1,0 +1,2 @@
+# Generated SVG files use LF consistently across Windows and Linux.
+public/mindmaps/*.svg text eol=lf
