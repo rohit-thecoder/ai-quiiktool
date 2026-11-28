@@ -638,7 +638,7 @@
       },
       {
         "title": "Bagging vs boosting",
-        "diagram": "Bagging: parallel>Average;Boosting: sequential>Add corrections",
+        "diagram": "ensemble",
         "points": [
           "Bagging trains independent resamples and averages to reduce variance.",
           "Boosting builds additive learners sequentially to improve weak predictions.",
@@ -688,8 +688,7 @@
         "title": "Naive Bayes",
         "diagram": "Class prior>Feature likelihood>Posterior",
         "points": [
-          "Choose class maximizing P(c)ΠP(xᵢ",
-          "c) under conditional independence.",
+          "Choose class maximizing P(c)ΠP(xᵢ|c) under conditional independence.",
           "Gaussian for continuous features; multinomial for counts; Bernoulli for binary.",
           "Use smoothing to avoid zero likelihoods; sum log probabilities.",
           "Fast baseline for sparse text; correlated features can distort calibration."
@@ -727,11 +726,9 @@
       },
       {
         "title": "L1, L2 & elastic net",
-        "diagram": "loss",
+        "diagram": "penalty",
         "points": [
-          "Ridge: MSE+λΣw² shrinks coefficients; Lasso: MSE+λΣ",
-          "w",
-          " can produce zeros.",
+          "Ridge: MSE+λΣw² shrinks coefficients; Lasso: MSE+λΣ|w| can produce zeros.",
           "Elastic net combines both penalties; standardize features for comparable shrinkage.",
           "Large λ may underfit; choose via CV. Do not penalize intercept unnecessarily."
         ]
@@ -767,11 +764,9 @@
       },
       {
         "title": "Regression evaluation",
-        "diagram": "linear",
+        "diagram": "residual",
         "points": [
-          "MAE=mean",
-          "y−ŷ",
-          "; RMSE=√mean(y−ŷ)²; RMSE penalizes large errors.",
+          "MAE=mean|y−ŷ|; RMSE=√mean(y−ŷ)²; RMSE penalizes large errors.",
           "R²=1−SSE/SST; may be negative on unseen data; undefined for constant target without conventions.",
           "Compare naive baseline; inspect residuals by groups and time."
         ]
@@ -965,7 +960,7 @@
       },
       {
         "title": "SGD, momentum & Adam",
-        "diagram": "loss",
+        "diagram": "descent",
         "points": [
           "SGD: θ←θ−ηg; momentum accumulates gradient direction.",
           "Adam: moving mean m and squared mean v; bias-correct then scale m/√v.",
@@ -1145,8 +1140,7 @@
         "diagram": "History>Next token>Probability",
         "points": [
           "n-gram approximates next token using last n−1 tokens; sparsity needs smoothing.",
-          "P(sequence)=ΠP(tokenₜ",
-          "history); perplexity=exp(mean negative log-likelihood).",
+          "P(sequence)=ΠP(tokenₜ|history); perplexity=exp(mean negative log-likelihood).",
           "Compare perplexity only with compatible tokenization/data."
         ]
       },
@@ -1558,8 +1552,9 @@
         "title": "Decoding & KV cache",
         "diagram": "Prefill>Cache>Decode",
         "points": [
-          "Prefill processes prompt in parallel; decode repeatedly generates token.",
-          "Cache per layer K/V; memory "
+          "Prefill processes prompt in parallel; decode repeatedly generates tokens.",
+          "KV cache bytes ≈ 2 × layers × tokens × KV heads × head dimension × bytes per element, per sequence.",
+          "Temperature and top-p/top-k affect sampling; beam search is task-dependent."
         ]
       },
       {
@@ -1685,8 +1680,7 @@
         "title": "Autoregressive language modeling",
         "diagram": "Tokens>Next-token dist>Sample",
         "points": [
-          "p(x)=Πp(xₜ",
-          "x<t); training minimizes token CE.",
+          "p(x)=Πp(xₜ|x<t); training minimizes token CE.",
           "Inference sequential: prefill + decode; KV cache avoids prior K/V recomputation.",
           "Perplexity is exp(mean NLL); not a direct measure of helpfulness."
         ]
@@ -1729,7 +1723,7 @@
       },
       {
         "title": "Sampling controls",
-        "diagram": "sigmoid",
+        "diagram": "Logits>Temperature>Filter>Sample",
         "points": [
           "Temperature divides logits before softmax; lower often sharper.",
           "Top-k retains k candidates; top-p retains smallest set reaching cumulative mass.",
@@ -2115,7 +2109,7 @@
         ]
       },
       {
-        "title": "Memory & state",
+        "title": "Persistent memory & checkpoints",
         "diagram": "Working>Checkpoint>Recall",
         "points": [
           "Short-term execution state vs persistent user/task memory.",
@@ -2304,8 +2298,7 @@
         "title": "Drift & quality",
         "diagram": "distribution",
         "points": [
-          "Data drift P(X); label shift P(Y); concept drift P(Y",
-          "X).",
+          "Data drift P(X); label shift P(Y); concept drift P(Y|X).",
           "PSI/KL/KS or other tests detect distribution shifts; thresholds context-specific.",
           "Delayed ground truth: monitor proxy + labeled quality by slices; don't equate drift to failure."
         ]
