@@ -1,0 +1,4 @@
+import {moduleBySlug,lessonPath,termSlug,type Topic} from "@/lib/curriculum";
+import {StudyContext} from "./study-context";
+import {StudySidebar} from "./study-sidebar";
+export function StudyLayout({t,initial=null,standalone=false,children}:{t:Topic;initial?:number|null;standalone?:boolean;children:React.ReactNode}){const m=moduleBySlug(t.module)!;return <StudyContext key={t.slug+(standalone?":"+initial:"")} slug={t.slug} initial={initial}><div className="study-layout"><StudySidebar moduleTitle={m.title} moduleSlug={m.slug} lessons={m.topics.map(x=>({title:x.title,slug:x.slug,href:lessonPath(x),count:x.cards.length}))} current={t.slug} questions={t.cards.map(c=>({term:c.term,href:lessonPath(t)+"/"+termSlug(c.term)}))} standalone={standalone}/><article className="lesson study-content">{children}</article></div></StudyContext>}

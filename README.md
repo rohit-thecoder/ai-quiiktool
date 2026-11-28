@@ -47,3 +47,6 @@ Leave NEXT_PUBLIC_ADSENSE_ENABLED=false until approval, manual ad unit IDs and c
 - Verify consent/CMP, accessibility, SEO and Core Web Vitals in deployment. No claim of AdSense approval or organic ranking.
 
 Official docs: https://clerk.com/docs/nextjs/getting-started/quickstart ; https://supabase.com/docs/guides/auth/third-party/clerk ; https://vercel.com/docs/limits/fair-use-guidelines
+
+## v0.3 study studio
+Centered animated CSS/SVG hero, self-hosted DM Sans and Manrope, topic grid, active navigation, focused question cards, and persistent study sidebar. Opened-question counts are browser-local reading markers, not verified mastery or synced progress. Public library sends a compact search index rather than all educational answers; labs mount when opened; dense links opt out of eager prefetch; guests no longer request private progress. Real latency needs a production browser measurement. Test with `bun run build` followed by `bun run start` to distinguish development compilation from runtime speed.
