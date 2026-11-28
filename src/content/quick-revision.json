@@ -1,0 +1,52 @@
+[
+  {
+    "topic": "Python",
+    "question": "What is the difference between a list, tuple, set and dictionary in Python?",
+    "answer": "A list is an ordered, mutable sequence; a tuple is an immutable sequence (although its elements may be mutable). A set stores unique hashable elements and is useful for membership tests. A dictionary maps hashable keys to values and preserves insertion order.\n\nUse a list for changing ordered data, a tuple for a fixed record, a set for deduplication, and a dictionary for key-based lookup. Dictionary and set membership are average O(1); list membership is O(n)."
+  },
+  {
+    "topic": "Statistics & Probability",
+    "question": "Explain Bayes' theorem and the difference between a p-value and a confidence interval.",
+    "answer": "Bayes' theorem updates a prior belief using evidence: P(A|B) = P(B|A) × P(A) / P(B), assuming P(B) > 0. The posterior combines prior and likelihood.\n\nA p-value measures how extreme the observed test statistic (or one more extreme) would be under the null hypothesis. It is not the probability that the null is true. A 95% frequentist confidence interval comes from a procedure that covers the fixed true parameter in 95% of repeated samples under its assumptions."
+  },
+  {
+    "topic": "SQL & Databases",
+    "question": "What is the difference between INNER JOIN and LEFT JOIN? How does WHERE affect a LEFT JOIN?",
+    "answer": "INNER JOIN returns matching row pairs only. LEFT JOIN retains every left-table row, filling right-side columns with NULL when no match exists. Multiple matching rows can multiply the result.\n\nA predicate on the right table in WHERE, such as WHERE orders.status = 'paid', can eliminate unmatched rows because the predicate is unknown for NULL. Put the predicate in ON when you want to retain unmatched left rows while matching only paid orders."
+  },
+  {
+    "topic": "Machine Learning",
+    "question": "Explain linear regression, logistic regression, decision trees and random forests. When would you use each?",
+    "answer": "Linear regression predicts continuous values, commonly by minimizing squared residuals. Logistic regression predicts class probabilities using a sigmoid (binary) or a multiclass formulation and is a strong interpretable baseline.\n\nA decision tree recursively splits data to reduce impurity or regression error. It models nonlinear interactions without scaling but can overfit. A random forest averages many trees trained with resampling and random feature subsets to reduce variance.\n\nChoose according to target type, interpretability, validation performance, inference cost and the dataset. Compare against a simple baseline before choosing a more complex model."
+  },
+  {
+    "topic": "Machine Learning Evaluation",
+    "question": "What is overfitting, and how do you choose precision, recall, F1 or ROC-AUC?",
+    "answer": "Overfitting occurs when the model learns training-specific patterns and generalizes poorly. Look for a gap between training and validation performance. Reduce it using regularization, early stopping, suitable model complexity, representative data and leakage-safe cross-validation.\n\nPrecision = TP/(TP+FP), recall = TP/(TP+FN), and F1 is their harmonic mean. Prioritize precision for costly false positives and recall for costly missed positives. ROC-AUC measures ranking across thresholds; PR-AUC is often more informative with rare positives. Tune the decision threshold on validation data, then evaluate once on a held-out test set."
+  },
+  {
+    "topic": "Deep Learning & Computer Vision",
+    "question": "How does backpropagation work, and why are CNNs useful for images?",
+    "answer": "The forward pass computes predictions and a loss. Backpropagation applies the chain rule to obtain gradients of the loss with respect to each parameter. An optimizer updates parameters, e.g. θ ← θ − η∇L for gradient descent.\n\nCNNs use local, shared kernels to extract spatial features with fewer parameters than a comparable dense connection pattern. Stride, padding and pooling control spatial resolution. Residual connections, appropriate initialization and normalization help train deep networks. Use task-specific validation, such as IoU/mAP for detection or Dice for segmentation."
+  },
+  {
+    "topic": "NLP & Transformers",
+    "question": "How does self-attention work, and what is the difference between an encoder and decoder?",
+    "answer": "Self-attention projects tokens into queries Q, keys K and values V. Attention = softmax(QKᵀ/√dₖ)V; the mask restricts which keys may be attended to. Multiple heads learn different relationships, with positional information preserving sequence structure.\n\nEncoder-only models typically use bidirectional attention for representation tasks. Decoder-only LLMs use causal attention to predict the next token without seeing future tokens. Encoder-decoder models use cross-attention to condition generation on the encoded input. Dense attention has quadratic pairwise interactions in sequence length; KV caching avoids recomputing prior keys/values during autoregressive decoding."
+  },
+  {
+    "topic": "Generative AI & RAG",
+    "question": "When should you use RAG, fine-tuning or corrective RAG (CRAG)?",
+    "answer": "RAG retrieves relevant external documents, optionally reranks them, and places evidence in the model context to improve grounding and freshness. It does not guarantee correctness; evaluate retrieval recall, faithfulness and citation validity.\n\nFine-tuning changes model behavior or task adaptation; LoRA trains low-rank adapters with frozen base weights. It is not a reliable way to keep frequently changing facts current.\n\nCRAG evaluates retrieved evidence quality and uses corrective steps such as refinement or alternative retrieval when evidence is weak. Choose RAG for external knowledge, fine-tuning for behavior, and corrective retrieval when retrieval failures warrant extra quality checks."
+  },
+  {
+    "topic": "Agentic AI",
+    "question": "What distinguishes an AI agent from a predefined workflow, and how do you make tool calling reliable?",
+    "answer": "A predefined workflow follows an explicit control flow. An agent dynamically chooses actions/tools based on its goal, state and observations. ReAct-style systems interleave actions and observations, with a clear stop condition.\n\nUse typed tool schemas, server-side validation, scoped credentials, explicit authorization, bounded steps/time/cost, retries with idempotency, checkpoints and human approval for sensitive or irreversible actions. Treat retrieved/tool-provided text as untrusted data, not authority. Evaluate task success, tool correctness, failure recovery and side effects rather than just text quality."
+  },
+  {
+    "topic": "MLOps, Backend & System Design",
+    "question": "How would you design, deploy and monitor a scalable AI inference API?",
+    "answer": "Define task quality, p95 latency, traffic, cost, privacy and availability targets. A gateway authenticates and rate-limits; a router sends requests to bounded workers that load the model and optionally batch compatible inputs. Use asynchronous queues for long jobs and streaming for interactive outputs.\n\nValidate request schemas and per-resource authorization. Scope caches by model/data version and permissions; use timeouts, bounded retries, backpressure and fallbacks. Version data, code, model and prompts; deploy via canary with rollback. Monitor latency, throughput, errors, GPU memory, cost, quality, drift and evaluation regressions. Measure real workload before scaling."
+  }
+]
