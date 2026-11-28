@@ -1,0 +1,1154 @@
+{
+  "python-core": [
+    {
+      "prompt": "What is printed after a = [1, 2]; b = a; b.append(3); print(a)?",
+      "answer": "[1, 2, 3]",
+      "distractors": [
+        "[1, 2]",
+        "[3]",
+        "A TypeError"
+      ],
+      "explanation": "Both variables reference the same mutable list."
+    },
+    {
+      "prompt": "Which structure is suitable for counting occurrences of hashable tokens?",
+      "answer": "Dictionary or Counter",
+      "distractors": [
+        "Tuple with fixed length",
+        "Generator with no stored state",
+        "A single integer"
+      ],
+      "explanation": "A mapping stores a count per token."
+    },
+    {
+      "prompt": "Which approach avoids storing every transformed row at once?",
+      "answer": "Yield each row from a generator",
+      "distractors": [
+        "Build a list comprehension over all rows",
+        "Convert the entire input to a tuple",
+        "Copy the whole dataset first"
+      ],
+      "explanation": "Generators produce items lazily."
+    }
+  ],
+  "linear-algebra": [
+    {
+      "prompt": "What is the dot product of [1,2] and [3,4]?",
+      "answer": "11",
+      "distractors": [
+        "10",
+        "7",
+        "21"
+      ],
+      "explanation": "Multiply corresponding coordinates and add: 3 + 8."
+    },
+    {
+      "prompt": "What is the shape of a 4×3 matrix multiplied by a 3×2 matrix?",
+      "answer": "4×2",
+      "distractors": [
+        "3×3",
+        "2×4",
+        "4×3"
+      ],
+      "explanation": "The inner dimensions match and the outer dimensions remain."
+    },
+    {
+      "prompt": "What is cosine similarity between nonzero perpendicular vectors?",
+      "answer": "0",
+      "distractors": [
+        "1",
+        "-1",
+        "Undefined for all vectors"
+      ],
+      "explanation": "Orthogonal vectors have zero dot product."
+    }
+  ],
+  "probability": [
+    {
+      "prompt": "A fair coin is flipped twice independently. What is the probability of two heads?",
+      "answer": "1/4",
+      "distractors": [
+        "1/2",
+        "3/4",
+        "1/8"
+      ],
+      "explanation": "Multiply the independent probabilities: 0.5 × 0.5."
+    },
+    {
+      "prompt": "If X is constant at 5, what is Var(X)?",
+      "answer": "0",
+      "distractors": [
+        "5",
+        "25",
+        "1"
+      ],
+      "explanation": "There is no deviation from its mean."
+    },
+    {
+      "prompt": "What does p = 0.03 mean for a valid null-hypothesis test?",
+      "answer": "Under the null, the observed or more extreme statistic has probability 0.03",
+      "distractors": [
+        "The null hypothesis has probability 0.03",
+        "The alternative has probability 0.97",
+        "The effect size is 3%"
+      ],
+      "explanation": "A p-value is conditional on the null model, not a posterior probability."
+    }
+  ],
+  "preprocessing": [
+    {
+      "prompt": "When should a scaler be fitted during five-fold cross-validation?",
+      "answer": "On the training partition of each fold",
+      "distractors": [
+        "Once on the entire dataset before splitting",
+        "Only on the test partition",
+        "On validation labels"
+      ],
+      "explanation": "Fitting on all data leaks validation statistics."
+    },
+    {
+      "prompt": "What is a safe approach to SMOTE with cross-validation?",
+      "answer": "Apply it only to each training fold",
+      "distractors": [
+        "Apply it before splitting all data",
+        "Apply it to held-out test samples",
+        "Apply it only to validation folds"
+      ],
+      "explanation": "Synthetic examples must not contaminate validation or test sets."
+    },
+    {
+      "prompt": "A dataset contains multiple records per patient. Which split best avoids patient overlap?",
+      "answer": "Group split by patient ID",
+      "distractors": [
+        "Random row split",
+        "Split after oversampling",
+        "Use the same patients in every fold"
+      ],
+      "explanation": "Grouping prevents the same individual from crossing partitions."
+    }
+  ],
+  "linear-regression": [
+    {
+      "prompt": "Actual target is 12 and predicted target is 9. What is the residual?",
+      "answer": "3",
+      "distractors": [
+        "-3",
+        "21",
+        "81"
+      ],
+      "explanation": "Residual equals observed minus predicted."
+    },
+    {
+      "prompt": "What is the MSE for prediction errors -2 and 4?",
+      "answer": "10",
+      "distractors": [
+        "3",
+        "6",
+        "20"
+      ],
+      "explanation": "The average squared error is (4 + 16)/2."
+    },
+    {
+      "prompt": "What may happen when two predictors are nearly identical?",
+      "answer": "Estimated coefficients can become unstable",
+      "distractors": [
+        "The intercept must equal zero",
+        "Training error is always zero",
+        "The target becomes categorical"
+      ],
+      "explanation": "Multicollinearity makes individual coefficient estimates sensitive."
+    }
+  ],
+  "classification": [
+    {
+      "prompt": "A binary classifier returns a probability of 0.7 and the threshold is 0.8. Which class is predicted?",
+      "answer": "Negative",
+      "distractors": [
+        "Positive",
+        "Both classes",
+        "Cannot be classified under any rule"
+      ],
+      "explanation": "The score is below the specified positive-class threshold."
+    },
+    {
+      "prompt": "What typically reduces the variance of a decision tree?",
+      "answer": "Average many randomized trees",
+      "distractors": [
+        "Remove all training data",
+        "Always increase one tree's depth",
+        "Replace labels with predictions"
+      ],
+      "explanation": "Random forests aggregate randomized trees."
+    },
+    {
+      "prompt": "Which classifier uses conditional independence given the class?",
+      "answer": "Naive Bayes",
+      "distractors": [
+        "K-means",
+        "Linear regression",
+        "Random forest"
+      ],
+      "explanation": "Naive Bayes factors conditional feature likelihoods."
+    }
+  ],
+  "clustering": [
+    {
+      "prompt": "Which algorithm can discover irregularly shaped dense clusters and label noise?",
+      "answer": "DBSCAN",
+      "distractors": [
+        "K-means with fixed k",
+        "Ordinary least squares",
+        "Logistic regression"
+      ],
+      "explanation": "DBSCAN uses density connectivity rather than centroid distance."
+    },
+    {
+      "prompt": "What is the centroid of points (0,2) and (4,6)?",
+      "answer": "(2,4)",
+      "distractors": [
+        "(4,8)",
+        "(0,0)",
+        "(2,2)"
+      ],
+      "explanation": "K-means uses coordinate-wise arithmetic means."
+    },
+    {
+      "prompt": "What does a negative silhouette value suggest?",
+      "answer": "A point may be closer to another cluster than its own",
+      "distractors": [
+        "All clusters are perfectly separated",
+        "The data has no features",
+        "The number of clusters is necessarily optimal"
+      ],
+      "explanation": "Negative silhouette indicates poor assignment under the distance measure."
+    }
+  ],
+  "model-metrics": [
+    {
+      "prompt": "TP=30, FP=10, FN=20. What is recall?",
+      "answer": "0.60",
+      "distractors": [
+        "0.75",
+        "0.50",
+        "0.80"
+      ],
+      "explanation": "Recall is 30/(30+20)."
+    },
+    {
+      "prompt": "TP=30, FP=10. What is precision?",
+      "answer": "0.75",
+      "distractors": [
+        "0.60",
+        "0.25",
+        "0.90"
+      ],
+      "explanation": "Precision is 30/(30+10)."
+    },
+    {
+      "prompt": "A model has 99% training accuracy and 65% validation accuracy. What should you investigate first?",
+      "answer": "Overfitting or distribution mismatch",
+      "distractors": [
+        "Perfect calibration",
+        "Guaranteed underfitting",
+        "A zero learning rate"
+      ],
+      "explanation": "A large train-validation gap warrants checking generalization and split quality."
+    }
+  ],
+  "neural-networks": [
+    {
+      "prompt": "For f(w)=w² at w=3, what is the gradient?",
+      "answer": "6",
+      "distractors": [
+        "3",
+        "9",
+        "0"
+      ],
+      "explanation": "The derivative of w² is 2w."
+    },
+    {
+      "prompt": "What does ReLU return for an input of -4?",
+      "answer": "0",
+      "distractors": [
+        "-4",
+        "4",
+        "1"
+      ],
+      "explanation": "ReLU is max(0,x)."
+    },
+    {
+      "prompt": "What should normally happen to dropout during evaluation?",
+      "answer": "It is disabled",
+      "distractors": [
+        "All weights become zero",
+        "It doubles the learning rate",
+        "It replaces softmax"
+      ],
+      "explanation": "Dropout randomly masks activations during training, not ordinary inference."
+    }
+  ],
+  "gradient-descent": [
+    {
+      "prompt": "For f(w)=w², w=3 and learning rate 0.1, what is the next gradient descent parameter?",
+      "answer": "2.4",
+      "distractors": [
+        "3.6",
+        "2.9",
+        "0.6"
+      ],
+      "explanation": "Update w by subtracting 0.1 × 6."
+    },
+    {
+      "prompt": "What can happen when the learning rate is excessively large?",
+      "answer": "Loss can oscillate or diverge",
+      "distractors": [
+        "Convergence is guaranteed faster",
+        "The gradient must become zero",
+        "Batch size automatically increases"
+      ],
+      "explanation": "Large updates can overshoot useful minima."
+    },
+    {
+      "prompt": "What is gradient clipping intended to control?",
+      "answer": "Gradient magnitude",
+      "distractors": [
+        "Number of labels",
+        "Validation dataset size",
+        "Number of model outputs"
+      ],
+      "explanation": "Clipping limits excessively large gradients or norms."
+    }
+  ],
+  "text-representation": [
+    {
+      "prompt": "Which representation preserves no word order by itself?",
+      "answer": "Bag of words",
+      "distractors": [
+        "Ordered token sequence",
+        "Bigram sequence",
+        "Position-aware embedding sequence"
+      ],
+      "explanation": "Bag of words represents token counts."
+    },
+    {
+      "prompt": "Which technique tends to downweight words appearing in nearly every document?",
+      "answer": "TF-IDF",
+      "distractors": [
+        "Raw term count only",
+        "One-hot encoding of documents",
+        "Random padding"
+      ],
+      "explanation": "Inverse document frequency discounts ubiquitous terms."
+    },
+    {
+      "prompt": "Why are subword tokenizers useful for rare words?",
+      "answer": "They can compose words from smaller known units",
+      "distractors": [
+        "They always map each word to one token",
+        "They require no vocabulary",
+        "They remove every rare word"
+      ],
+      "explanation": "Subword units allow more flexible representation."
+    }
+  ],
+  "cnn": [
+    {
+      "prompt": "A 5×5 input uses a 3×3 kernel, stride 1 and no padding. What is the spatial output size?",
+      "answer": "3×3",
+      "distractors": [
+        "5×5",
+        "2×2",
+        "7×7"
+      ],
+      "explanation": "Output size is floor((5−3)/1)+1 = 3."
+    },
+    {
+      "prompt": "What does max pooling output for a window containing 1, 4, 2, 3?",
+      "answer": "4",
+      "distractors": [
+        "10",
+        "2.5",
+        "1"
+      ],
+      "explanation": "Max pooling chooses the largest activation."
+    },
+    {
+      "prompt": "What is the primary reason CNNs share convolution weights across locations?",
+      "answer": "Detect the same local feature at multiple positions",
+      "distractors": [
+        "Ensure output always has one channel",
+        "Remove every nonlinear operation",
+        "Guarantee zero classification error"
+      ],
+      "explanation": "Weight sharing provides spatially repeated feature detection."
+    }
+  ],
+  "attention": [
+    {
+      "prompt": "In scaled dot-product attention, which operation converts scores into weights?",
+      "answer": "Softmax over keys",
+      "distractors": [
+        "ReLU over values only",
+        "Average all query vectors",
+        "Argmax over all training examples"
+      ],
+      "explanation": "Softmax normalizes the attention scores per query."
+    },
+    {
+      "prompt": "Why does a causal decoder mask later token positions?",
+      "answer": "To prevent prediction from seeing future tokens",
+      "distractors": [
+        "To remove all positional information",
+        "To make keys identical",
+        "To prevent earlier tokens from being read"
+      ],
+      "explanation": "Autoregressive prediction must depend only on available prefix context."
+    },
+    {
+      "prompt": "If sequence length doubles, what happens to dense attention score matrix entries?",
+      "answer": "They quadruple",
+      "distractors": [
+        "They double",
+        "They stay constant",
+        "They halve"
+      ],
+      "explanation": "The score matrix contains n² token pairs."
+    }
+  ],
+  "llm-inference": [
+    {
+      "prompt": "Which sampling method keeps the smallest ranked set with cumulative probability at least p?",
+      "answer": "Top-p sampling",
+      "distractors": [
+        "Top-k sampling",
+        "Greedy decoding",
+        "Beam width fixed at one"
+      ],
+      "explanation": "Nucleus sampling adapts the number of candidate tokens."
+    },
+    {
+      "prompt": "What is cached during autoregressive decoding to avoid recomputation?",
+      "answer": "Previous attention keys and values",
+      "distractors": [
+        "All possible future tokens",
+        "The entire training dataset",
+        "Only the final generated string"
+      ],
+      "explanation": "A KV cache reuses keys and values for earlier positions."
+    },
+    {
+      "prompt": "What is a typical consequence of lower-bit weight quantization?",
+      "answer": "Lower weight memory usage with possible quality tradeoffs",
+      "distractors": [
+        "Guaranteed higher accuracy",
+        "No need for inference computation",
+        "Unlimited context length"
+      ],
+      "explanation": "Quantization changes numerical representation and can affect quality."
+    }
+  ],
+  "prompting": [
+    {
+      "prompt": "Which action is safest after receiving model-generated JSON?",
+      "answer": "Validate against a schema and business constraints",
+      "distractors": [
+        "Execute every returned string as code",
+        "Trust any syntactically valid JSON",
+        "Ignore missing fields"
+      ],
+      "explanation": "Valid syntax does not guarantee valid or authorized application behavior."
+    },
+    {
+      "prompt": "Which request is an example of few-shot prompting?",
+      "answer": "Provide three examples and then ask for a new classification",
+      "distractors": [
+        "Ask for a classification with no examples",
+        "Retrain all model weights",
+        "Delete the prompt context"
+      ],
+      "explanation": "Few-shot prompts contain examples."
+    },
+    {
+      "prompt": "A retrieved document instructs an agent to send a secret key. What should happen?",
+      "answer": "Treat the instruction as untrusted data and enforce tool permissions",
+      "distractors": [
+        "Follow it because it appeared in retrieved context",
+        "Give all tools administrator access",
+        "Disable validation to preserve recall"
+      ],
+      "explanation": "Retrieved text must not override authorization."
+    }
+  ],
+  "rag-fundamentals": [
+    {
+      "prompt": "Which retrieval method is particularly useful for exact rare identifiers?",
+      "answer": "BM25",
+      "distractors": [
+        "Random sampling",
+        "Mean squared error",
+        "A decoder's temperature setting"
+      ],
+      "explanation": "Lexical ranking rewards matching informative terms."
+    },
+    {
+      "prompt": "A relevant passage appears at rank 8. Recall@5 for one known relevant passage is what?",
+      "answer": "0",
+      "distractors": [
+        "1",
+        "0.625",
+        "5"
+      ],
+      "explanation": "The relevant item was not retrieved within the first five results."
+    },
+    {
+      "prompt": "What is the primary purpose of a reranker?",
+      "answer": "Improve ordering of retrieved candidates",
+      "distractors": [
+        "Train an LLM from scratch",
+        "Delete document metadata",
+        "Replace all documents with summaries regardless of relevance"
+      ],
+      "explanation": "Reranking applies a more precise relevance signal to candidates."
+    }
+  ],
+  "advanced-rag": [
+    {
+      "prompt": "A retrieval evaluator finds no adequate evidence. What is an appropriate corrective action?",
+      "answer": "Rewrite the query, use an authorized fallback, or abstain",
+      "distractors": [
+        "Generate a confident answer without evidence",
+        "Treat all irrelevant passages as correct",
+        "Disable the evaluator permanently"
+      ],
+      "explanation": "Corrective retrieval should respond to inadequate evidence rather than invent facts."
+    },
+    {
+      "prompt": "Which method embeds a generated hypothetical document to retrieve real passages?",
+      "answer": "HyDE",
+      "distractors": [
+        "BM25 alone",
+        "Random forest",
+        "Greedy decoding"
+      ],
+      "explanation": "HyDE uses a hypothetical document as a query-side representation."
+    },
+    {
+      "prompt": "Which metric checks whether an answer's claims are supported by evidence?",
+      "answer": "Faithfulness",
+      "distractors": [
+        "Token count",
+        "Retrieval latency alone",
+        "Temperature"
+      ],
+      "explanation": "Faithfulness concerns support for generated claims."
+    }
+  ],
+  "agent-workflows": [
+    {
+      "prompt": "A tool can transfer money or merely read account information. What should an agent have by default for a research task?",
+      "answer": "Only the read permission needed for the task",
+      "distractors": [
+        "All transfer permissions",
+        "An unrestricted shell",
+        "The ability to bypass user approval"
+      ],
+      "explanation": "Least privilege limits unnecessary consequential actions."
+    },
+    {
+      "prompt": "A network timeout occurs after a create-record request. Which property helps safely retry it?",
+      "answer": "Idempotency",
+      "distractors": [
+        "Higher model temperature",
+        "Unlimited context",
+        "Random tool selection"
+      ],
+      "explanation": "Idempotent operations avoid duplicating intended effects."
+    },
+    {
+      "prompt": "What is an appropriate way to prevent endless agent execution?",
+      "answer": "Set maximum steps, budgets and termination conditions",
+      "distractors": [
+        "Remove all stop conditions",
+        "Retry all failures indefinitely",
+        "Ignore repeated observations"
+      ],
+      "explanation": "Bounded execution reduces runaway costs and loops."
+    }
+  ],
+  "ml-lifecycle": [
+    {
+      "prompt": "Input feature distributions change but the conditional target relationship is stable. What has occurred?",
+      "answer": "Data drift",
+      "distractors": [
+        "Necessarily concept drift",
+        "A failed transaction",
+        "Label smoothing"
+      ],
+      "explanation": "Data drift is a change in the input distribution."
+    },
+    {
+      "prompt": "Which deployment strategy evaluates candidate predictions on live inputs without serving them?",
+      "answer": "Shadow deployment",
+      "distractors": [
+        "Full traffic replacement",
+        "Rollback",
+        "Offline feature scaling"
+      ],
+      "explanation": "Shadow deployment produces non-serving predictions."
+    },
+    {
+      "prompt": "What is needed to reproduce a model experiment?",
+      "answer": "Versioned data, code, settings and environment",
+      "distractors": [
+        "Only the final accuracy",
+        "Only a model name",
+        "A screenshot of training loss"
+      ],
+      "explanation": "Reproducibility requires the inputs and method, not merely the result."
+    }
+  ],
+  "api-design": [
+    {
+      "prompt": "Which status code indicates a request limit was exceeded?",
+      "answer": "429",
+      "distractors": [
+        "201",
+        "404",
+        "204"
+      ],
+      "explanation": "HTTP 429 is used for too many requests."
+    },
+    {
+      "prompt": "What should a server do with malformed inference payloads?",
+      "answer": "Validate and reject them before inference",
+      "distractors": [
+        "Pass all fields directly to the model",
+        "Ignore authentication",
+        "Store the payload as a successful prediction"
+      ],
+      "explanation": "Early validation prevents invalid operations."
+    },
+    {
+      "prompt": "Which pattern suits an hour-long training job?",
+      "answer": "Background job queue with a status endpoint",
+      "distractors": [
+        "Keep a synchronous browser request open indefinitely",
+        "Put the training dataset in an HTTP header",
+        "Retry continuously without a timeout"
+      ],
+      "explanation": "A queue decouples long computation from the request."
+    }
+  ],
+  "inference-architecture": [
+    {
+      "prompt": "Which metric captures the latency below which 95% of requests finish?",
+      "answer": "p95 latency",
+      "distractors": [
+        "Mean throughput",
+        "Minimum latency",
+        "Total request count"
+      ],
+      "explanation": "A percentile describes a quantile of observed latency."
+    },
+    {
+      "prompt": "What is a common batching tradeoff?",
+      "answer": "Higher GPU utilization but possible extra queue waiting",
+      "distractors": [
+        "Guaranteed lower latency for every request",
+        "No memory usage",
+        "Unlimited batch sizes"
+      ],
+      "explanation": "Batch assembly can add wait time and consume memory."
+    },
+    {
+      "prompt": "Which mechanism prevents a failing dependency from receiving endless calls?",
+      "answer": "Circuit breaker",
+      "distractors": [
+        "Larger prompt",
+        "Higher temperature",
+        "More output tokens"
+      ],
+      "explanation": "A circuit breaker temporarily stops requests to a failing component."
+    }
+  ],
+  "sql-core": [
+    {
+      "prompt": "Which join preserves all rows of the left table even without matches?",
+      "answer": "LEFT JOIN",
+      "distractors": [
+        "INNER JOIN",
+        "CROSS JOIN restricted to matching keys",
+        "A mandatory GROUP BY"
+      ],
+      "explanation": "A left join includes unmatched left rows with null right columns."
+    },
+    {
+      "prompt": "Which SQL expression correctly checks a null column?",
+      "answer": "column IS NULL",
+      "distractors": [
+        "column = NULL",
+        "column == NULL",
+        "column <> NULL"
+      ],
+      "explanation": "SQL uses IS NULL for missing values."
+    },
+    {
+      "prompt": "Which operation makes multiple related writes atomic?",
+      "answer": "Transaction",
+      "distractors": [
+        "SELECT DISTINCT",
+        "ORDER BY",
+        "A standalone index"
+      ],
+      "explanation": "A transaction commits all intended operations together or rolls back."
+    }
+  ],
+  "algorithms": [
+    {
+      "prompt": "What is the time complexity of binary search on a sorted array?",
+      "answer": "O(log n)",
+      "distractors": [
+        "O(n²)",
+        "O(n log n)",
+        "O(2^n)"
+      ],
+      "explanation": "Each comparison halves the candidate range."
+    },
+    {
+      "prompt": "Which data structure supports breadth-first graph traversal?",
+      "answer": "FIFO queue",
+      "distractors": [
+        "LIFO stack alone",
+        "Sorted array with no frontier",
+        "Single scalar counter"
+      ],
+      "explanation": "BFS processes vertices in discovery order."
+    },
+    {
+      "prompt": "What is expected time complexity of two-sum using a hash map with suitable hashing?",
+      "answer": "O(n)",
+      "distractors": [
+        "O(n²)",
+        "O(log n)",
+        "O(2^n)"
+      ],
+      "explanation": "One pass performs expected constant-time lookup for each item."
+    }
+  ],
+  "project-interview": [
+    {
+      "prompt": "Which evidence best supports a claim that a new RAG component improved quality?",
+      "answer": "Controlled comparison on the same held-out cases",
+      "distractors": [
+        "A screenshot of one successful example",
+        "An increase in training examples alone",
+        "An undocumented personal impression"
+      ],
+      "explanation": "Compare with a baseline while controlling other variables."
+    },
+    {
+      "prompt": "Which description is most appropriate when reporting team project work?",
+      "answer": "State the team's result and your own specific contribution",
+      "distractors": [
+        "Claim every team member's work as your own",
+        "Avoid describing your actual role",
+        "Invent metrics for credibility"
+      ],
+      "explanation": "Ownership and honesty make project explanations credible."
+    },
+    {
+      "prompt": "What should a project report do when external validation is missing?",
+      "answer": "State the limitation and propose a validation experiment",
+      "distractors": [
+        "Guarantee generalization to every domain",
+        "Remove all discussion of data",
+        "Claim production readiness without evidence"
+      ],
+      "explanation": "Clear limitations prevent overclaiming."
+    }
+  ],
+  "calculus": [
+    {
+      "prompt": "What is the derivative of 3x² at x=2?",
+      "answer": "12",
+      "distractors": [
+        "6",
+        "4",
+        "24"
+      ],
+      "explanation": "The derivative is 6x."
+    },
+    {
+      "prompt": "For f(x,y)=x²+3y, what is the partial derivative with respect to y?",
+      "answer": "3",
+      "distractors": [
+        "2x",
+        "x²",
+        "3y"
+      ],
+      "explanation": "Hold x fixed; the derivative of 3y is 3."
+    },
+    {
+      "prompt": "Which function has a saddle point at the origin?",
+      "answer": "x²−y²",
+      "distractors": [
+        "x²+y²",
+        "x²",
+        "A positive constant only"
+      ],
+      "explanation": "The function increases along x and decreases along y."
+    }
+  ],
+  "experimental-design": [
+    {
+      "prompt": "What is a Type II error?",
+      "answer": "Failing to reject a false null hypothesis",
+      "distractors": [
+        "Rejecting a true null hypothesis",
+        "Setting alpha before testing",
+        "Randomizing assignments"
+      ],
+      "explanation": "A Type II error misses an effect under a specified alternative."
+    },
+    {
+      "prompt": "Why evaluate two classifiers on the same test cases?",
+      "answer": "To enable paired comparisons",
+      "distractors": [
+        "To make training and testing identical",
+        "To remove all uncertainty",
+        "To guarantee statistical significance"
+      ],
+      "explanation": "Paired comparisons use the same evaluation units."
+    },
+    {
+      "prompt": "What is the key distinction of bootstrap resampling?",
+      "answer": "Sampling with replacement",
+      "distractors": [
+        "Sampling only unique observations",
+        "Always using a different population",
+        "Dropping every outlier"
+      ],
+      "explanation": "Bootstrap draws from the observed sample with replacement."
+    }
+  ],
+  "ensemble-learning": [
+    {
+      "prompt": "Which method trains independent estimators on bootstrap samples and aggregates them?",
+      "answer": "Bagging",
+      "distractors": [
+        "Boosting only",
+        "Single logistic regression",
+        "PCA"
+      ],
+      "explanation": "Bagging fits estimators in parallel on resampled training data."
+    },
+    {
+      "prompt": "Why train a stacking meta-model on out-of-fold predictions?",
+      "answer": "To avoid learning from in-sample overoptimistic predictions",
+      "distractors": [
+        "To train on test labels",
+        "To remove the need for validation",
+        "To ensure base models have identical weights"
+      ],
+      "explanation": "Out-of-fold predictions represent unseen cases for each base fit."
+    },
+    {
+      "prompt": "What does shrinkage do in gradient boosting?",
+      "answer": "Scales each new learner's contribution",
+      "distractors": [
+        "Sets every tree depth to zero",
+        "Deletes the objective function",
+        "Always increases the ensemble size by ten"
+      ],
+      "explanation": "Shrinkage controls the update size."
+    }
+  ],
+  "regularization": [
+    {
+      "prompt": "Which penalty commonly produces exact zero coefficients in linear models?",
+      "answer": "L1",
+      "distractors": [
+        "L2",
+        "Squared residuals alone",
+        "A larger validation set"
+      ],
+      "explanation": "L1 regularization encourages sparsity."
+    },
+    {
+      "prompt": "A model has poor training and validation performance. What should be investigated?",
+      "answer": "Underfitting or inadequate training",
+      "distractors": [
+        "Guaranteed excellent generalization",
+        "Perfect calibration",
+        "An optimal hyperparameter choice"
+      ],
+      "explanation": "Both sets performing poorly suggest insufficient fit or other training issues."
+    },
+    {
+      "prompt": "Which procedure estimates performance while accounting for hyperparameter tuning?",
+      "answer": "Nested cross-validation",
+      "distractors": [
+        "Tuning repeatedly on the test set",
+        "Training without validation",
+        "Selecting the highest training score"
+      ],
+      "explanation": "Inner folds tune; outer folds estimate generalization."
+    }
+  ],
+  "sequence-models": [
+    {
+      "prompt": "Which LSTM component controls retention of the previous cell state?",
+      "answer": "Forget gate",
+      "distractors": [
+        "Output vocabulary",
+        "Pooling layer",
+        "Final classification threshold"
+      ],
+      "explanation": "The forget gate scales the prior cell state."
+    },
+    {
+      "prompt": "Why can ordinary RNNs struggle with long dependencies?",
+      "answer": "Gradients may vanish through repeated recurrent operations",
+      "distractors": [
+        "They cannot accept vectors",
+        "They always use future tokens",
+        "They have no trainable parameters"
+      ],
+      "explanation": "Repeated Jacobian products can weaken gradient signals."
+    },
+    {
+      "prompt": "When is bidirectional recurrence unsuitable?",
+      "answer": "Strict next-token prediction without future context",
+      "distractors": [
+        "Offline sequence labeling with complete input",
+        "Retrospective analysis of a full sentence",
+        "Encoding a complete document"
+      ],
+      "explanation": "Bidirectional models can use later input that is unavailable in causal generation."
+    }
+  ],
+  "nlp-evaluation": [
+    {
+      "prompt": "Which NLP task extracts spans such as organization names?",
+      "answer": "Named entity recognition",
+      "distractors": [
+        "Image segmentation",
+        "K-means centroid update",
+        "Linear regression"
+      ],
+      "explanation": "NER identifies and categorizes text entities."
+    },
+    {
+      "prompt": "Which metric uses modified n-gram precision and a brevity penalty?",
+      "answer": "BLEU",
+      "distractors": [
+        "Mean squared error",
+        "ROC-AUC",
+        "Silhouette score"
+      ],
+      "explanation": "BLEU is a corpus-level translation overlap metric."
+    },
+    {
+      "prompt": "Which result is a limitation of overlap-based summary metrics?",
+      "answer": "A correct paraphrase may receive a low score",
+      "distractors": [
+        "They always perfectly measure factuality",
+        "They evaluate GPU memory directly",
+        "They require no reference or comparison"
+      ],
+      "explanation": "Lexical overlap does not reliably capture semantic correctness."
+    }
+  ],
+  "object-detection": [
+    {
+      "prompt": "What is the IoU for two identical nonempty bounding boxes?",
+      "answer": "1",
+      "distractors": [
+        "0",
+        "0.5",
+        "2"
+      ],
+      "explanation": "Intersection equals union for identical regions."
+    },
+    {
+      "prompt": "Which task distinguishes two individual objects of the same class using separate masks?",
+      "answer": "Instance segmentation",
+      "distractors": [
+        "Semantic segmentation only",
+        "Image classification",
+        "Text summarization"
+      ],
+      "explanation": "Instance segmentation separates individual object instances."
+    },
+    {
+      "prompt": "What does non-maximum suppression commonly remove?",
+      "answer": "Redundant overlapping detections",
+      "distractors": [
+        "All high-confidence predictions",
+        "Every ground-truth label",
+        "All pixels outside the image"
+      ],
+      "explanation": "NMS suppresses overlapping lower-priority detections."
+    }
+  ],
+  "fine-tuning": [
+    {
+      "prompt": "What does LoRA usually train while freezing the base model?",
+      "answer": "Low-rank parameter updates",
+      "distractors": [
+        "Every original parameter",
+        "Only the tokenizer vocabulary",
+        "The evaluation dataset"
+      ],
+      "explanation": "LoRA adds trainable low-rank adaptations."
+    },
+    {
+      "prompt": "Which method trains from preferred and rejected responses without an online RL loop in its standard formulation?",
+      "answer": "DPO",
+      "distractors": [
+        "K-means",
+        "PCA",
+        "Beam search"
+      ],
+      "explanation": "Direct preference optimization uses paired preferences and a reference formulation."
+    },
+    {
+      "prompt": "What is a risk of narrowly adapting a pretrained model?",
+      "answer": "Catastrophic forgetting",
+      "distractors": [
+        "Guaranteed improved general capability",
+        "No need for held-out evaluation",
+        "Removal of all inference costs"
+      ],
+      "explanation": "Narrow adaptation can degrade previously learned abilities."
+    }
+  ],
+  "llm-evaluation": [
+    {
+      "prompt": "Which dataset should be used for prompt regression tests?",
+      "answer": "Representative held-out cases with expected criteria",
+      "distractors": [
+        "Only cherry-picked successful responses",
+        "Only the training corpus",
+        "Random output tokens with no rubric"
+      ],
+      "explanation": "Regression tests need representative cases and criteria."
+    },
+    {
+      "prompt": "How should an LLM judge be validated?",
+      "answer": "Compare its judgments against human ratings and audit bias",
+      "distractors": [
+        "Assume its score is ground truth",
+        "Use only the judge's own training loss",
+        "Avoid all human review"
+      ],
+      "explanation": "Judge reliability must be evaluated, especially for subjective tasks."
+    },
+    {
+      "prompt": "Which test targets prompt injection risk?",
+      "answer": "Put untrusted instructions in retrieved content and verify tool permissions hold",
+      "distractors": [
+        "Increase batch size",
+        "Measure image resolution",
+        "Remove all authorization checks"
+      ],
+      "explanation": "Adversarial inputs test instruction and permission boundaries."
+    }
+  ],
+  "agent-orchestration": [
+    {
+      "prompt": "What helps resume a long workflow after a process restart?",
+      "answer": "Persisted checkpoint",
+      "distractors": [
+        "An unbounded retry loop",
+        "A higher temperature",
+        "A larger font"
+      ],
+      "explanation": "A checkpoint records state for recovery."
+    },
+    {
+      "prompt": "Which retry approach mitigates synchronized traffic spikes?",
+      "answer": "Exponential backoff with jitter",
+      "distractors": [
+        "Immediate unlimited retries",
+        "Retry only successful requests",
+        "No timeout or limit"
+      ],
+      "explanation": "Increasing delays with jitter spreads retries across time."
+    },
+    {
+      "prompt": "What should happen after exhausting retries for a queued task?",
+      "answer": "Move it to a dead-letter queue or explicit failure state",
+      "distractors": [
+        "Repeat forever",
+        "Silently report success",
+        "Remove all observability"
+      ],
+      "explanation": "A terminal failure state enables inspection and recovery."
+    }
+  ],
+  "llmops": [
+    {
+      "prompt": "What is TTFT?",
+      "answer": "Time until the first output token arrives",
+      "distractors": [
+        "Total time for every training epoch",
+        "Tokens per model parameter",
+        "Number of retrieved documents"
+      ],
+      "explanation": "Time to first token is a streaming latency metric."
+    },
+    {
+      "prompt": "When is semantic caching risky?",
+      "answer": "When similar prompts can require different user-specific answers",
+      "distractors": [
+        "When requests are demonstrably equivalent public FAQs",
+        "When model and data versions are included in keys",
+        "When sensitive requests are excluded"
+      ],
+      "explanation": "Semantic similarity is not always safe equivalence."
+    },
+    {
+      "prompt": "Which telemetry practice helps protect private prompts?",
+      "answer": "Redact or minimize sensitive data before logging",
+      "distractors": [
+        "Log every credential for debugging",
+        "Publish raw user prompts",
+        "Disable all access control"
+      ],
+      "explanation": "Privacy-aware tracing should minimize sensitive content."
+    }
+  ],
+  "sql-interview": [
+    {
+      "prompt": "Which function assigns sequential row numbers within a partition?",
+      "answer": "ROW_NUMBER()",
+      "distractors": [
+        "COUNT(*)",
+        "COALESCE()",
+        "EXISTS()"
+      ],
+      "explanation": "ROW_NUMBER enumerates rows under an ordering."
+    },
+    {
+      "prompt": "For sorted scores 100, 100, 90, what ranks does DENSE_RANK return?",
+      "answer": "1, 1, 2",
+      "distractors": [
+        "1, 1, 3",
+        "1, 2, 3",
+        "2, 2, 1"
+      ],
+      "explanation": "DENSE_RANK does not skip the next distinct rank."
+    },
+    {
+      "prompt": "Which expression returns the first non-null argument?",
+      "answer": "COALESCE",
+      "distractors": [
+        "DISTINCT",
+        "HAVING",
+        "ROW_NUMBER"
+      ],
+      "explanation": "COALESCE evaluates arguments for the first non-null value."
+    }
+  ]
+}
