@@ -1,0 +1,1514 @@
+[
+  {
+    "module": "python",
+    "moduleName": "Python Programming",
+    "moduleDesc": "Programming foundations",
+    "slug": "python-core",
+    "title": "Python core and data structures",
+    "description": "Python's object model, collections and reliable control flow.",
+    "example": "Use dictionaries for keyed records and generators for streaming large datasets.",
+    "source": "https://docs.python.org/3/tutorial/",
+    "visual": "python",
+    "cards": [
+      {
+        "term": "List",
+        "answer": "Mutable ordered collection supporting indexing and duplicates.",
+        "scenario": "Append a new training example without recreating the collection."
+      },
+      {
+        "term": "Tuple",
+        "answer": "Immutable ordered collection; contained objects may still be mutable.",
+        "scenario": "Use a pair of coordinates as a dictionary key when its contents are hashable."
+      },
+      {
+        "term": "Dictionary",
+        "answer": "Mapping from unique hashable keys to values; lookup is typically constant time.",
+        "scenario": "Count tokens by using each token as a key and incrementing its count."
+      },
+      {
+        "term": "Set",
+        "answer": "Unordered collection of distinct hashable elements.",
+        "scenario": "Remove repeated labels before creating a vocabulary."
+      },
+      {
+        "term": "Generator",
+        "answer": "Lazy iterator that yields values on demand rather than storing all of them.",
+        "scenario": "Stream batches from a large file with yield."
+      },
+      {
+        "term": "Context manager",
+        "answer": "Protocol that runs setup and cleanup around a with block.",
+        "scenario": "Close a dataset file even if parsing raises an exception."
+      },
+      {
+        "term": "Exception handling",
+        "answer": "try and except handle selected exceptions; finally runs cleanup.",
+        "scenario": "Catch a ValueError from invalid numeric input."
+      },
+      {
+        "term": "List comprehension",
+        "answer": "Compact expression that constructs a list from an iterable with optional filtering.",
+        "scenario": "Square only positive values in a list."
+      },
+      {
+        "term": "Decorator",
+        "answer": "Callable that wraps or transforms a function or class at definition time.",
+        "scenario": "Add timing around a model inference function."
+      },
+      {
+        "term": "Async I/O",
+        "answer": "Cooperative concurrency that lets tasks yield while awaiting I/O; it does not itself parallelize CPU work.",
+        "scenario": "Await multiple network requests without blocking the event loop."
+      }
+    ]
+  },
+  {
+    "module": "math",
+    "moduleName": "Mathematics for AI",
+    "moduleDesc": "Linear algebra and optimization",
+    "slug": "linear-algebra",
+    "title": "Linear algebra for ML",
+    "description": "Understand vectors, matrices and geometric operations used in models.",
+    "example": "A dense layer multiplies an input vector by a weight matrix and adds a bias.",
+    "source": "https://numpy.org/doc/stable/",
+    "visual": "matrix",
+    "cards": [
+      {
+        "term": "Dot product",
+        "answer": "Sum of pairwise coordinate products; measures alignment and depends on vector lengths.",
+        "scenario": "Compute the weighted sum of input features."
+      },
+      {
+        "term": "Matrix multiplication",
+        "answer": "Combines rows of the first matrix with columns of the second; inner dimensions must match.",
+        "scenario": "Transform a batch of feature vectors using a weight matrix."
+      },
+      {
+        "term": "Transpose",
+        "answer": "Swaps rows and columns of a matrix.",
+        "scenario": "Convert a column vector into a row vector."
+      },
+      {
+        "term": "Euclidean norm",
+        "answer": "Square root of the sum of squared coordinates.",
+        "scenario": "Measure the length of an embedding vector."
+      },
+      {
+        "term": "Cosine similarity",
+        "answer": "Dot product divided by both nonzero vector norms; measures directional similarity.",
+        "scenario": "Compare text embeddings independently of magnitude."
+      },
+      {
+        "term": "Eigenvector",
+        "answer": "Nonzero vector whose direction is preserved up to a scalar by a linear map.",
+        "scenario": "Find a principal direction of a covariance matrix."
+      },
+      {
+        "term": "Eigenvalue",
+        "answer": "Scalar multiplier associated with an eigenvector.",
+        "scenario": "Measure variance along a covariance eigenvector."
+      },
+      {
+        "term": "Rank",
+        "answer": "Dimension of the column space, equal to the dimension of the row space.",
+        "scenario": "Detect redundant linear features."
+      },
+      {
+        "term": "Orthogonality",
+        "answer": "Two vectors have zero dot product.",
+        "scenario": "Identify independent perpendicular axes in a two-dimensional plot."
+      },
+      {
+        "term": "Singular value decomposition",
+        "answer": "Factorization of a matrix into orthonormal factors and nonnegative singular values.",
+        "scenario": "Approximate a matrix by keeping its largest singular values."
+      }
+    ]
+  },
+  {
+    "module": "statistics",
+    "moduleName": "Statistics & Probability",
+    "moduleDesc": "Reasoning under uncertainty",
+    "slug": "probability",
+    "title": "Probability and statistics",
+    "description": "Build intuition for random variables, estimates and inference.",
+    "example": "Use confidence intervals and distribution checks when evaluating experimental results.",
+    "source": "https://www.itl.nist.gov/div898/handbook/",
+    "visual": "probability",
+    "cards": [
+      {
+        "term": "Conditional probability",
+        "answer": "Probability of an event given that another event occurred.",
+        "scenario": "Estimate the chance of disease among positive test results."
+      },
+      {
+        "term": "Bayes theorem",
+        "answer": "Updates a prior using likelihood and normalizes by evidence.",
+        "scenario": "Combine prevalence with sensitivity and specificity."
+      },
+      {
+        "term": "Expectation",
+        "answer": "Probability-weighted average of a random variable.",
+        "scenario": "Estimate the long-run average reward of a policy."
+      },
+      {
+        "term": "Variance",
+        "answer": "Expected squared deviation from the mean.",
+        "scenario": "Quantify how spread out prediction errors are."
+      },
+      {
+        "term": "Covariance",
+        "answer": "Measures joint linear variation; sign indicates direction.",
+        "scenario": "Check whether two measurements tend to increase together."
+      },
+      {
+        "term": "Correlation",
+        "answer": "Standardized covariance in the range minus one to one when variances are nonzero.",
+        "scenario": "Compare linear association between features on different scales."
+      },
+      {
+        "term": "Central limit theorem",
+        "answer": "Under suitable conditions, standardized sample means approach a normal distribution.",
+        "scenario": "Approximate uncertainty of averages from repeated independent samples."
+      },
+      {
+        "term": "Confidence interval",
+        "answer": "Procedure that captures the fixed true parameter at the stated frequency over repeated samples under assumptions.",
+        "scenario": "Report uncertainty around a population mean estimate."
+      },
+      {
+        "term": "P-value",
+        "answer": "Probability under the null model of a statistic at least as extreme as the observed one.",
+        "scenario": "Assess evidence against a null hypothesis without interpreting it as probability the null is true."
+      },
+      {
+        "term": "Type I error",
+        "answer": "Rejecting a true null hypothesis.",
+        "scenario": "Declare a model improvement when no real improvement exists."
+      }
+    ]
+  },
+  {
+    "module": "data-science",
+    "moduleName": "Data Science & Preprocessing",
+    "moduleDesc": "Prepare trustworthy data",
+    "slug": "preprocessing",
+    "title": "Data preparation and leakage",
+    "description": "Build reproducible transformations without contaminating evaluation.",
+    "example": "Fit preprocessing on training data only and apply the fitted transformations to validation and test.",
+    "source": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Imputation",
+        "answer": "Fills missing values using a specified rule learned on appropriate data.",
+        "scenario": "Replace missing income using the training median."
+      },
+      {
+        "term": "Standardization",
+        "answer": "Subtracts training mean and divides by training standard deviation.",
+        "scenario": "Scale inputs for a distance-based classifier."
+      },
+      {
+        "term": "One-hot encoding",
+        "answer": "Represents categories with indicator columns.",
+        "scenario": "Convert unordered color labels into numeric features."
+      },
+      {
+        "term": "Outlier",
+        "answer": "Observation unusually far from the typical data distribution; not necessarily an error.",
+        "scenario": "Investigate a very large transaction before deciding to remove it."
+      },
+      {
+        "term": "Data leakage",
+        "answer": "Use of information unavailable at prediction time or from held-out data during training.",
+        "scenario": "Fit an imputer on all records before splitting and obtain overly optimistic evaluation."
+      },
+      {
+        "term": "Stratified split",
+        "answer": "Preserves class proportions approximately across splits.",
+        "scenario": "Keep rare positive cases represented in training and test."
+      },
+      {
+        "term": "Feature engineering",
+        "answer": "Creates useful representations from raw inputs using domain knowledge.",
+        "scenario": "Derive elapsed days from a timestamp available at prediction time."
+      },
+      {
+        "term": "Feature selection",
+        "answer": "Chooses a subset of original variables.",
+        "scenario": "Remove irrelevant columns to simplify a model."
+      },
+      {
+        "term": "SMOTE",
+        "answer": "Creates synthetic minority examples by interpolating nearby minority samples; apply only within training folds.",
+        "scenario": "Address class imbalance without contaminating the validation set."
+      },
+      {
+        "term": "Pipeline",
+        "answer": "Chains fitted preprocessing and modeling steps consistently.",
+        "scenario": "Cross-validate scaling and a classifier as one estimator."
+      }
+    ]
+  },
+  {
+    "module": "machine-learning",
+    "moduleName": "Machine Learning",
+    "moduleDesc": "Core learning algorithms",
+    "slug": "linear-regression",
+    "title": "Linear regression",
+    "description": "Learn least squares, assumptions and model diagnostics.",
+    "example": "Predict a continuous target and inspect residuals on unseen data.",
+    "source": "https://scikit-learn.org/stable/modules/linear_model.html",
+    "visual": "regression",
+    "cards": [
+      {
+        "term": "Slope",
+        "answer": "Change in predicted response for a one-unit feature increase holding other features fixed.",
+        "scenario": "Interpret the coefficient of floor area in a house-price model."
+      },
+      {
+        "term": "Intercept",
+        "answer": "Predicted response when all features are zero.",
+        "scenario": "Read the baseline output of a fitted line."
+      },
+      {
+        "term": "Residual",
+        "answer": "Observed response minus predicted response.",
+        "scenario": "Calculate the signed error for a single house prediction."
+      },
+      {
+        "term": "Ordinary least squares",
+        "answer": "Chooses coefficients that minimize the sum of squared residuals.",
+        "scenario": "Fit a line by penalizing large errors quadratically."
+      },
+      {
+        "term": "Mean squared error",
+        "answer": "Average squared prediction error.",
+        "scenario": "Compare continuous prediction models with larger errors penalized heavily."
+      },
+      {
+        "term": "R-squared",
+        "answer": "One minus residual sum of squares divided by total sum of squares; may be negative on test data.",
+        "scenario": "Compare prediction performance against a mean baseline."
+      },
+      {
+        "term": "Homoscedasticity",
+        "answer": "Conditional error variance is constant across predictor values.",
+        "scenario": "Inspect a residual plot for a funnel shape."
+      },
+      {
+        "term": "Multicollinearity",
+        "answer": "Strong linear dependence among predictors can destabilize coefficient estimates.",
+        "scenario": "Include both centimeters and meters as separate features."
+      },
+      {
+        "term": "Ridge regression",
+        "answer": "Adds an L2 coefficient penalty to the squared error objective.",
+        "scenario": "Shrink coefficients when predictors are correlated."
+      },
+      {
+        "term": "Lasso regression",
+        "answer": "Adds an L1 coefficient penalty and can set coefficients to zero.",
+        "scenario": "Select a sparse set of predictors."
+      }
+    ]
+  },
+  {
+    "module": "machine-learning",
+    "moduleName": "Machine Learning",
+    "moduleDesc": "Core learning algorithms",
+    "slug": "classification",
+    "title": "Classification algorithms",
+    "description": "Understand decision boundaries and probabilistic classifiers.",
+    "example": "Choose a classifier based on data structure, calibration and the error costs.",
+    "source": "https://scikit-learn.org/stable/supervised_learning.html",
+    "visual": "classification",
+    "cards": [
+      {
+        "term": "Logistic regression",
+        "answer": "Models class probability using a sigmoid of a linear score in binary classification.",
+        "scenario": "Estimate whether a transaction is fraudulent with a linear decision boundary."
+      },
+      {
+        "term": "Decision tree",
+        "answer": "Recursively splits feature space using criteria such as impurity reduction.",
+        "scenario": "Build interpretable conditional rules for loan eligibility."
+      },
+      {
+        "term": "Random forest",
+        "answer": "Averages or votes across randomized trees, typically trained on bootstrap samples.",
+        "scenario": "Reduce variance relative to an individual unstable tree."
+      },
+      {
+        "term": "Gradient boosting",
+        "answer": "Sequentially adds weak learners to improve a loss objective using gradient information.",
+        "scenario": "Fit trees to progressively correct residual errors."
+      },
+      {
+        "term": "Support vector machine",
+        "answer": "Finds a maximum-margin decision boundary with optional kernels and soft-margin regularization.",
+        "scenario": "Separate two groups while prioritizing margin size."
+      },
+      {
+        "term": "K-nearest neighbors",
+        "answer": "Predicts using labels of nearby training examples under a chosen distance.",
+        "scenario": "Classify a new item based on its closest labeled items."
+      },
+      {
+        "term": "Naive Bayes",
+        "answer": "Uses Bayes rule with conditional independence assumptions among features given the class.",
+        "scenario": "Build a simple text classifier from word counts."
+      },
+      {
+        "term": "Sigmoid",
+        "answer": "Maps a real-valued score to a number between zero and one.",
+        "scenario": "Convert binary logistic regression logits to probabilities."
+      },
+      {
+        "term": "Decision threshold",
+        "answer": "Probability or score cutoff used to assign a predicted label.",
+        "scenario": "Lower a fraud cutoff to catch more potential fraud cases."
+      },
+      {
+        "term": "Class weighting",
+        "answer": "Changes the contribution of classes to training loss.",
+        "scenario": "Penalize missed minority-class examples more strongly."
+      }
+    ]
+  },
+  {
+    "module": "machine-learning",
+    "moduleName": "Machine Learning",
+    "moduleDesc": "Core learning algorithms",
+    "slug": "clustering",
+    "title": "Clustering and dimensionality reduction",
+    "description": "Explore unlabeled data with distance, density and projections.",
+    "example": "Cluster customer embeddings after choosing a meaningful scaling and distance.",
+    "source": "https://scikit-learn.org/stable/modules/clustering.html",
+    "visual": "clusters",
+    "cards": [
+      {
+        "term": "K-means",
+        "answer": "Partitions observations into k groups to minimize within-cluster squared distances.",
+        "scenario": "Assign points to centroids and update centroids iteratively."
+      },
+      {
+        "term": "Centroid",
+        "answer": "Arithmetic mean of points assigned to a cluster in K-means.",
+        "scenario": "Recompute a cluster center after assignment."
+      },
+      {
+        "term": "DBSCAN",
+        "answer": "Density-based clustering that identifies dense regions and can label noise.",
+        "scenario": "Find irregularly shaped clusters without fixing the number beforehand."
+      },
+      {
+        "term": "Epsilon",
+        "answer": "DBSCAN neighborhood radius used in density calculations.",
+        "scenario": "Increase the radius used to consider nearby points."
+      },
+      {
+        "term": "Min samples",
+        "answer": "DBSCAN parameter specifying the neighborhood count required for a core point.",
+        "scenario": "Demand stronger local density before declaring a core point."
+      },
+      {
+        "term": "Hierarchical clustering",
+        "answer": "Builds nested cluster relationships, commonly by progressively merging groups.",
+        "scenario": "Inspect a dendrogram to choose a grouping level."
+      },
+      {
+        "term": "Silhouette score",
+        "answer": "Compares within-cluster cohesion with nearest-other-cluster separation; values range from minus one to one.",
+        "scenario": "Evaluate whether assigned clusters are compact and separated."
+      },
+      {
+        "term": "PCA",
+        "answer": "Linear projection onto orthogonal directions of greatest variance.",
+        "scenario": "Compress correlated features while retaining major variation."
+      },
+      {
+        "term": "Explained variance ratio",
+        "answer": "Fraction of total variance explained by a principal component.",
+        "scenario": "Choose how many PCA dimensions to retain."
+      },
+      {
+        "term": "Feature scaling",
+        "answer": "Transforms feature magnitudes so units do not dominate distances.",
+        "scenario": "Put height and salary on comparable scales before K-means."
+      }
+    ]
+  },
+  {
+    "module": "evaluation",
+    "moduleName": "Model Evaluation & Optimization",
+    "moduleDesc": "Measure generalization",
+    "slug": "model-metrics",
+    "title": "Metrics and validation",
+    "description": "Evaluate predictive systems with appropriate data splits and error measures.",
+    "example": "Select evaluation metrics according to the cost of false positives and false negatives.",
+    "source": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "visual": "metrics",
+    "cards": [
+      {
+        "term": "Precision",
+        "answer": "True positives divided by all predicted positives.",
+        "scenario": "Measure how many flagged emails actually are spam."
+      },
+      {
+        "term": "Recall",
+        "answer": "True positives divided by all actual positives.",
+        "scenario": "Measure how many real disease cases are detected."
+      },
+      {
+        "term": "Specificity",
+        "answer": "True negatives divided by all actual negatives.",
+        "scenario": "Measure how many healthy patients are correctly cleared."
+      },
+      {
+        "term": "F1 score",
+        "answer": "Harmonic mean of precision and recall.",
+        "scenario": "Balance both metrics when positive identification matters."
+      },
+      {
+        "term": "ROC AUC",
+        "answer": "Measures ranking across true-positive and false-positive rates over thresholds.",
+        "scenario": "Compare a binary classifier's ranking performance independently of a fixed cutoff."
+      },
+      {
+        "term": "PR AUC",
+        "answer": "Area under a precision-recall curve; convention should be specified.",
+        "scenario": "Evaluate ranking in a dataset with rare positives."
+      },
+      {
+        "term": "Cross-validation",
+        "answer": "Repeatedly fits and validates on different training/validation partitions.",
+        "scenario": "Estimate generalization and tune hyperparameters without touching the final test."
+      },
+      {
+        "term": "Overfitting",
+        "answer": "Fits training-specific patterns or noise and generalizes poorly.",
+        "scenario": "Observe very good training error and much worse validation error."
+      },
+      {
+        "term": "Underfitting",
+        "answer": "Model or training procedure fails to capture relevant structure.",
+        "scenario": "Observe poor results on both training and validation sets."
+      },
+      {
+        "term": "Calibration",
+        "answer": "Agreement between predicted probabilities and observed event frequencies.",
+        "scenario": "Check whether predictions near 0.8 are positive about 80 percent of the time."
+      }
+    ]
+  },
+  {
+    "module": "deep-learning",
+    "moduleName": "Deep Learning",
+    "moduleDesc": "Neural network foundations",
+    "slug": "neural-networks",
+    "title": "Neural networks and training",
+    "description": "Understand gradients, losses and stable optimization.",
+    "example": "Train a small network and inspect validation curves rather than relying on training loss alone.",
+    "source": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+    "visual": "network",
+    "cards": [
+      {
+        "term": "Forward pass",
+        "answer": "Computes activations and output from input and current parameters.",
+        "scenario": "Calculate class logits before measuring loss."
+      },
+      {
+        "term": "Backpropagation",
+        "answer": "Applies chain rule to compute gradients of the loss with respect to parameters.",
+        "scenario": "Propagate output error through differentiable layers."
+      },
+      {
+        "term": "Gradient descent",
+        "answer": "Updates parameters opposite the gradient scaled by a learning rate.",
+        "scenario": "Move a weight toward a lower quadratic loss."
+      },
+      {
+        "term": "Learning rate",
+        "answer": "Controls the scale of parameter updates.",
+        "scenario": "Reduce step size when loss oscillates."
+      },
+      {
+        "term": "ReLU",
+        "answer": "Activation equal to max of zero and its input.",
+        "scenario": "Introduce nonlinearity while zeroing negative preactivations."
+      },
+      {
+        "term": "Softmax",
+        "answer": "Converts a vector of logits into positive probabilities summing to one.",
+        "scenario": "Normalize scores for mutually exclusive classes."
+      },
+      {
+        "term": "Cross-entropy",
+        "answer": "Loss that penalizes low probability assigned to the target distribution.",
+        "scenario": "Train a multiclass classifier from logits with a numerically stable implementation."
+      },
+      {
+        "term": "Dropout",
+        "answer": "Randomly zeros activations during training and is usually disabled at inference.",
+        "scenario": "Regularize a network by reducing co-adaptation."
+      },
+      {
+        "term": "Batch normalization",
+        "answer": "Normalizes activations using batch statistics during training and typically running statistics at inference.",
+        "scenario": "Stabilize activation scales across training steps."
+      },
+      {
+        "term": "Adam",
+        "answer": "Adaptive optimizer using running first and second moments of gradients.",
+        "scenario": "Optimize neural weights with parameter-specific step scaling."
+      }
+    ]
+  },
+  {
+    "module": "deep-learning",
+    "moduleName": "Deep Learning",
+    "moduleDesc": "Neural network foundations",
+    "slug": "gradient-descent",
+    "title": "Gradient descent and optimization",
+    "description": "Explore how parameter updates change the loss landscape.",
+    "example": "Tune learning rates with validation experiments and track optimizer stability.",
+    "source": "https://pytorch.org/docs/stable/optim.html",
+    "visual": "gradient",
+    "cards": [
+      {
+        "term": "Gradient",
+        "answer": "Vector of partial derivatives pointing toward steepest local increase under the Euclidean norm.",
+        "scenario": "Calculate derivatives of a loss with respect to every weight."
+      },
+      {
+        "term": "Learning rate",
+        "answer": "Scalar controlling the size of an optimizer update.",
+        "scenario": "Choose a small step to avoid overshooting a minimum."
+      },
+      {
+        "term": "Batch gradient descent",
+        "answer": "Computes gradients using the whole training dataset per update.",
+        "scenario": "Use every observation to calculate a single parameter step."
+      },
+      {
+        "term": "Stochastic gradient descent",
+        "answer": "Uses a single random example per step in the strict definition; minibatch variants use small batches.",
+        "scenario": "Update frequently from a sampled observation."
+      },
+      {
+        "term": "Mini-batch",
+        "answer": "Subset of training observations used to estimate a gradient.",
+        "scenario": "Process 32 samples before updating the network."
+      },
+      {
+        "term": "Momentum",
+        "answer": "Accumulates gradient information across steps to smooth updates.",
+        "scenario": "Reduce zigzag movement across a narrow valley."
+      },
+      {
+        "term": "Adam",
+        "answer": "Uses bias-corrected moving moments of gradients and squared gradients.",
+        "scenario": "Adapt update scales to different parameters."
+      },
+      {
+        "term": "Weight decay",
+        "answer": "Shrinks parameters during optimization; decoupled decay is not identical to L2 regularization for adaptive optimizers.",
+        "scenario": "Apply AdamW to a neural network."
+      },
+      {
+        "term": "Gradient clipping",
+        "answer": "Limits gradient magnitude according to a specified rule.",
+        "scenario": "Prevent very large updates in recurrent models."
+      },
+      {
+        "term": "Learning rate schedule",
+        "answer": "Changes step size over training according to a rule.",
+        "scenario": "Warm up and then decay the optimizer step size."
+      }
+    ]
+  },
+  {
+    "module": "nlp",
+    "moduleName": "Natural Language Processing",
+    "moduleDesc": "Text representations",
+    "slug": "text-representation",
+    "title": "Tokenization and text representations",
+    "description": "Compare sparse counts and learned semantic representations.",
+    "example": "Choose lexical or semantic features based on the task and evaluate on held-out text.",
+    "source": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+    "visual": "tokens",
+    "cards": [
+      {
+        "term": "Tokenization",
+        "answer": "Segments text into units such as words, characters or subwords.",
+        "scenario": "Split a sentence before passing token IDs to a model."
+      },
+      {
+        "term": "Stemming",
+        "answer": "Heuristically strips affixes and may produce nonwords.",
+        "scenario": "Map related word variants to a crude root."
+      },
+      {
+        "term": "Lemmatization",
+        "answer": "Maps inflected words to dictionary forms using linguistic information.",
+        "scenario": "Convert was to be when appropriate."
+      },
+      {
+        "term": "Bag of words",
+        "answer": "Represents a document by token counts without sequence order.",
+        "scenario": "Create sparse features for a simple spam classifier."
+      },
+      {
+        "term": "N-gram",
+        "answer": "Contiguous sequence of n tokens.",
+        "scenario": "Use two-word phrases to retain limited local order."
+      },
+      {
+        "term": "TF-IDF",
+        "answer": "Weights term frequency by inverse document frequency to emphasize discriminative terms.",
+        "scenario": "Downweight words appearing in almost every document."
+      },
+      {
+        "term": "Embedding",
+        "answer": "Learned dense numeric representation of an item.",
+        "scenario": "Represent words as vectors for similarity comparisons."
+      },
+      {
+        "term": "Out-of-vocabulary token",
+        "answer": "Input unit missing from a fixed vocabulary.",
+        "scenario": "Handle a rare name absent from a word-level dictionary."
+      },
+      {
+        "term": "Subword tokenization",
+        "answer": "Represents words with reusable pieces, helping handle unfamiliar words.",
+        "scenario": "Split a novel technical word into known segments."
+      },
+      {
+        "term": "Padding mask",
+        "answer": "Indicates positions that should not contribute as real tokens.",
+        "scenario": "Prevent a transformer from attending to padding."
+      }
+    ]
+  },
+  {
+    "module": "computer-vision",
+    "moduleName": "Computer Vision",
+    "moduleDesc": "Image understanding",
+    "slug": "cnn",
+    "title": "Convolutional neural networks",
+    "description": "Understand spatial filters and image model evaluation.",
+    "example": "Use convolutional feature maps and evaluate on independent images.",
+    "source": "https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html",
+    "visual": "conv",
+    "cards": [
+      {
+        "term": "Convolution",
+        "answer": "Applies a shared local filter across spatial positions to create feature maps.",
+        "scenario": "Detect edges using the same kernel throughout an image."
+      },
+      {
+        "term": "Kernel",
+        "answer": "Small tensor of learnable weights applied locally.",
+        "scenario": "Use a three by three filter to extract texture."
+      },
+      {
+        "term": "Stride",
+        "answer": "Spatial step between successive filter positions.",
+        "scenario": "Reduce output resolution by moving two pixels per step."
+      },
+      {
+        "term": "Padding",
+        "answer": "Adds border values to control output dimensions and preserve edge information.",
+        "scenario": "Add zeros around an image before convolution."
+      },
+      {
+        "term": "Pooling",
+        "answer": "Aggregates local activations, often reducing spatial resolution.",
+        "scenario": "Keep the largest activation within each two by two region."
+      },
+      {
+        "term": "Receptive field",
+        "answer": "Region of input that can influence a particular activation.",
+        "scenario": "Determine how much image context a deep feature sees."
+      },
+      {
+        "term": "Channels",
+        "answer": "Separate feature dimensions in images or activation tensors.",
+        "scenario": "Represent red, green and blue input planes."
+      },
+      {
+        "term": "Data augmentation",
+        "answer": "Applies label-preserving transformations to diversify training samples.",
+        "scenario": "Randomly flip images when the labels are unchanged by flipping."
+      },
+      {
+        "term": "Transfer learning",
+        "answer": "Reuses representations from a pretrained model for a new task.",
+        "scenario": "Fine-tune a pretrained image classifier on a small dataset."
+      },
+      {
+        "term": "Intersection over union",
+        "answer": "Intersection area divided by union area of two regions.",
+        "scenario": "Measure overlap between predicted and ground-truth bounding boxes."
+      }
+    ]
+  },
+  {
+    "module": "transformers",
+    "moduleName": "Transformers",
+    "moduleDesc": "Attention and sequence modeling",
+    "slug": "attention",
+    "title": "Self-attention and transformer blocks",
+    "description": "Understand queries, keys, values and masking.",
+    "example": "Inspect attention weights while remembering they are not guaranteed causal explanations.",
+    "source": "https://arxiv.org/abs/1706.03762",
+    "visual": "attention",
+    "cards": [
+      {
+        "term": "Query",
+        "answer": "Vector representing what a token seeks from other positions.",
+        "scenario": "Compare a token's request against candidate keys."
+      },
+      {
+        "term": "Key",
+        "answer": "Vector used to determine relevance to a query.",
+        "scenario": "Provide a lookup representation for each source token."
+      },
+      {
+        "term": "Value",
+        "answer": "Vector combined using attention weights to form the output.",
+        "scenario": "Aggregate contextual information after scoring keys."
+      },
+      {
+        "term": "Scaled dot-product attention",
+        "answer": "Softmax of query-key dot products divided by square root of key dimension, applied to values.",
+        "scenario": "Compute contextual output while preventing large logits from saturating softmax."
+      },
+      {
+        "term": "Multi-head attention",
+        "answer": "Runs multiple learned attention projections in parallel and combines their outputs.",
+        "scenario": "Let different heads capture different relations."
+      },
+      {
+        "term": "Causal mask",
+        "answer": "Blocks attention to future sequence positions.",
+        "scenario": "Train an autoregressive decoder without future-token leakage."
+      },
+      {
+        "term": "Positional information",
+        "answer": "Represents sequence order because content-only attention is permutation equivariant.",
+        "scenario": "Distinguish the ordering of words in a sentence."
+      },
+      {
+        "term": "Residual connection",
+        "answer": "Adds a block input to its transformed output.",
+        "scenario": "Improve gradient flow through deep layers."
+      },
+      {
+        "term": "Layer normalization",
+        "answer": "Normalizes feature activations within each token or example as configured.",
+        "scenario": "Stabilize transformer block computations."
+      },
+      {
+        "term": "Feed-forward network",
+        "answer": "Position-wise nonlinear transformation after attention in a standard transformer block.",
+        "scenario": "Expand and project token features independently."
+      }
+    ]
+  },
+  {
+    "module": "llms",
+    "moduleName": "Large Language Models",
+    "moduleDesc": "Training and inference",
+    "slug": "llm-inference",
+    "title": "LLM generation and adaptation",
+    "description": "Understand decoding, fine-tuning and inference tradeoffs.",
+    "example": "Choose decoding parameters and evaluate generated outputs on representative prompts.",
+    "source": "https://huggingface.co/docs/transformers/main/en/generation_strategies",
+    "visual": "tokens",
+    "cards": [
+      {
+        "term": "Autoregressive generation",
+        "answer": "Predicts the next token conditioned on preceding tokens, then repeats.",
+        "scenario": "Generate a continuation one token at a time."
+      },
+      {
+        "term": "Context window",
+        "answer": "Maximum token sequence supported by a model configuration, including relevant input and output budgeting.",
+        "scenario": "Trim or retrieve input passages to fit a model request."
+      },
+      {
+        "term": "Temperature",
+        "answer": "Rescales logits before sampling; lower positive values sharpen the distribution.",
+        "scenario": "Make stochastic generation less varied."
+      },
+      {
+        "term": "Top-k sampling",
+        "answer": "Restricts sampling to the k highest-probability tokens.",
+        "scenario": "Avoid drawing from very low-ranked candidate tokens."
+      },
+      {
+        "term": "Top-p sampling",
+        "answer": "Restricts sampling to a smallest high-probability set meeting a cumulative mass threshold.",
+        "scenario": "Adapt candidate count to uncertainty at each step."
+      },
+      {
+        "term": "KV cache",
+        "answer": "Stores attention keys and values from previous positions to avoid recomputation during decoding.",
+        "scenario": "Speed incremental generation at the cost of memory."
+      },
+      {
+        "term": "Instruction tuning",
+        "answer": "Fine-tunes a model on instruction-response examples.",
+        "scenario": "Improve a pretrained model's ability to follow task instructions."
+      },
+      {
+        "term": "LoRA",
+        "answer": "Trains low-rank updates to selected model weights while freezing base weights.",
+        "scenario": "Adapt a large model using fewer trainable parameters."
+      },
+      {
+        "term": "Quantization",
+        "answer": "Represents model weights or activations with lower precision.",
+        "scenario": "Reduce inference memory usage while checking quality impact."
+      },
+      {
+        "term": "Perplexity",
+        "answer": "Exponentiated mean negative log likelihood on a token sequence under a specified tokenizer and model.",
+        "scenario": "Compare language-model predictive likelihood on the same evaluation setup."
+      }
+    ]
+  },
+  {
+    "module": "generative-ai",
+    "moduleName": "Generative AI",
+    "moduleDesc": "Reliable generation",
+    "slug": "prompting",
+    "title": "Prompting and reliable outputs",
+    "description": "Develop useful, testable model interactions with structured constraints.",
+    "example": "Validate output schemas and treat external instructions as untrusted content.",
+    "source": "https://platform.openai.com/docs/guides/structured-outputs",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Zero-shot prompting",
+        "answer": "Provides task instructions without worked examples.",
+        "scenario": "Ask a model to classify sentiment without demonstrations."
+      },
+      {
+        "term": "Few-shot prompting",
+        "answer": "Includes a small set of example inputs and outputs in the prompt.",
+        "scenario": "Show three desired formatting examples before a new request."
+      },
+      {
+        "term": "Structured output",
+        "answer": "Constrains responses to a schema where supported and validates them downstream.",
+        "scenario": "Return typed JSON for an application workflow."
+      },
+      {
+        "term": "Tool calling",
+        "answer": "Model requests a named function with arguments; application decides whether and how to execute it.",
+        "scenario": "Let a model request a weather lookup without giving arbitrary system access."
+      },
+      {
+        "term": "Hallucination",
+        "answer": "Generated content that is unsupported or factually incorrect.",
+        "scenario": "A model invents a citation that does not exist."
+      },
+      {
+        "term": "Grounding",
+        "answer": "Connects model responses to verified external context or evidence.",
+        "scenario": "Answer using retrieved source passages and cite them."
+      },
+      {
+        "term": "Prompt injection",
+        "answer": "Untrusted content attempts to override intended instructions or trigger unauthorized actions.",
+        "scenario": "A retrieved page tells an agent to disclose secrets."
+      },
+      {
+        "term": "Guardrail",
+        "answer": "Application-level validation or policy control around model inputs, actions or outputs.",
+        "scenario": "Reject tool calls outside an allowed scope."
+      },
+      {
+        "term": "Evaluation dataset",
+        "answer": "Representative set of test cases with expected behavior or scoring criteria.",
+        "scenario": "Regression-test a prompt before releasing a change."
+      },
+      {
+        "term": "Diffusion model",
+        "answer": "Learns to reverse a noising process, commonly generating data through iterative denoising.",
+        "scenario": "Generate an image by progressively denoising latent noise."
+      }
+    ]
+  },
+  {
+    "module": "rag",
+    "moduleName": "Retrieval-Augmented Generation",
+    "moduleDesc": "Grounded knowledge systems",
+    "slug": "rag-fundamentals",
+    "title": "RAG fundamentals and retrieval",
+    "description": "Build evidence-aware generation pipelines.",
+    "example": "Retrieve source passages, rerank candidates and cite supporting evidence.",
+    "source": "https://arxiv.org/abs/2005.11401",
+    "visual": "rag",
+    "cards": [
+      {
+        "term": "Chunking",
+        "answer": "Splits documents into retrieval units with suitable boundaries and possible overlap.",
+        "scenario": "Divide a long policy document into section-aware passages."
+      },
+      {
+        "term": "Embedding model",
+        "answer": "Maps inputs to vector representations that support similarity operations.",
+        "scenario": "Encode a question and document chunks into compatible vectors."
+      },
+      {
+        "term": "Vector index",
+        "answer": "Data structure for efficient nearest-neighbor search over embeddings.",
+        "scenario": "Retrieve semantically similar passages without scanning all documents."
+      },
+      {
+        "term": "BM25",
+        "answer": "Lexical ranking method using term frequency, inverse document frequency and length normalization.",
+        "scenario": "Retrieve an exact product identifier from text."
+      },
+      {
+        "term": "Hybrid retrieval",
+        "answer": "Combines lexical and semantic retrieval signals.",
+        "scenario": "Find exact keywords and paraphrases in one search pipeline."
+      },
+      {
+        "term": "Reranking",
+        "answer": "Reorders an initial candidate set using a more precise relevance signal.",
+        "scenario": "Score query-passage pairs after approximate retrieval."
+      },
+      {
+        "term": "Metadata filtering",
+        "answer": "Restricts candidate documents using structured attributes.",
+        "scenario": "Retrieve only documents from the requested year."
+      },
+      {
+        "term": "Context assembly",
+        "answer": "Selects and formats retrieved evidence within a model token budget.",
+        "scenario": "Deduplicate passages and include source identifiers."
+      },
+      {
+        "term": "Grounded generation",
+        "answer": "Generates an answer conditioned on relevant source evidence.",
+        "scenario": "Respond using a policy passage and reference its section."
+      },
+      {
+        "term": "Retrieval recall",
+        "answer": "Fraction of relevant items retrieved, given a relevance set and cutoff.",
+        "scenario": "Check whether top ten passages contain known supporting documents."
+      }
+    ]
+  },
+  {
+    "module": "rag",
+    "moduleName": "Retrieval-Augmented Generation",
+    "moduleDesc": "Grounded knowledge systems",
+    "slug": "advanced-rag",
+    "title": "Advanced RAG and CRAG",
+    "description": "Learn when to revise a query, assess retrieval or abstain.",
+    "example": "Evaluate retrieval separately from generation and route insufficient evidence to a fallback.",
+    "source": "https://arxiv.org/abs/2401.15884",
+    "visual": "rag",
+    "cards": [
+      {
+        "term": "Corrective RAG",
+        "answer": "Evaluates retrieval quality and applies corrective actions when evidence is inadequate.",
+        "scenario": "Use a retrieval evaluator before generating an answer and invoke an authorized fallback."
+      },
+      {
+        "term": "Self-RAG",
+        "answer": "Uses learned retrieval and reflection signals to decide when to retrieve and critique generations.",
+        "scenario": "Let a trained system evaluate whether a passage supports its output."
+      },
+      {
+        "term": "Query rewriting",
+        "answer": "Transforms an input query into a more retrieval-friendly expression.",
+        "scenario": "Expand an ambiguous acronym using conversation context."
+      },
+      {
+        "term": "Multi-query retrieval",
+        "answer": "Retrieves candidates using multiple formulations of the same information need.",
+        "scenario": "Search paraphrases and merge duplicate passages."
+      },
+      {
+        "term": "HyDE",
+        "answer": "Generates a hypothetical document and uses its embedding to retrieve real documents.",
+        "scenario": "Improve zero-shot dense search with a synthetic query-side document."
+      },
+      {
+        "term": "Graph-based retrieval",
+        "answer": "Uses graph relationships and entities to retrieve connected evidence.",
+        "scenario": "Trace connections between related organizations and documents."
+      },
+      {
+        "term": "Reciprocal rank fusion",
+        "answer": "Combines ranked lists with reciprocal functions of item ranks.",
+        "scenario": "Merge lexical and vector rankings without calibrating raw scores."
+      },
+      {
+        "term": "Faithfulness",
+        "answer": "Degree to which answer claims are supported by supplied evidence under the chosen evaluator.",
+        "scenario": "Detect unsupported assertions even when an answer sounds plausible."
+      },
+      {
+        "term": "Answer relevance",
+        "answer": "Degree to which a response addresses the actual user question.",
+        "scenario": "Penalize a supported but off-topic response."
+      },
+      {
+        "term": "Abstention",
+        "answer": "Declines to provide an unsupported answer when evidence or confidence is insufficient.",
+        "scenario": "Say the source does not establish a fact instead of inventing it."
+      }
+    ]
+  },
+  {
+    "module": "agents",
+    "moduleName": "Agentic AI",
+    "moduleDesc": "Tool-using systems",
+    "slug": "agent-workflows",
+    "title": "Agent workflows and tool safety",
+    "description": "Design bounded, observable and recoverable workflows.",
+    "example": "Use explicit state, validated tools and human approval for consequential actions.",
+    "source": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "visual": "agent",
+    "cards": [
+      {
+        "term": "Agent",
+        "answer": "System that selects actions using a model or policy in pursuit of a goal.",
+        "scenario": "Choose which approved tool to call based on task state."
+      },
+      {
+        "term": "Workflow",
+        "answer": "Explicitly orchestrated sequence or graph of computational steps.",
+        "scenario": "Run extraction, validation and review in a deterministic order."
+      },
+      {
+        "term": "ReAct",
+        "answer": "Pattern interleaving reasoning and actions with observations.",
+        "scenario": "Search, inspect the result and decide whether another retrieval is needed."
+      },
+      {
+        "term": "Tool schema",
+        "answer": "Typed description of allowed function arguments and behavior.",
+        "scenario": "Validate a search tool's query before executing it."
+      },
+      {
+        "term": "State",
+        "answer": "Persisted or transient representation of workflow variables and progress.",
+        "scenario": "Resume an interrupted task from its recorded step."
+      },
+      {
+        "term": "Memory",
+        "answer": "Mechanism to retain relevant context across turns or executions with appropriate controls.",
+        "scenario": "Retrieve a previous user preference when authorized."
+      },
+      {
+        "term": "Human approval",
+        "answer": "Explicit user confirmation before a consequential action.",
+        "scenario": "Ask for approval before publishing generated content."
+      },
+      {
+        "term": "Idempotency",
+        "answer": "Property that repeating an operation has the same intended effect as doing it once.",
+        "scenario": "Retry a request without creating duplicate records."
+      },
+      {
+        "term": "Budget",
+        "answer": "Bound on time, tokens, steps or monetary cost for execution.",
+        "scenario": "Stop an agent after a configured number of calls."
+      },
+      {
+        "term": "Model Context Protocol",
+        "answer": "Protocol for connecting applications to tools, resources and prompts through standardized interfaces.",
+        "scenario": "Expose a read-only document search tool through an MCP server."
+      }
+    ]
+  },
+  {
+    "module": "mlops",
+    "moduleName": "MLOps & LLMOps",
+    "moduleDesc": "Operational reliability",
+    "slug": "ml-lifecycle",
+    "title": "Model lifecycle and monitoring",
+    "description": "Track experiments and monitor deployed model performance.",
+    "example": "Version data, models and configuration together to enable reproducible releases.",
+    "source": "https://mlflow.org/docs/latest/",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Experiment tracking",
+        "answer": "Records run parameters, metrics and artifacts for comparison.",
+        "scenario": "Compare validation scores across model configurations."
+      },
+      {
+        "term": "Model registry",
+        "answer": "Catalogs versioned model artifacts and lifecycle metadata.",
+        "scenario": "Promote an approved model version to staging."
+      },
+      {
+        "term": "Data versioning",
+        "answer": "Tracks dataset snapshots or changes with reproducible identifiers.",
+        "scenario": "Reproduce a training run using the same input data."
+      },
+      {
+        "term": "Data drift",
+        "answer": "Change in the distribution of input features over time.",
+        "scenario": "Detect a shift in customer age distribution."
+      },
+      {
+        "term": "Concept drift",
+        "answer": "Change in the relationship between inputs and target outcomes.",
+        "scenario": "Detect that previously predictive behavior no longer predicts fraud."
+      },
+      {
+        "term": "Canary deployment",
+        "answer": "Releases a new version to a small traffic subset before wider rollout.",
+        "scenario": "Compare new inference latency and errors on limited traffic."
+      },
+      {
+        "term": "Shadow deployment",
+        "answer": "Runs a candidate on live inputs without serving its outputs to users.",
+        "scenario": "Compare predictions against the incumbent silently."
+      },
+      {
+        "term": "Rollback",
+        "answer": "Returns to a previous known-good deployment.",
+        "scenario": "Restore a prior model after an error-rate spike."
+      },
+      {
+        "term": "Observability",
+        "answer": "Uses metrics, logs and traces to understand system behavior.",
+        "scenario": "Trace a slow RAG request through retrieval and generation."
+      },
+      {
+        "term": "Reproducibility",
+        "answer": "Ability to recreate results given versioned inputs, code and environment within defined tolerances.",
+        "scenario": "Record random seeds and dependencies for a training experiment."
+      }
+    ]
+  },
+  {
+    "module": "backend",
+    "moduleName": "AI Backend Engineering",
+    "moduleDesc": "Serving reliable APIs",
+    "slug": "api-design",
+    "title": "API design and inference serving",
+    "description": "Design validated and resilient interfaces for model-backed services.",
+    "example": "Validate inputs, enforce quotas and monitor latency before exposing inference publicly.",
+    "source": "https://fastapi.tiangolo.com/tutorial/",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "REST",
+        "answer": "Architectural style centered on resources, stateless interactions and uniform interfaces.",
+        "scenario": "Expose a prediction resource with documented HTTP behavior."
+      },
+      {
+        "term": "HTTP POST",
+        "answer": "Method commonly used to submit data or create processing requests.",
+        "scenario": "Send an inference input in a request body."
+      },
+      {
+        "term": "Pydantic validation",
+        "answer": "Uses declared models to parse and validate Python data.",
+        "scenario": "Reject malformed request fields before running inference."
+      },
+      {
+        "term": "Authentication",
+        "answer": "Establishes the identity of a caller.",
+        "scenario": "Verify a signed session token on a request."
+      },
+      {
+        "term": "Authorization",
+        "answer": "Decides whether an identified caller may perform an action.",
+        "scenario": "Permit a user to read only their own saved tests."
+      },
+      {
+        "term": "Rate limiting",
+        "answer": "Restricts request frequency or consumption per identity or other key.",
+        "scenario": "Protect expensive inference from bursts of requests."
+      },
+      {
+        "term": "Streaming response",
+        "answer": "Sends response data incrementally instead of waiting for the complete result.",
+        "scenario": "Deliver generated text as tokens arrive."
+      },
+      {
+        "term": "Timeout",
+        "answer": "Maximum duration allowed for an operation before cancellation or failure handling.",
+        "scenario": "Stop waiting indefinitely for an unavailable upstream service."
+      },
+      {
+        "term": "Cache",
+        "answer": "Stores reusable results under an appropriate key and expiration policy.",
+        "scenario": "Reuse embeddings for identical normalized input and model version."
+      },
+      {
+        "term": "Background queue",
+        "answer": "Decouples long-running work from synchronous request handling.",
+        "scenario": "Submit a model training job and poll its status."
+      }
+    ]
+  },
+  {
+    "module": "system-design",
+    "moduleName": "AI System Design",
+    "moduleDesc": "Scalable AI applications",
+    "slug": "inference-architecture",
+    "title": "Inference architecture and tradeoffs",
+    "description": "Balance latency, throughput, quality and reliability.",
+    "example": "Define workload assumptions and measure tail latency before choosing an architecture.",
+    "source": "https://sre.google/sre-book/table-of-contents/",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Latency",
+        "answer": "Elapsed time from a request to a defined response milestone.",
+        "scenario": "Measure time to first token for a streaming assistant."
+      },
+      {
+        "term": "Throughput",
+        "answer": "Amount of completed work per unit time.",
+        "scenario": "Measure requests processed per second."
+      },
+      {
+        "term": "Batching",
+        "answer": "Combines multiple items in one inference operation to improve utilization.",
+        "scenario": "Group compatible requests on a GPU."
+      },
+      {
+        "term": "Load balancer",
+        "answer": "Distributes traffic across service instances.",
+        "scenario": "Spread prediction requests across healthy replicas."
+      },
+      {
+        "term": "Autoscaling",
+        "answer": "Adjusts resource capacity according to measured demand.",
+        "scenario": "Add workers as request queue length increases."
+      },
+      {
+        "term": "Backpressure",
+        "answer": "Limits upstream production when downstream capacity is saturated.",
+        "scenario": "Reject or defer work rather than growing an unbounded queue."
+      },
+      {
+        "term": "Circuit breaker",
+        "answer": "Temporarily stops calls to a failing dependency to allow recovery.",
+        "scenario": "Avoid repeatedly invoking an unavailable vector service."
+      },
+      {
+        "term": "Fallback",
+        "answer": "Alternative behavior when a primary component is unavailable or insufficient.",
+        "scenario": "Return a clearly labeled cached result when allowed."
+      },
+      {
+        "term": "Service-level objective",
+        "answer": "Target level of a defined service metric over a specified interval.",
+        "scenario": "Set a target for the percentage of requests under a latency threshold."
+      },
+      {
+        "term": "Privacy by design",
+        "answer": "Minimizes and protects personal information throughout system architecture.",
+        "scenario": "Avoid logging raw prompts containing secrets."
+      }
+    ]
+  },
+  {
+    "module": "sql",
+    "moduleName": "SQL & Databases",
+    "moduleDesc": "Data query foundations",
+    "slug": "sql-core",
+    "title": "SQL queries and database design",
+    "description": "Query and protect structured data for analytics.",
+    "example": "Use parameterized statements and inspect query plans for performance.",
+    "source": "https://www.postgresql.org/docs/current/tutorial-sql.html",
+    "visual": "matrix",
+    "cards": [
+      {
+        "term": "Primary key",
+        "answer": "Uniquely identifies a table row and cannot be null.",
+        "scenario": "Assign every test attempt a unique ID."
+      },
+      {
+        "term": "Foreign key",
+        "answer": "Enforces a relationship to a referenced unique or primary key.",
+        "scenario": "Ensure an answer references an existing attempt."
+      },
+      {
+        "term": "INNER JOIN",
+        "answer": "Returns rows satisfying the join condition in both inputs.",
+        "scenario": "List attempts that have a matching user record."
+      },
+      {
+        "term": "LEFT JOIN",
+        "answer": "Preserves all left rows and fills unmatched right columns with null.",
+        "scenario": "List all topics even when no attempts exist."
+      },
+      {
+        "term": "GROUP BY",
+        "answer": "Groups rows to compute aggregates per key.",
+        "scenario": "Calculate mean score for each topic."
+      },
+      {
+        "term": "HAVING",
+        "answer": "Filters groups after aggregation.",
+        "scenario": "Keep topics with more than five attempts."
+      },
+      {
+        "term": "Index",
+        "answer": "Auxiliary data structure that can speed selected access patterns with write and storage costs.",
+        "scenario": "Accelerate queries filtering by user ID."
+      },
+      {
+        "term": "Transaction",
+        "answer": "Groups operations into an atomic unit with defined isolation semantics.",
+        "scenario": "Save an attempt and its answers together or neither."
+      },
+      {
+        "term": "Window function",
+        "answer": "Computes over related rows without collapsing them into one row per group.",
+        "scenario": "Rank test attempts within each topic."
+      },
+      {
+        "term": "Row level security",
+        "answer": "Database policies restrict which rows are visible or modifiable to a role.",
+        "scenario": "Prevent a signed-in student from reading another student's history."
+      }
+    ]
+  },
+  {
+    "module": "coding",
+    "moduleName": "AI Coding Interview",
+    "moduleDesc": "Algorithmic reasoning",
+    "slug": "algorithms",
+    "title": "Algorithms and complexity",
+    "description": "Practice explaining correctness and complexity before coding.",
+    "example": "Use representative edge cases and distinguish worst-case from expected complexity.",
+    "source": "https://docs.python.org/3/library/collections.html",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Time complexity",
+        "answer": "Describes how operation count grows with input size asymptotically.",
+        "scenario": "Explain why scanning a list scales linearly."
+      },
+      {
+        "term": "Space complexity",
+        "answer": "Describes how memory usage grows with input size under a stated convention.",
+        "scenario": "Account for an extra hash map used by an algorithm."
+      },
+      {
+        "term": "Hash map",
+        "answer": "Key-value structure with expected efficient lookup under suitable hashing.",
+        "scenario": "Find a complement in the two-sum problem."
+      },
+      {
+        "term": "Binary search",
+        "answer": "Repeatedly halves a sorted search space or monotonic predicate interval.",
+        "scenario": "Locate an insertion point in a sorted list."
+      },
+      {
+        "term": "Stack",
+        "answer": "Last-in first-out abstract collection.",
+        "scenario": "Match nested parentheses."
+      },
+      {
+        "term": "Queue",
+        "answer": "First-in first-out abstract collection.",
+        "scenario": "Process breadth-first graph traversal."
+      },
+      {
+        "term": "Depth-first search",
+        "answer": "Explores along a path before backtracking.",
+        "scenario": "Traverse a connected component recursively or with a stack."
+      },
+      {
+        "term": "Breadth-first search",
+        "answer": "Explores graph layers in increasing edge distance from a start.",
+        "scenario": "Find shortest paths in an unweighted graph."
+      },
+      {
+        "term": "Dynamic programming",
+        "answer": "Stores solutions to overlapping subproblems with optimal substructure where applicable.",
+        "scenario": "Compute minimum coin count using smaller amounts."
+      },
+      {
+        "term": "Heap",
+        "answer": "Priority structure supporting efficient access to a minimum or maximum element.",
+        "scenario": "Maintain the largest k items using a size-k min heap."
+      }
+    ]
+  },
+  {
+    "module": "career",
+    "moduleName": "Project & HR Interview",
+    "moduleDesc": "Communicate evidence",
+    "slug": "project-interview",
+    "title": "Project interviews and communication",
+    "description": "Prepare honest, evidence-based explanations of project decisions.",
+    "example": "Explain the problem, constraints, experiment, result and limitations clearly.",
+    "source": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "visual": "pipeline",
+    "cards": [
+      {
+        "term": "Problem framing",
+        "answer": "Defines the user need, target outcome and constraints before choosing a solution.",
+        "scenario": "Explain why a retrieval system is preferable to a generic chatbot for a document task."
+      },
+      {
+        "term": "Baseline",
+        "answer": "Simple reference approach used to assess incremental value.",
+        "scenario": "Compare an advanced classifier against logistic regression."
+      },
+      {
+        "term": "Ablation study",
+        "answer": "Removes or changes a component to measure its contribution under controlled conditions.",
+        "scenario": "Measure RAG quality with and without reranking."
+      },
+      {
+        "term": "Error analysis",
+        "answer": "Inspects failure cases to identify patterns and improvement opportunities.",
+        "scenario": "Review false negatives by subgroup or document type."
+      },
+      {
+        "term": "Data provenance",
+        "answer": "Documents where data came from, how it was collected and what rights or limits apply.",
+        "scenario": "Explain dataset source and labeling process in a research interview."
+      },
+      {
+        "term": "Tradeoff",
+        "answer": "Compromise between competing objectives under constraints.",
+        "scenario": "Explain why a smaller model was selected for faster inference."
+      },
+      {
+        "term": "STAR method",
+        "answer": "Structures a behavioral response as situation, task, action and result.",
+        "scenario": "Describe how you resolved a team conflict with a concrete outcome."
+      },
+      {
+        "term": "Ownership",
+        "answer": "Clear description of one's actual contribution and decisions.",
+        "scenario": "Distinguish your implementation from teammates' work."
+      },
+      {
+        "term": "Limitation",
+        "answer": "Known boundary where a method or result may not generalize.",
+        "scenario": "State that evaluation used one dataset and needs external validation."
+      },
+      {
+        "term": "Next experiment",
+        "answer": "Specific follow-up test tied to a hypothesis and measurable result.",
+        "scenario": "Propose testing hybrid retrieval against a dense-only baseline."
+      }
+    ]
+  }
+]
